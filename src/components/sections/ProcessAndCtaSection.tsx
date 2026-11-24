@@ -10,6 +10,7 @@ import {
   ListChecks,
   Target,
 } from "lucide-react";
+import LaurelIcon from "@/components/widgets/LaurelIcon";
 import { useI18n } from "@/context/I18nContext";
 
 interface ProcessAndCtaProps {
@@ -84,60 +85,50 @@ export default function ProcessAndCtaSection({
         </div>
       </section>
 
-      {/* Bottom Corporate Academic CTA Banner (Adapts to Light & Dark Mode) */}
+      {/* Panoramic Background Image Final CTA Banner (Adapts to Light & Dark Mode) */}
       <section
         id="contact"
-        className="cta-atmosphere relative overflow-hidden border-t border-line scroll-mt-20 transition-colors"
+        className="relative overflow-hidden border-t border-line scroll-mt-20 bg-cta-bg transition-colors"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Stacked LGS / YKS Emblem */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-2">
-              <div className="px-7 py-2.5 rounded-lg card-gradient-primary border border-line-gold theme-shadow-card">
-                <span className="font-serif text-lg tracking-[0.24em] font-semibold text-gold">
-                  {messages.hero.bookTop}
-                </span>
-              </div>
-              <div className="px-8 py-2.5 rounded-lg card-gradient-primary border border-line-gold theme-shadow-card translate-x-3">
-                <span className="font-serif text-lg tracking-[0.24em] font-semibold text-gold">
-                  {messages.hero.bookBottom}
-                </span>
-              </div>
-            </div>
+        {/* Full-Bleed Architectural Background Photograph */}
+        <Image
+          src="/assets/images/cta-banner-bg.jpg"
+          alt={messages.ctaBanner.imageAlt}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-            {/* Center Call to Action */}
-            <div className="lg:col-span-6 text-center space-y-5">
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] italic text-ink font-medium">
-                {messages.ctaBanner.title}
-              </h2>
-              <p className="text-sm sm:text-base text-ink-secondary max-w-xl mx-auto leading-relaxed">
-                {messages.ctaBanner.description}
-              </p>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => onOpenConsultation(0)}
-                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-brand hover:bg-brand-hover text-on-dark font-semibold text-sm sm:text-base theme-shadow-strong transition-colors cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4 text-gold-light" aria-hidden="true" />
-                  <span>{messages.ctaBanner.button}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+        {/* Theme-Adaptive Atmospheric Overlay Scrim */}
+        <div
+          className="absolute inset-0 cta-atmosphere pointer-events-none"
+          aria-hidden="true"
+        />
 
-            {/* Right Antique Terrestrial Globe Card */}
-            <div className="hidden lg:flex lg:col-span-3 justify-end">
-              <div className="w-52 h-36 rounded-2xl overflow-hidden border border-line-strong bg-surface p-1.5 theme-shadow-card">
-                <Image
-                  src="/assets/images/study-globe.jpg"
-                  alt={messages.ctaBanner.imageAlt}
-                  width={420}
-                  height={280}
-                  className="w-full h-full rounded-xl object-cover"
-                />
-              </div>
-            </div>
+        {/* Centered Executive Call to Action */}
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10 text-center space-y-6">
+          <div className="flex justify-center" aria-hidden="true">
+            <LaurelIcon className="w-7 h-9" />
+          </div>
+
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl italic text-ink font-semibold leading-tight">
+            {messages.ctaBanner.title}
+          </h2>
+
+          <p className="text-sm sm:text-base lg:text-lg text-ink-secondary max-w-2xl mx-auto leading-relaxed font-medium">
+            {messages.ctaBanner.description}
+          </p>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => onOpenConsultation(0)}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-brand hover:bg-brand-hover text-on-dark font-semibold text-sm sm:text-base theme-shadow-strong transition-colors cursor-pointer"
+            >
+              <Calendar className="w-4 h-4 text-gold-light shrink-0" aria-hidden="true" />
+              <span>{messages.ctaBanner.button}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>

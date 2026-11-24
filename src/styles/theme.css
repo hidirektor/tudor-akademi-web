@@ -45,6 +45,8 @@
   --color-scroll-badge-bg: #112b54;
   --color-scroll-badge-border: #c89d46;
   --color-scroll-badge-text: #f8fafc;
+  --color-cta-scrim-center: rgba(246, 248, 251, 0.88);
+  --color-cta-scrim-edge: rgba(226, 234, 245, 0.46);
 
   /* Typography */
   --color-text-primary: #0f172a;
@@ -136,6 +138,8 @@
   --color-scroll-badge-bg: #1b3b70;
   --color-scroll-badge-border: #ebd08e;
   --color-scroll-badge-text: #f8fafc;
+  --color-cta-scrim-center: rgba(8, 13, 22, 0.86);
+  --color-cta-scrim-edge: rgba(8, 13, 22, 0.54);
 
   /* Typography */
   --color-text-primary: #f1f5f9;
@@ -227,6 +231,8 @@
   --color-scroll-badge-bg: #082567;
   --color-scroll-badge-border: #050a14;
   --color-scroll-badge-text: #ffffff;
+  --color-cta-scrim-center: rgba(255, 255, 255, 0.95);
+  --color-cta-scrim-edge: rgba(241, 245, 249, 0.86);
 
   --color-text-primary: #050a14;
   --color-text-secondary: #0f172a;
@@ -312,6 +318,8 @@
   --color-scroll-badge-bg: #102a56;
   --color-scroll-badge-border: #ffd56b;
   --color-scroll-badge-text: #ffffff;
+  --color-cta-scrim-center: rgba(2, 4, 9, 0.94);
+  --color-cta-scrim-edge: rgba(2, 4, 9, 0.85);
 
   --color-text-primary: #ffffff;
   --color-text-secondary: #f1f5f9;

@@ -131,9 +131,9 @@ body {
 .cta-atmosphere {
   background:
     radial-gradient(
-      ellipse at 50% 25%,
-      var(--color-bg-hero-secondary) 0%,
-      var(--color-bg-cta) 72%
+      ellipse at 50% 50%,
+      var(--color-cta-scrim-center) 26%,
+      var(--color-cta-scrim-edge) 100%
     );
 }
 
