@@ -56,25 +56,24 @@ export default function ProcessAndCtaSection({
             </div>
 
             {/* Right 4-Step Flow */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 [--process-gap:1.5rem] gap-(--process-gap)">
               {messages.process.steps.map((item, idx) => (
-                <div
-                  key={item.step}
-                  className="relative rounded-2xl bg-surface border border-line theme-card-border p-5 text-center space-y-3 theme-shadow-card"
-                >
-                  <div className="mx-auto w-12 h-12 rounded-full bg-brand-soft border border-line-subtle flex items-center justify-center">
-                    {renderStepIcon(item.icon)}
+                <div key={item.step} className="relative">
+                  <div className="h-full rounded-2xl bg-surface border border-line theme-card-border p-5 text-center space-y-3 theme-shadow-card">
+                    <div className="mx-auto w-12 h-12 rounded-full bg-brand-soft border border-line-subtle flex items-center justify-center">
+                      {renderStepIcon(item.icon)}
+                    </div>
+                    <h3 className="font-serif text-base font-bold text-ink">
+                      {item.step}
+                    </h3>
+                    <p className="text-xs text-ink-secondary leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="font-serif text-base font-bold text-ink">
-                    {item.step}
-                  </h3>
-                  <p className="text-xs text-ink-secondary leading-relaxed">
-                    {item.description}
-                  </p>
 
                   {idx < messages.process.steps.length - 1 && (
                     <ChevronRight
-                      className="hidden xl:block w-5 h-5 text-ink-muted absolute -right-4 top-1/2 -translate-y-1/2"
+                      className="pointer-events-none absolute top-1/2 left-[calc(100%+var(--process-gap)/2)] hidden size-5 -translate-x-1/2 -translate-y-1/2 text-ink-muted xl:block"
                       aria-hidden="true"
                     />
                   )}

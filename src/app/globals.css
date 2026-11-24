@@ -218,6 +218,63 @@ body {
   animation: heroScrollWheel 1.9s ease-in-out infinite;
 }
 
+.header-nav-indicator {
+  position: absolute;
+  bottom: -0.125rem;
+  left: 0;
+  width: var(--nav-indicator-width, 0px);
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--color-accent-gold);
+  transform: translateX(var(--nav-indicator-offset, 0px));
+  pointer-events: none;
+}
+
+.site-footer {
+  --color-text-primary: #fff5ed;
+  --color-text-gold-ink: #efc47a;
+  --color-accent-gold: #efc47a;
+  --color-crest-fill: #3b111b;
+  --color-focus-ring: #ffda96;
+  --footer-secondary: #efdbd6;
+  --footer-rule: #9a6240;
+
+  color: var(--color-text-primary);
+  border-color: var(--footer-rule);
+  background: radial-gradient(ellipse at 82% 0%, #40111d, transparent 66%), #270a13;
+}
+
+[data-contrast="high"] .site-footer {
+  --footer-secondary: #fff1ea;
+  --footer-rule: #ba8350;
+}
+
+.footer-secondary {
+  color: var(--footer-secondary);
+}
+
+.footer-icon,
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-accent-gold);
+}
+
+.site-footer :is(.footer-column, .footer-bottom, .footer-bottom li) {
+  border-color: var(--footer-rule);
+}
+
+.footer-bottom li + li {
+  border-inline-start-width: 1px;
+  margin-inline-start: 0.75rem;
+  padding-inline-start: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-nav-indicator {
+    transition: transform 260ms ease, width 260ms ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-mouse-wheel {
     animation: none;

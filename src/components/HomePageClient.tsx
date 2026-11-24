@@ -33,7 +33,7 @@ export default function HomePageClient({ storeData }: HomePageClientProps) {
     <>
       <div
         id="app-scroll-container"
-        className="h-dvh w-full overflow-y-auto overflow-x-hidden scroll-smooth flex flex-col bg-canvas text-ink"
+        className="h-dvh w-full overflow-y-auto overflow-x-hidden motion-safe:scroll-smooth flex flex-col bg-canvas text-ink"
       >
         <Header onOpenConsultation={handleOpenConsultation} />
 

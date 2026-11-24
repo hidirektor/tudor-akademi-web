@@ -3,6 +3,13 @@ import { Playfair_Display, Plus_Jakarta_Sans, Alex_Brush } from "next/font/googl
 import trMessages from "@/i18n/locales/tr.json";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { I18nProvider } from "@/context/I18nContext";
+import {
+  CONTRAST_STORAGE_KEY,
+  DEFAULT_CONTRAST_MODE,
+  DEFAULT_LOCALE,
+  DEFAULT_THEME_MODE,
+  THEME_STORAGE_KEY,
+} from "@/lib/preferences";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -40,7 +47,17 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("tudor-theme-mode");var c=localStorage.getItem("tudor-contrast-mode");var mode=(t==="dark"||t==="light")?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var contrast=(c==="high"||c==="normal")?c:(window.matchMedia("(prefers-contrast: more)").matches?"high":"normal");document.documentElement.setAttribute("data-theme",mode);document.documentElement.setAttribute("data-contrast",contrast);}catch(e){}})();`;
+const themeInitScript = `(() => {
+  try {
+    const theme = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+    const contrast = localStorage.getItem(${JSON.stringify(CONTRAST_STORAGE_KEY)});
+    const root = document.documentElement;
+    if (theme === "dark" || theme === "light") root.dataset.theme = theme;
+    if (contrast === "high" || contrast === "normal") root.dataset.contrast = contrast;
+  } catch {
+    // The document attributes already contain the defaults.
+  }
+})();`;
 
 export default function RootLayout({
   children,
@@ -49,11 +66,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="tr"
-      data-theme="light"
-      data-contrast="normal"
+      lang={DEFAULT_LOCALE}
+      data-theme={DEFAULT_THEME_MODE}
+      data-contrast={DEFAULT_CONTRAST_MODE}
       suppressHydrationWarning
-      className={`${playfair.variable} ${jakarta.variable} ${alexBrush.variable} scroll-smooth antialiased`}
+      className={`${playfair.variable} ${jakarta.variable} ${alexBrush.variable} motion-safe:scroll-smooth antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

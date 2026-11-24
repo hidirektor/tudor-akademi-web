@@ -1,6 +1,12 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
+import {
+  CONTRAST_STORAGE_KEY,
+  DEFAULT_CONTRAST_MODE,
+  DEFAULT_THEME_MODE,
+  THEME_STORAGE_KEY,
+} from "@/lib/preferences";
 
 export type ThemeMode = "light" | "dark";
 export type ContrastMode = "normal" | "high";
@@ -15,8 +21,6 @@ interface ThemeContextValue {
   toggleHighContrast: () => void;
 }
 
-const THEME_STORAGE_KEY = "tudor-theme-mode";
-const CONTRAST_STORAGE_KEY = "tudor-contrast-mode";
 const STORE_EVENT = "tudor-theme-change";
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -35,11 +39,11 @@ function getClientThemeSnapshot(): ThemeMode {
   if (saved === "dark" || saved === "light") {
     return saved;
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return DEFAULT_THEME_MODE;
 }
 
 function getServerThemeSnapshot(): ThemeMode {
-  return "light";
+  return DEFAULT_THEME_MODE;
 }
 
 function getClientContrastSnapshot(): ContrastMode {
@@ -47,11 +51,11 @@ function getClientContrastSnapshot(): ContrastMode {
   if (saved === "high" || saved === "normal") {
     return saved;
   }
-  return window.matchMedia("(prefers-contrast: more)").matches ? "high" : "normal";
+  return DEFAULT_CONTRAST_MODE;
 }
 
 function getServerContrastSnapshot(): ContrastMode {
-  return "normal";
+  return DEFAULT_CONTRAST_MODE;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -68,8 +72,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", themeMode);
-    document.documentElement.setAttribute("data-contrast", contrastMode);
+    document.documentElement.dataset.theme = getClientThemeSnapshot();
+    document.documentElement.dataset.contrast = getClientContrastSnapshot();
   }, [themeMode, contrastMode]);
 
   const setThemeMode = useCallback((mode: ThemeMode) => {

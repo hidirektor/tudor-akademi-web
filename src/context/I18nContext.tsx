@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import trMessages from "@/i18n/locales/tr.json";
 import enMessagesJson from "@/i18n/locales/en.json";
+import { DEFAULT_LOCALE } from "@/lib/preferences";
 
 export type Locale = "tr" | "en";
 export type Messages = typeof trMessages;
@@ -40,11 +41,11 @@ function getClientLocaleSnapshot(): Locale {
   if (stored === "tr" || stored === "en") {
     return stored;
   }
-  return window.navigator.language.toLowerCase().startsWith("tr") ? "tr" : "en";
+  return DEFAULT_LOCALE;
 }
 
 function getServerLocaleSnapshot(): Locale {
-  return "tr";
+  return DEFAULT_LOCALE;
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
