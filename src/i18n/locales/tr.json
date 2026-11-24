@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Tudor Akademi | LGS, YKS & Akademik Eğitim Danışmanlığı",
+    "description": "LGS, YKS ve AGS süreçlerinde kişiye özel çalışma planı, düzenli süreç takibi ve birebir akademik rehberlik desteği.",
+    "siteName": "Tudor Akademi"
+  },
+  "brand": {
+    "monogram": "T",
+    "name": "TUDOR",
+    "subtitle": "AKADEMİ",
+    "logoAlt": "Tudor Akademi Arması ve Logosu"
+  },
+  "a11y": {
+    "skipToContent": "Ana içeriğe geç",
+    "mainNavigation": "Ana gezinme menüsü",
+    "openMenu": "Gezinme menüsünü aç",
+    "closeMenu": "Gezinme menüsünü kapat",
+    "languageSelector": "Dil seçimi",
+    "switchToLight": "Açık temaya geç",
+    "switchToDark": "Koyu temaya geç",
+    "enableHighContrast": "Yüksek kontrast modunu etkinleştir",
+    "disableHighContrast": "Yüksek kontrast modunu kapat",
+    "previousProducts": "Önceki ürünleri göster",
+    "nextProducts": "Sonraki ürünleri göster",
+    "goToSlide": "Slayta git",
+    "closeModal": "Pencereyi kapat",
+    "fiveStarRating": "Beş üzerinden beş yıldız değerlendirme",
+    "socialLinks": "Sosyal medya bağlantıları"
+  },
+  "controls": {
+    "trLabel": "TR",
+    "enLabel": "EN",
+    "trFull": "Türkçe",
+    "enFull": "English",
+    "lightMode": "Açık",
+    "darkMode": "Koyu",
+    "highContrast": "Yüksek Kontrast",
+    "highContrastShort": "YK"
+  },
+  "header": {
+    "nav": {
+      "home": "Anasayfa",
+      "packages": "Eğitim Paketleri",
+      "references": "Yorumlar",
+      "shop": "Mağaza",
+      "process": "Süreç",
+      "about": "Hakkımda"
+    },
+    "cta": "Görüşme Talep Et"
+  },
+  "hero": {
+    "eyebrow": "LGS • YKS • AKADEMİK DESTEK",
+    "titleLine1": "Hedefine Ulaşman İçin",
+    "titleHighlight": "Doğru Plan, Güçlü Rehberlik.",
+    "description": "LGS ve YKS süreçlerinde, sana özel planlama, takip ve motivasyon desteğiyle hedeflerine birlikte ulaşalım.",
+    "primaryCta": "Ücretsiz Tanışma Görüşmesi",
+    "secondaryCta": "Tudor Akademi'yi Tanı",
+    "trustItems": [
+      "Kişiye Özel Plan",
+      "Düzenli Takip",
+      "Süreç Desteği"
+    ],
+    "founderName": "Zeynep Zenaida Tufan",
+    "founderRole": "Kurucu & Eğitim Danışmanı",
+    "bookTop": "LGS",
+    "bookBottom": "YKS",
+    "imageAlt": "Tudor Akademi çalışma kütüphanesi ve akademik danışmanlık atmosferi"
+  },
+  "valueBar": {
+    "items": [
+      {
+        "id": "expertise",
+        "icon": "graduation",
+        "title": "LGS & YKS Uzmanlığı",
+        "description": "Sınav süreçlerine özel profesyonel destek."
+      },
+      {
+        "id": "customPlan",
+        "icon": "target",
+        "title": "Kişiye Özel Çalışma Planı",
+        "description": "Hedefine ve seviyene uygun, özgün program."
+      },
+      {
+        "id": "tracking",
+        "icon": "chart",
+        "title": "Süreç Takibi & Analiz",
+        "description": "Düzenli kontrol, performans analizi ve gelişim raporu."
+      },
+      {
+        "id": "motivation",
+        "icon": "heart",
+        "title": "Motivasyon & Rehberlik",
+        "description": "Sadece akademik değil, mental olarak da yanındayız."
+      }
+    ]
+  },
+  "packages": {
+    "eyebrow": "EĞİTİM PAKETLERİ",
+    "titlePrefix": "Sana Uygun Eğitim Paketini",
+    "titleAccent": "Keşfet",
+    "items": [
+      {
+        "id": "lgs",
+        "badge": "LGS",
+        "title": "Hazırlık Paketi",
+        "theme": "burgundy",
+        "features": [
+          "Ders çalışma planı",
+          "Konu & soru takibi",
+          "Deneme analizi",
+          "Motivasyon ve süreç desteği"
+        ],
+        "cta": "Detayları İncele",
+        "imageAlt": "LGS hazırlık akademik çalışma kitapları",
+        "summary": "8. sınıf öğrencileri için nitelikli liselere geçiş sürecinde haftalık birebir planlama, yeni nesil soru stratejileri ve veli bilgilendirme sistemi."
+      },
+      {
+        "id": "yks",
+        "badge": "YKS",
+        "title": "Hazırlık Paketi",
+        "theme": "forest",
+        "features": [
+          "Hedef odaklı çalışma programı",
+          "Konu pekiştirme ve soru stratejileri",
+          "Deneme analizi ve performans takibi",
+          "Tercih & kariyer rehberliği"
+        ],
+        "cta": "Detayları İncele",
+        "imageAlt": "YKS hazırlık üniversite kampüsü mimarisi",
+        "summary": "TYT ve AYT oturumlarına hazırlanan öğrenciler için net artış odaklı haftalık program, branş deneme karnesi analizi ve sınav kaygısı yönetimi."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "EĞİTİM DANIŞMANI",
+    "name": "Zeynep Zenaida Tufan",
+    "role": "Tudor Akademi Kurucusu",
+    "bioPrimary": "Öğrencilerin potansiyelini keşfetmesine, hedeflerini netleştirmesine ve bu hedeflere planlı, disiplinli ve motive bir şekilde ulaşmasına destek oluyorum.",
+    "bioSecondary": "LGS, YKS ve AGS süreçlerinde, akademik rehberliğin yanı sıra doğru çalışma alışkanlıkları ve sürdürülebilir bir motivasyon sistemiyle yanlarında oluyorum.",
+    "pillars": [
+      {
+        "id": "exam",
+        "icon": "userCheck",
+        "label": "LGS & YKS Uzmanlığı"
+      },
+      {
+        "id": "mentoring",
+        "icon": "users",
+        "label": "Birebir Danışmanlık"
+      },
+      {
+        "id": "planning",
+        "icon": "layers",
+        "label": "Çalışma Planlama"
+      },
+      {
+        "id": "support",
+        "icon": "trophy",
+        "label": "Süreç Desteği"
+      }
+    ],
+    "cta": "Daha Fazla Bilgi",
+    "imageAlt": "Tudor Akademi Kurucusu ve Eğitim Danışmanı Zeynep Zenaida Tufan"
+  },
+  "references": {
+    "eyebrow": "REFERANSLAR & YORUMLAR",
+    "titlePrefix": "Öğrenci ve Velilerimizin",
+    "titleAccent": "Başarı Hikayeleri",
+    "description": "Disiplinli takip, kişiye özel yol haritası ve birebir akademik mentorluk ile hedeflerine ulaşan öğrencilerimizin ve ailelerinin deneyimleri.",
+    "verifiedLabel": "Doğrulanmış Referans",
+    "filters": {
+      "all": "Tümü",
+      "yks": "YKS Dereceleri",
+      "lgs": "LGS Başarıları",
+      "parent": "Veli Yorumları"
+    },
+    "stats": [
+      {
+        "value": "%96",
+        "label": "Haftalık Plan Tamamlama Oranı"
+      },
+      {
+        "value": "400+",
+        "label": "Birebir Rehberlik Edilen Öğrenci"
+      },
+      {
+        "value": "+10 Yıl",
+        "label": "Matematik & Sınav Danışmanlığı"
+      },
+      {
+        "value": "4.9 / 5",
+        "label": "Öğrenci & Veli Memnuniyeti"
+      }
+    ],
+    "items": [
+      {
+        "id": "ref-1",
+        "category": "yks",
+        "name": "Elif Naz K.",
+        "role": "YKS Sayısal Öğrencisi",
+        "achievement": "YKS Sayısal İlk 4.800 • Tıp Fakültesi",
+        "quote": "Sene başında netlerim sürekli dalgalanıyordu ve nasıl çalışacağımı bilmiyordum. Zeynep Hocamla kurduğumuz haftalık deneme analizi ve günlük takip düzeni sayesinde eksiklerimi nokta atışı kapattık.",
+        "program": "YKS Aylık Takip & Koçluk"
+      },
+      {
+        "id": "ref-2",
+        "category": "lgs",
+        "name": "Kerem A.",
+        "role": "8. Sınıf LGS Öğrencisi",
+        "achievement": "LGS %0,74 Yüzdelik Dilim",
+        "quote": "Yeni nesil matematik sorularında süre yetiştiremiyordum. Hem özel derslerimiz hem de haftalık soru takip çizelgemiz sayesinde sınav anında zamanı çok rahat yönettim ve hedeflediğim liseyi kazandım.",
+        "program": "LGS Aylık Takip & Matematik"
+      },
+      {
+        "id": "ref-3",
+        "category": "parent",
+        "name": " Ayşe T. (Veli)",
+        "role": "LGS Öğrenci Velisi",
+        "achievement": "Düzenli Veli Bilgilendirme & Süreç Yönetimi",
+        "quote": "Evdeki ders çalışma gerilimimiz tamamen sona erdi. Oğlumun sorumluluk bilinci gelişti; her hafta aldığımız şeffaf analiz raporları sayesinde biz de süreci güvenle ve huzurla takip ettik.",
+        "program": "LGS Hazırlık Danışmanlığı"
+      },
+      {
+        "id": "ref-4",
+        "category": "yks",
+        "name": "Mert Can D.",
+        "role": "YKS Eşit Ağırlık Öğrencisi",
+        "achievement": "YKS EA İlk 2.300 • Hukuk Fakültesi",
+        "quote": "Hazır kalıp programlar yerine tamamen benim hızıma ve uyku düzenime göre esneyen ama disiplinden ödün vermeyen bir sistem kurduk. Sınav kaygım yükseldiğinde mental destek hep yanımdaydı.",
+        "program": "YKS Hazırlık Paketi"
+      },
+      {
+        "id": "ref-5",
+        "category": "parent",
+        "name": "Selim B. (Veli)",
+        "role": "YKS Öğrenci Velisi",
+        "achievement": "Mezun Senesinde 65 Bin Sıralama İlerlemesi",
+        "quote": "Kızımın mezun senesinde motivasyonunu yüksek tutmak en büyük endişemizdi. Zeynep Hanım'ın hem akademik hakimiyeti hem de samimi rehberliği kızımıza yeniden özgüven kazandırdı.",
+        "program": "YKS Birebir Mentorluk"
+      },
+      {
+        "id": "ref-6",
+        "category": "yks",
+        "name": "Büşra Y.",
+        "role": "AGS & KPSS Adayı",
+        "achievement": "AGS Matematik Netlerinde %85 Başarı",
+        "quote": "Uzun bir aradan sonra tekrar sınava hazırlanırken çalışma disiplini kurmakta zorlanıyordum. Aylık takip sistemi ve matematik özel dersleriyle kısa sürede tüm konu eksiklerimi tamamladım.",
+        "program": "AGS Aylık Takip & Matematik Özel Ders"
+      }
+    ]
+  },
+  "shopier": {
+    "eyebrow": "MAĞAZA",
+    "title": "Shopier Ürünleri",
+    "description": "Çalışma planları, takip setleri ve sınava yönelik özel ders içeriklerimizi mağazamızdan inceleyebilirsin.",
+    "storeCta": "Shopier Mağazamıza Git",
+    "liveBadge": "Shopier Canlı Mağaza",
+    "viewProduct": "Shopier'de Satın Al",
+    "inspectDetails": "İçeriği Gör",
+    "digitalProduct": "Dijital Hizmet",
+    "inStock": "Kontenjan Açık",
+    "outOfStock": "Tükendi",
+    "priceLabel": "Ücret",
+    "bookHeader": "TUDOR",
+    "bookSubheader": "AKADEMİ",
+    "mathSymbol": "√x",
+    "defaultCategory": "Eğitim & Danışmanlık",
+    "emptyMessage": "Mağaza ürünleri şu anda güncellenmektedir. Tüm paketler için doğrudan Shopier mağazamızı ziyaret edebilirsiniz.",
+    "productsById": {
+      "50672537": {
+        "examTag": "YKS",
+        "shortTitle": "Aylık Takip Planlayıcısı",
+        "categoryLabel": "Eğitim & Danışmanlık",
+        "description": "YKS çalışma stratejisi, kişiye özel haftalık plan, 4 birebir görüşme, günlük takip sistemi, deneme analizi ve sınav kaygısı / zaman yönetimi desteği."
+      },
+      "50672561": {
+        "examTag": "LGS",
+        "shortTitle": "Aylık Takip & Çalışma Planı",
+        "categoryLabel": "Eğitim & Danışmanlık",
+        "description": "LGS çalışma stratejisi, kişiye özel haftalık planlama, 4 görüşme + günlük takip sistemi, konu ve deneme analizi ile istikrarlı çalışma düzeni."
+      },
+      "50672389": {
+        "examTag": "AGS",
+        "shortTitle": "Aylık Takip Planlayıcısı",
+        "categoryLabel": "Dijital Danışmanlık",
+        "description": "AGS çalışma stratejisi, kişiye özel haftalık çalışma programı, 4 görüşme + günlük takip sistemi, konu analizi ve zaman yönetimi rehberliği."
+      },
+      "50674741": {
+        "examTag": "KPSS/AGS",
+        "shortTitle": "Matematik Özel Ders",
+        "categoryLabel": "Birebir Özel Ders",
+        "description": "+10 yıl uzman öğretmen tecrübesiyle ilk derse özel seviye tespiti, branş deneme analizi, kişiye özel yol haritası ve yeni nesil soru çözüm stratejileri."
+      },
+      "50674696": {
+        "examTag": "LGS",
+        "shortTitle": "Matematik Özel Ders",
+        "categoryLabel": "Birebir Özel Ders",
+        "description": "+10 yıl uzman öğretmen tecrübesiyle müfredata tam hakimiyet, seviye tespiti, deneme analizi ve LGS yeni nesil matematik soru mantığı eğitimi."
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "PAKETLER & SÜREÇ",
+    "title": "Nasıl Çalışıyoruz?",
+    "description": "Hedefe giden yol, planlı ve takip edilebilir bir süreçle daha güçlü.",
+    "steps": [
+      {
+        "step": "1. Tanışma",
+        "icon": "calendar",
+        "description": "Hedeflerini, ihtiyaçlarını ve beklentilerini konuşuyoruz."
+      },
+      {
+        "step": "2. Planlama",
+        "icon": "list",
+        "description": "Sana özel bir çalışma programı oluşturuyoruz."
+      },
+      {
+        "step": "3. Uygulama",
+        "icon": "chart",
+        "description": "Düzenli çalışma, konu takibi ve deneme süreçleri ilerliyoruz."
+      },
+      {
+        "step": "4. Değerlendirme",
+        "icon": "target",
+        "description": "Gelişimini analiz ediyor, planını birlikte güncelliyoruz."
+      }
+    ]
+  },
+  "ctaBanner": {
+    "title": "Hedeflerine Birlikte Ulaşalım.",
+    "description": "Sınav yolculuğunda profesyonel, planlı ve yanındaki bir rehberle ilerlemek istiyorsan, hemen iletişime geç.",
+    "button": "Görüşme Talep Et",
+    "imageAlt": "Tudor Akademi küre ve sınav hazırlık kitapları"
+  },
+  "modal": {
+    "eyebrow": "ÜCRETSİZ ÖN GÖRÜŞME & İLETİŞİM",
+    "title": "Akademik Yol Haritanı Birlikte Planlayalım",
+    "description": "Hedeflediğin sınav grubunu seçerek doğrudan WhatsApp hattımızdan, e-posta üzerinden veya Shopier mağazamızdan hızlıca iletişime geçebilirsin.",
+    "selectProgramLabel": "İlgilendiğin Program",
+    "programOptions": [
+      "LGS Hazırlık & Aylık Takip",
+      "YKS Hazırlık & Aylık Takip",
+      "AGS / KPSS Aylık Takip",
+      "Birebir Matematik Özel Ders"
+    ],
+    "studentNoteLabel": "Kısa Notun (Sınıf / Hedef)",
+    "studentNotePlaceholder": "Örn: 12. sınıf sayısal öğrencisiyim, haftalık planlama ve deneme analizi desteği arıyorum.",
+    "whatsappCta": "WhatsApp ile Görüşme Planla",
+    "emailCta": "E-posta Gönder",
+    "shopierCta": "Shopier Paketlerini İncele",
+    "whatsappGreeting": "Merhaba Tudor Akademi, bilgi ve tanışma görüşmesi talep ediyorum.",
+    "programPrefix": "Program",
+    "notePrefix": "Not"
+  },
+  "footer": {
+    "description": "LGS ve YKS süreçlerinde, kişiye özel planlama, takip ve motivasyon desteği ile hedeflerine ulaşmanı sağlıyoruz.",
+    "followUs": "Bizi Takip Edin",
+    "columns": {
+      "quickLinks": {
+        "title": "Hızlı Erişim",
+        "links": [
+          { "label": "Anasayfa", "href": "#home" },
+          { "label": "Eğitim Paketleri", "href": "#packages" },
+          { "label": "Referanslar & Yorumlar", "href": "#references" },
+          { "label": "Mağaza", "href": "#shop" },
+          { "label": "Hakkımızda", "href": "#about" }
+        ]
+      },
+      "programs": {
+        "title": "Eğitimlerimiz",
+        "links": [
+          { "label": "LGS Hazırlık", "href": "#packages" },
+          { "label": "YKS Hazırlık", "href": "#packages" },
+          { "label": "Süreç Takibi & Koçluk", "href": "#process" },
+          { "label": "Birebir Danışmanlık", "href": "#about" },
+          { "label": "Çalışma Planları", "href": "#shop" }
+        ]
+      },
+      "corporate": {
+        "title": "Kurumsal",
+        "links": [
+          { "label": "Hakkımızda", "href": "#about" },
+          { "label": "Eğitim Yaklaşımımız", "href": "#process" },
+          { "label": "Öğrenci & Veli Yorumları", "href": "#references" },
+          { "label": "İletişim", "href": "#contact" }
+        ]
+      },
+      "contact": {
+        "title": "İletişim",
+        "email": "zeyneptufan0101@gmail.com",
+        "phone": "+90 538 061 39 61",
+        "address": "Kuşadası, Aydın • Online Türkiye Geneli"
+      }
+    },
+    "social": {
+      "instagram": "Instagram",
+      "instagramShort": "IG",
+      "youtube": "YouTube",
+      "youtubeShort": "YT",
+      "tiktok": "TikTok",
+      "tiktokShort": "TT",
+      "linkedin": "LinkedIn",
+      "linkedinShort": "IN"
+    },
+    "copyright": "© 2026 Tudor Akademi. Tüm hakları saklıdır.",
+    "legal": {
+      "privacy": "Gizlilik Politikası",
+      "terms": "Kullanım Koşulları",
+      "cookies": "Çerez Politikası"
+    }
+  }
+}

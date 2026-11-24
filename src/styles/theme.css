@@ -1,0 +1,318 @@
+/* ==========================================================================
+   CENTRALIZED THEME SYSTEM — SINGLE SOURCE OF TRUTH FOR ALL COLORS
+   Supports 4 combinations:
+   1. Light Mode  + Normal Contrast  ([data-theme="light"][data-contrast="normal"])
+   2. Dark Mode   + Normal Contrast  ([data-theme="dark"][data-contrast="normal"])
+   3. Light Mode  + High Contrast    ([data-theme="light"][data-contrast="high"])
+   4. Dark Mode   + High Contrast    ([data-theme="dark"][data-contrast="high"])
+   ========================================================================== */
+
+:root,
+[data-theme="light"][data-contrast="normal"] {
+  color-scheme: light;
+
+  /* Surfaces & Canvas */
+  --color-bg-canvas: #f8f4ec;
+  --color-bg-section-alt: #f1eadf;
+  --color-bg-surface: #fffdf9;
+  --color-bg-elevated: #ffffff;
+  --color-bg-muted: #ebe2d3;
+  --color-bg-header: #26060f;
+  --color-bg-header-glass: rgba(38, 6, 15, 0.94);
+  --color-bg-hero: #23060e;
+  --color-bg-hero-secondary: #3b0d1a;
+  --color-bg-footer: #1c040b;
+  --color-bg-cta: #290711;
+
+  /* Signature Academic Feature & Planner Surfaces */
+  --color-card-burgundy-start: #4d1121;
+  --color-card-burgundy-end: #24060e;
+  --color-card-forest-start: #173b27;
+  --color-card-forest-end: #0a1f13;
+  --color-planner-burgundy: #4f1222;
+  --color-planner-burgundy-edge: #320913;
+  --color-planner-cream: #efe6d5;
+  --color-planner-cream-edge: #d5c6ab;
+  --color-planner-forest: #153824;
+  --color-planner-forest-edge: #0b2115;
+  --color-planner-beige: #e7dcc8;
+  --color-planner-beige-edge: #cbbba0;
+
+  /* Typography */
+  --color-text-primary: #231815;
+  --color-text-secondary: #53433d;
+  --color-text-muted: #78655d;
+  --color-text-accent-burgundy: #6d172e;
+  --color-text-on-dark: #fbf7f0;
+  --color-text-on-dark-secondary: #e2d5c3;
+  --color-text-on-dark-muted: #b9a693;
+  --color-text-on-gold: #230910;
+  --color-text-on-planner-light: #261a16;
+  --color-text-on-planner-dark: #fbf6ec;
+
+  /* Brand Accents */
+  --color-accent-gold: #dfaa43;
+  --color-accent-gold-light: #f3cf7a;
+  --color-accent-gold-strong: #b8821f;
+  --color-accent-gold-surface: rgba(223, 170, 67, 0.14);
+  --color-accent-burgundy: #6b182f;
+  --color-accent-burgundy-hover: #521022;
+  --color-accent-burgundy-soft: rgba(107, 24, 47, 0.1);
+  --color-accent-forest: #18422b;
+  --color-accent-forest-soft: rgba(24, 66, 43, 0.12);
+
+  /* Borders, Dividers & Focus */
+  --color-border-subtle: #e3d7c5;
+  --color-border-default: #d1c0a8;
+  --color-border-strong: #9e8669;
+  --color-border-gold: rgba(223, 170, 67, 0.45);
+  --color-border-on-dark: rgba(251, 247, 240, 0.16);
+  --color-focus-ring: #9d6808;
+
+  /* Overlays & Shadows */
+  --color-overlay-scrim: rgba(19, 3, 8, 0.72);
+  --color-shadow-ambient: rgba(35, 10, 18, 0.1);
+  --color-shadow-strong: rgba(24, 5, 11, 0.24);
+
+  /* Scrollbar & Selection */
+  --color-scrollbar-track: #ebe2d3;
+  --color-scrollbar-thumb: #8a6d56;
+  --color-scrollbar-thumb-hover: #6b182f;
+  --color-selection-bg: #dfaa43;
+  --color-selection-text: #23060e;
+
+  /* Contrast Border Multiplier */
+  --border-width-card: 1px;
+  --focus-ring-width: 2px;
+}
+
+[data-theme="dark"][data-contrast="normal"] {
+  color-scheme: dark;
+
+  /* Surfaces & Canvas */
+  --color-bg-canvas: #12060a;
+  --color-bg-section-alt: #19090f;
+  --color-bg-surface: #220d15;
+  --color-bg-elevated: #2c121c;
+  --color-bg-muted: #351622;
+  --color-bg-header: #140509;
+  --color-bg-header-glass: rgba(20, 5, 9, 0.94);
+  --color-bg-hero: #16050a;
+  --color-bg-hero-secondary: #2e0b16;
+  --color-bg-footer: #0d0306;
+  --color-bg-cta: #210811;
+
+  /* Signature Academic Feature & Planner Surfaces */
+  --color-card-burgundy-start: #591528;
+  --color-card-burgundy-end: #260710;
+  --color-card-forest-start: #1a442d;
+  --color-card-forest-end: #0b2115;
+  --color-planner-burgundy: #5c1629;
+  --color-planner-burgundy-edge: #380b17;
+  --color-planner-cream: #dfd2bc;
+  --color-planner-cream-edge: #bcae95;
+  --color-planner-forest: #1a452d;
+  --color-planner-forest-edge: #0e281a;
+  --color-planner-beige: #d8c9b0;
+  --color-planner-beige-edge: #b4a387;
+
+  /* Typography */
+  --color-text-primary: #f9f3ea;
+  --color-text-secondary: #decFC0;
+  --color-text-muted: #b39e8c;
+  --color-text-accent-burgundy: #f0c366;
+  --color-text-on-dark: #fbf7f0;
+  --color-text-on-dark-secondary: #e5d8c7;
+  --color-text-on-dark-muted: #baa694;
+  --color-text-on-gold: #1d060c;
+  --color-text-on-planner-light: #221612;
+  --color-text-on-planner-dark: #fcf8f0;
+
+  /* Brand Accents */
+  --color-accent-gold: #e6b44c;
+  --color-accent-gold-light: #f7d98c;
+  --color-accent-gold-strong: #f0c366;
+  --color-accent-gold-surface: rgba(230, 180, 76, 0.16);
+  --color-accent-burgundy: #8f2442;
+  --color-accent-burgundy-hover: #a92d50;
+  --color-accent-burgundy-soft: rgba(230, 180, 76, 0.12);
+  --color-accent-forest: #245c3d;
+  --color-accent-forest-soft: rgba(36, 92, 61, 0.22);
+
+  /* Borders, Dividers & Focus */
+  --color-border-subtle: rgba(240, 195, 102, 0.14);
+  --color-border-default: rgba(240, 195, 102, 0.26);
+  --color-border-strong: rgba(240, 195, 102, 0.48);
+  --color-border-gold: rgba(230, 180, 76, 0.52);
+  --color-border-on-dark: rgba(251, 247, 240, 0.2);
+  --color-focus-ring: #f7d98c;
+
+  /* Overlays & Shadows */
+  --color-overlay-scrim: rgba(8, 2, 4, 0.8);
+  --color-shadow-ambient: rgba(0, 0, 0, 0.42);
+  --color-shadow-strong: rgba(0, 0, 0, 0.68);
+
+  /* Scrollbar & Selection */
+  --color-scrollbar-track: #16050a;
+  --color-scrollbar-thumb: #5c1c2e;
+  --color-scrollbar-thumb-hover: #e6b44c;
+  --color-selection-bg: #e6b44c;
+  --color-selection-text: #16050a;
+
+  --border-width-card: 1px;
+  --focus-ring-width: 2px;
+}
+
+/* ==========================================================================
+   LIGHT MODE + HIGH CONTRAST (WCAG AAA >= 7:1)
+   ========================================================================== */
+[data-theme="light"][data-contrast="high"] {
+  color-scheme: light;
+
+  /* Pure crisp ivory/white & deep ink contrast */
+  --color-bg-canvas: #ffffff;
+  --color-bg-section-alt: #f5f2eb;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-muted: #eae4d7;
+  --color-bg-header: #160207;
+  --color-bg-header-glass: #160207;
+  --color-bg-hero: #160207;
+  --color-bg-hero-secondary: #28050f;
+  --color-bg-footer: #100105;
+  --color-bg-cta: #180208;
+
+  --color-card-burgundy-start: #350613;
+  --color-card-burgundy-end: #160207;
+  --color-card-forest-start: #0b2818;
+  --color-card-forest-end: #04130a;
+  --color-planner-burgundy: #380714;
+  --color-planner-burgundy-edge: #160207;
+  --color-planner-cream: #ffffff;
+  --color-planner-cream-edge: #14100e;
+  --color-planner-forest: #092616;
+  --color-planner-forest-edge: #031109;
+  --color-planner-beige: #fcfaf5;
+  --color-planner-beige-edge: #14100e;
+
+  /* Maximum readability ink */
+  --color-text-primary: #0f0a08;
+  --color-text-secondary: #1f1613;
+  --color-text-muted: #342621;
+  --color-text-accent-burgundy: #4f081c;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-secondary: #ffffff;
+  --color-text-on-dark-muted: #f2e8d5;
+  --color-text-on-gold: #0f0507;
+  --color-text-on-planner-light: #0f0a08;
+  --color-text-on-planner-dark: #ffffff;
+
+  /* High-contrast accents */
+  --color-accent-gold: #f5c451;
+  --color-accent-gold-light: #ffe082;
+  --color-accent-gold-strong: #6e4700;
+  --color-accent-gold-surface: #fff3cd;
+  --color-accent-burgundy: #4f081c;
+  --color-accent-burgundy-hover: #2e030f;
+  --color-accent-burgundy-soft: #f7e6eb;
+  --color-accent-forest: #0a331d;
+  --color-accent-forest-soft: #e3f1e9;
+
+  /* Crisp Solid Borders */
+  --color-border-subtle: #3d2e28;
+  --color-border-default: #1f1613;
+  --color-border-strong: #0f0a08;
+  --color-border-gold: #f5c451;
+  --color-border-on-dark: #ffffff;
+  --color-focus-ring: #0f0a08;
+
+  --color-overlay-scrim: rgba(10, 1, 4, 0.88);
+  --color-shadow-ambient: rgba(15, 10, 8, 0.22);
+  --color-shadow-strong: rgba(15, 10, 8, 0.4);
+
+  --color-scrollbar-track: #eae4d7;
+  --color-scrollbar-thumb: #1f1613;
+  --color-scrollbar-thumb-hover: #4f081c;
+  --color-selection-bg: #0f0a08;
+  --color-selection-text: #ffe082;
+
+  --border-width-card: 2px;
+  --focus-ring-width: 3px;
+}
+
+/* ==========================================================================
+   DARK MODE + HIGH CONTRAST (WCAG AAA >= 7:1)
+   ========================================================================== */
+[data-theme="dark"][data-contrast="high"] {
+  color-scheme: dark;
+
+  /* Deep obsidian surfaces + luminous white & gold */
+  --color-bg-canvas: #050203;
+  --color-bg-section-alt: #0b0407;
+  --color-bg-surface: #12060b;
+  --color-bg-elevated: #1a0910;
+  --color-bg-muted: #240d16;
+  --color-bg-header: #050203;
+  --color-bg-header-glass: #050203;
+  --color-bg-hero: #050203;
+  --color-bg-hero-secondary: #1c060e;
+  --color-bg-footer: #030102;
+  --color-bg-cta: #0e0408;
+
+  --color-card-burgundy-start: #3b0816;
+  --color-card-burgundy-end: #0c0205;
+  --color-card-forest-start: #0c2e1b;
+  --color-card-forest-end: #041109;
+  --color-planner-burgundy: #3f0918;
+  --color-planner-burgundy-edge: #ffd56b;
+  --color-planner-cream: #fffdf7;
+  --color-planner-cream-edge: #ffd56b;
+  --color-planner-forest: #0d331e;
+  --color-planner-forest-edge: #ffd56b;
+  --color-planner-beige: #fff8e8;
+  --color-planner-beige-edge: #ffd56b;
+
+  /* Luminous pure white & crisp gold */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #f8f1e5;
+  --color-text-muted: #e8dcc8;
+  --color-text-accent-burgundy: #ffd56b;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-secondary: #ffffff;
+  --color-text-on-dark-muted: #f5ead6;
+  --color-text-on-gold: #050203;
+  --color-text-on-planner-light: #090605;
+  --color-text-on-planner-dark: #ffffff;
+
+  /* Vivid High-Luminance Gold & Crimson */
+  --color-accent-gold: #ffd56b;
+  --color-accent-gold-light: #ffe8a3;
+  --color-accent-gold-strong: #ffd56b;
+  --color-accent-gold-surface: rgba(255, 213, 107, 0.24);
+  --color-accent-burgundy: #b8254f;
+  --color-accent-burgundy-hover: #d43260;
+  --color-accent-burgundy-soft: rgba(255, 213, 107, 0.2);
+  --color-accent-forest: #2f7d52;
+  --color-accent-forest-soft: rgba(47, 125, 82, 0.35);
+
+  /* Crisp High-Visibility Borders */
+  --color-border-subtle: #c9b596;
+  --color-border-default: #f5ead6;
+  --color-border-strong: #ffffff;
+  --color-border-gold: #ffd56b;
+  --color-border-on-dark: #ffffff;
+  --color-focus-ring: #ffd56b;
+
+  --color-overlay-scrim: rgba(0, 0, 0, 0.9);
+  --color-shadow-ambient: rgba(0, 0, 0, 0.75);
+  --color-shadow-strong: rgba(0, 0, 0, 0.92);
+
+  --color-scrollbar-track: #050203;
+  --color-scrollbar-thumb: #ffd56b;
+  --color-scrollbar-thumb-hover: #ffffff;
+  --color-selection-bg: #ffd56b;
+  --color-selection-text: #050203;
+
+  --border-width-card: 2px;
+  --focus-ring-width: 3px;
+}

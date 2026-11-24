@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "title": "Tudor Academy | LGS, YKS & Academic Coaching",
+    "description": "Personalized study planning, structured progress tracking, and one-on-one academic mentorship for LGS, YKS, and AGS exam preparation.",
+    "siteName": "Tudor Academy"
+  },
+  "brand": {
+    "monogram": "T",
+    "name": "TUDOR",
+    "subtitle": "ACADEMY",
+    "logoAlt": "Tudor Academy Crest and Logo"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNavigation": "Main navigation menu",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageSelector": "Language selection",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "enableHighContrast": "Enable high contrast mode",
+    "disableHighContrast": "Disable high contrast mode",
+    "previousProducts": "Show previous products",
+    "nextProducts": "Show next products",
+    "goToSlide": "Go to slide",
+    "closeModal": "Close dialog",
+    "fiveStarRating": "Rated five out of five stars",
+    "socialLinks": "Social media links"
+  },
+  "controls": {
+    "trLabel": "TR",
+    "enLabel": "EN",
+    "trFull": "Türkçe",
+    "enFull": "English",
+    "lightMode": "Light",
+    "darkMode": "Dark",
+    "highContrast": "High Contrast",
+    "highContrastShort": "HC"
+  },
+  "header": {
+    "nav": {
+      "home": "Home",
+      "packages": "Programs",
+      "references": "Testimonials",
+      "shop": "Store",
+      "process": "Process",
+      "about": "About"
+    },
+    "cta": "Request Consultation"
+  },
+  "hero": {
+    "eyebrow": "LGS • YKS • ACADEMIC MENTORSHIP",
+    "titleLine1": "To Reach Your Goal,",
+    "titleHighlight": "Right Plan, Strong Guidance.",
+    "description": "Throughout your LGS and YKS journey, let us reach your goals together with personalized planning, disciplined tracking, and continuous motivation.",
+    "primaryCta": "Free Introductory Session",
+    "secondaryCta": "Discover Tudor Academy",
+    "trustItems": [
+      "Tailored Study Plan",
+      "Consistent Tracking",
+      "Ongoing Mentorship"
+    ],
+    "founderName": "Zeynep Zenaida Tufan",
+    "founderRole": "Founder & Education Consultant",
+    "bookTop": "LGS",
+    "bookBottom": "YKS",
+    "imageAlt": "Tudor Academy classical study library and academic mentorship setting"
+  },
+  "valueBar": {
+    "items": [
+      {
+        "id": "expertise",
+        "icon": "graduation",
+        "title": "LGS & YKS Expertise",
+        "description": "Dedicated professional guidance tailored to national exams."
+      },
+      {
+        "id": "customPlan",
+        "icon": "target",
+        "title": "Personalized Study Plan",
+        "description": "Bespoke weekly schedules aligned with your level and target."
+      },
+      {
+        "id": "tracking",
+        "icon": "chart",
+        "title": "Progress Tracking & Analytics",
+        "description": "Regular check-ins, mock exam diagnostics, and growth reports."
+      },
+      {
+        "id": "motivation",
+        "icon": "heart",
+        "title": "Motivation & Mentorship",
+        "description": "Supporting both your academic mastery and mental resilience."
+      }
+    ]
+  },
+  "packages": {
+    "eyebrow": "EDUCATION PROGRAMS",
+    "titlePrefix": "Explore the Right Program",
+    "titleAccent": "For Your Goals",
+    "items": [
+      {
+        "id": "lgs",
+        "badge": "LGS",
+        "title": "Preparation Package",
+        "theme": "burgundy",
+        "features": [
+          "Personalized weekly study schedule",
+          "Topic mastery & question tracking",
+          "Comprehensive mock exam diagnostics",
+          "Motivation & exam process support"
+        ],
+        "cta": "Explore Details",
+        "imageAlt": "LGS preparation classical academic study volumes",
+        "summary": "Structured weekly one-on-one planning, next-generation problem-solving strategies, and transparent parent progress reports for 8th-grade students."
+      },
+      {
+        "id": "yks",
+        "badge": "YKS",
+        "title": "Preparation Package",
+        "theme": "forest",
+        "features": [
+          "Goal-oriented TYT & AYT curriculum",
+          "Concept reinforcement & test strategies",
+          "Mock exam analytics & performance tracking",
+          "University placement & career guidance"
+        ],
+        "cta": "Explore Details",
+        "imageAlt": "YKS preparation historic university campus architecture",
+        "summary": "Score-growth focused weekly study architecture, subject-by-subject mock exam diagnostics, and time/stress management for university entrance candidates."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "EDUCATION CONSULTANT",
+    "name": "Zeynep Zenaida Tufan",
+    "role": "Founder of Tudor Academy",
+    "bioPrimary": "I empower students to unlock their true potential, clarify their academic ambitions, and achieve those targets with structured planning, discipline, and lasting confidence.",
+    "bioSecondary": "Across LGS, YKS, and AGS preparation, I stand beside every student not only with academic coaching, but also with sustainable study habits and a resilient motivation system.",
+    "pillars": [
+      {
+        "id": "exam",
+        "icon": "userCheck",
+        "label": "LGS & YKS Mastery"
+      },
+      {
+        "id": "mentoring",
+        "icon": "users",
+        "label": "1-on-1 Coaching"
+      },
+      {
+        "id": "planning",
+        "icon": "layers",
+        "label": "Study Architecture"
+      },
+      {
+        "id": "support",
+        "icon": "trophy",
+        "label": "Process Guidance"
+      }
+    ],
+    "cta": "Learn More",
+    "imageAlt": "Zeynep Zenaida Tufan, Founder and Education Consultant at Tudor Academy"
+  },
+  "references": {
+    "eyebrow": "REFERENCES & TESTIMONIALS",
+    "titlePrefix": "Success Stories From Our",
+    "titleAccent": "Students & Families",
+    "description": "Authentic experiences from students and parents who achieved top exam percentiles through disciplined tracking, custom study roadmaps, and personal mentorship.",
+    "verifiedLabel": "Verified Reference",
+    "filters": {
+      "all": "All Stories",
+      "yks": "YKS Rankings",
+      "lgs": "LGS Achievements",
+      "parent": "Parent Reviews"
+    },
+    "stats": [
+      {
+        "value": "96%",
+        "label": "Weekly Study Plan Completion"
+      },
+      {
+        "value": "400+",
+        "label": "Students Mentored 1-on-1"
+      },
+      {
+        "value": "10+ Yrs",
+        "label": "Mathematics & Exam Coaching"
+      },
+      {
+        "value": "4.9 / 5",
+        "label": "Student & Parent Satisfaction"
+      }
+    ],
+    "items": [
+      {
+        "id": "ref-1",
+        "category": "yks",
+        "name": "Elif Naz K.",
+        "role": "YKS Science Track Student",
+        "achievement": "Top 4,800 Nationally • Faculty of Medicine",
+        "quote": "At the start of the year my mock scores fluctuated constantly. With Ms. Zeynep's weekly mock diagnostics and daily check-in system, we closed every single gap with pinpoint precision.",
+        "program": "YKS Monthly Tracking & Coaching"
+      },
+      {
+        "id": "ref-2",
+        "category": "lgs",
+        "name": "Kerem A.",
+        "role": "8th Grade LGS Student",
+        "achievement": "Top 0.74% National Percentile",
+        "quote": "I used to run out of time on next-generation math problems. Combining private math lessons with our weekly question-tracking planner helped me master pacing and earn admission to my dream high school.",
+        "program": "LGS Monthly Tracking & Math"
+      },
+      {
+        "id": "ref-3",
+        "category": "parent",
+        "name": "Ayşe T. (Parent)",
+        "role": "Parent of LGS Student",
+        "achievement": "Structured Parent Reporting & Calm Preparation",
+        "quote": "All the tension around studying at home completely disappeared. My son built real self-discipline, and the transparent weekly progress reports gave our entire family peace of mind.",
+        "program": "LGS Preparation Mentorship"
+      },
+      {
+        "id": "ref-4",
+        "category": "yks",
+        "name": "Mert Can D.",
+        "role": "YKS Humanities & Math Student",
+        "achievement": "Top 2,300 Nationally • Faculty of Law",
+        "quote": "Instead of rigid copy-paste schedules, we built a system tailored to my pace without sacrificing discipline. Whenever exam anxiety crept in, steady guidance kept me focused.",
+        "program": "YKS Preparation Package"
+      },
+      {
+        "id": "ref-5",
+        "category": "parent",
+        "name": "Selim B. (Parent)",
+        "role": "Parent of YKS Graduate Candidate",
+        "achievement": "65,000 National Rank Improvement",
+        "quote": "Keeping our daughter's morale strong during her gap-year retake was our biggest concern. Ms. Zeynep's academic command and warm mentorship rebuilt her confidence from the ground up.",
+        "program": "YKS 1-on-1 Mentorship"
+      },
+      {
+        "id": "ref-6",
+        "category": "yks",
+        "name": "Büşra Y.",
+        "role": "AGS & KPSS Candidate",
+        "achievement": "85% Accuracy in AGS Mathematics",
+        "quote": "Returning to exam study after a long break felt overwhelming at first. With the monthly tracking program and private math sessions, I completed every missing topic ahead of schedule.",
+        "program": "AGS Monthly Tracking & Private Math"
+      }
+    ]
+  },
+  "shopier": {
+    "eyebrow": "STORE",
+    "title": "Shopier Products",
+    "description": "Explore our personalized study planners, monthly tracking programs, and exam-focused private mathematics lessons directly in our store.",
+    "storeCta": "Visit Our Shopier Store",
+    "liveBadge": "Live Shopier Storefront",
+    "viewProduct": "Purchase on Shopier",
+    "inspectDetails": "View Details",
+    "digitalProduct": "Digital Service",
+    "inStock": "Enrollment Open",
+    "outOfStock": "Sold Out",
+    "priceLabel": "Tuition",
+    "bookHeader": "TUDOR",
+    "bookSubheader": "ACADEMY",
+    "mathSymbol": "√x",
+    "defaultCategory": "Education & Mentorship",
+    "emptyMessage": "Store listings are currently refreshing. Please visit our official Shopier storefront to view all active programs.",
+    "productsById": {
+      "50672537": {
+        "examTag": "YKS",
+        "shortTitle": "Monthly Tracking Planner",
+        "categoryLabel": "Academic Coaching",
+        "description": "Personalized YKS study strategy and weekly schedule, 4 one-on-one sessions plus daily tracking, mock exam analysis, exam anxiety coaching, and time management."
+      },
+      "50672561": {
+        "examTag": "LGS",
+        "shortTitle": "Monthly Study & Tracking Set",
+        "categoryLabel": "Academic Coaching",
+        "description": "Tailored LGS preparation roadmap, 4 mentoring sessions plus daily check-ins, topic diagnostics, mock exam evaluation, and disciplined habit building."
+      },
+      "50672389": {
+        "examTag": "AGS",
+        "shortTitle": "Monthly Tracking Planner",
+        "categoryLabel": "Digital Mentorship",
+        "description": "Comprehensive AGS study architecture with custom weekly schedules, 4 mentoring meetings plus daily tracking, topic gap analysis, and pacing strategies."
+      },
+      "50674741": {
+        "examTag": "KPSS/AGS",
+        "shortTitle": "Private Mathematics Lesson",
+        "categoryLabel": "1-on-1 Tutoring",
+        "description": "Led by an expert educator with 10+ years of experience: diagnostic placement session, subject mock analysis, custom study roadmap, and next-gen problem solving."
+      },
+      "50674696": {
+        "examTag": "LGS",
+        "shortTitle": "Private Mathematics Lesson",
+        "categoryLabel": "1-on-1 Tutoring",
+        "description": "One-on-one LGS mathematics mastery with 10+ years of teaching expertise, level assessment, mock exam diagnostics, and conceptual reasoning strategies."
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "PROGRAMS & PROCESS",
+    "title": "How Do We Work?",
+    "description": "The path to your goal grows stronger through a structured, measurable mentorship cycle.",
+    "steps": [
+      {
+        "step": "1. Discovery",
+        "icon": "calendar",
+        "description": "We discuss your goals, academic background, and expectations."
+      },
+      {
+        "step": "2. Planning",
+        "icon": "list",
+        "description": "We craft a bespoke study schedule tailored exclusively to you."
+      },
+      {
+        "step": "3. Execution",
+        "icon": "chart",
+        "description": "We progress through consistent study, topic tracking, and mock exams."
+      },
+      {
+        "step": "4. Evaluation",
+        "icon": "target",
+        "description": "We analyze your growth together and refine your roadmap weekly."
+      }
+    ]
+  },
+  "ctaBanner": {
+    "title": "Let's Reach Your Goals Together.",
+    "description": "If you are ready to move forward on your exam journey with a structured, dedicated mentor by your side, get in touch today.",
+    "button": "Request Consultation",
+    "imageAlt": "Tudor Academy antique globe and leather-bound study books"
+  },
+  "modal": {
+    "eyebrow": "FREE INTRODUCTORY CALL & CONTACT",
+    "title": "Let's Design Your Academic Roadmap Together",
+    "description": "Select the exam program you are interested in and connect with us immediately via WhatsApp, email, or our official Shopier store.",
+    "selectProgramLabel": "Program of Interest",
+    "programOptions": [
+      "LGS Preparation & Monthly Tracking",
+      "YKS Preparation & Monthly Tracking",
+      "AGS / KPSS Monthly Tracking",
+      "1-on-1 Private Mathematics Lesson"
+    ],
+    "studentNoteLabel": "Brief Note (Grade / Target)",
+    "studentNotePlaceholder": "E.g., 12th-grade science student seeking weekly study planning and mock exam analysis.",
+    "whatsappCta": "Schedule via WhatsApp",
+    "emailCta": "Send an Email",
+    "shopierCta": "Browse Shopier Packages",
+    "whatsappGreeting": "Hello Tudor Academy, I would like to request information and an introductory session.",
+    "programPrefix": "Program",
+    "notePrefix": "Note"
+  },
+  "footer": {
+    "description": "Empowering students to achieve their LGS and YKS goals through personalized planning, disciplined tracking, and dedicated motivation support.",
+    "followUs": "Follow Us",
+    "columns": {
+      "quickLinks": {
+        "title": "Quick Links",
+        "links": [
+          { "label": "Home", "href": "#home" },
+          { "label": "Education Programs", "href": "#packages" },
+          { "label": "Testimonials", "href": "#references" },
+          { "label": "Store", "href": "#shop" },
+          { "label": "About Us", "href": "#about" }
+        ]
+      },
+      "programs": {
+        "title": "Our Programs",
+        "links": [
+          { "label": "LGS Preparation", "href": "#packages" },
+          { "label": "YKS Preparation", "href": "#packages" },
+          { "label": "Progress Tracking & Coaching", "href": "#process" },
+          { "label": "1-on-1 Mentorship", "href": "#about" },
+          { "label": "Study Planners", "href": "#shop" }
+        ]
+      },
+      "corporate": {
+        "title": "Academy",
+        "links": [
+          { "label": "About Us", "href": "#about" },
+          { "label": "Our Methodology", "href": "#process" },
+          { "label": "Student & Parent Stories", "href": "#references" },
+          { "label": "Contact", "href": "#contact" }
+        ]
+      },
+      "contact": {
+        "title": "Contact",
+        "email": "zeyneptufan0101@gmail.com",
+        "phone": "+90 538 061 39 61",
+        "address": "Kuşadası, Aydın • Online Across Türkiye"
+      }
+    },
+    "social": {
+      "instagram": "Instagram",
+      "instagramShort": "IG",
+      "youtube": "YouTube",
+      "youtubeShort": "YT",
+      "tiktok": "TikTok",
+      "tiktokShort": "TT",
+      "linkedin": "LinkedIn",
+      "linkedinShort": "IN"
+    },
+    "copyright": "© 2026 Tudor Academy. All rights reserved.",
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "cookies": "Cookie Policy"
+    }
+  }
+}
