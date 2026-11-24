@@ -49,15 +49,15 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Framed Portrait */}
-          <div className="lg:col-span-5">
-            <div className="relative p-2 rounded-[2rem] bg-surface border-2 border-line-gold theme-shadow-card">
+          <div className="lg:col-span-5 flex justify-center lg:justify-start">
+            <div className="relative w-full max-w-sm sm:max-w-md p-2.5 rounded-[2rem] bg-surface border-2 border-line-gold theme-shadow-card">
               <div className="overflow-hidden rounded-[1.6rem]">
                 <Image
-                  src="/assets/images/hero-study.jpg"
+                  src="/assets/images/zeynep-zenaida-tufan.jpg"
                   alt={messages.about.imageAlt}
-                  width={800}
-                  height={600}
-                  className="w-full h-72 sm:h-80 object-cover object-top"
+                  width={548}
+                  height={754}
+                  className="w-full h-[390px] sm:h-[450px] object-cover object-[35%_36%]"
                 />
               </div>
             </div>

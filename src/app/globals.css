@@ -1,11 +1,40 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
 
+/* Clean, legible ampersand override for Playfair Display's ornate ligature */
+@font-face {
+  font-family: "CleanAmpersand";
+  src:
+    local(".AppleSystemUIFont"),
+    local("Helvetica Neue"),
+    local("Helvetica"),
+    local("Segoe UI"),
+    local("Roboto"),
+    local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0026;
+}
+
+@font-face {
+  font-family: "CleanAmpersand";
+  src:
+    local("Helvetica Neue Italic"),
+    local("Segoe UI Italic"),
+    local("Arial Italic"),
+    local(".AppleSystemUIFont"),
+    local("Helvetica Neue"),
+    local("Arial");
+  font-weight: 100 900;
+  font-style: italic;
+  unicode-range: U+0026;
+}
+
 @theme inline {
   /* Fonts */
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-serif), Georgia, Cambria, serif;
-  --font-script: var(--font-script), cursive;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: "CleanAmpersand", var(--font-playfair), Georgia, Cambria, serif;
+  --font-script: var(--font-alex), cursive;
 
   /* Centralized Semantic Colors -> Tailwind Utilities */
   --color-canvas: var(--color-bg-canvas);
@@ -73,7 +102,7 @@ body {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   color: var(--color-text-primary);
   background-color: var(--color-bg-canvas);
   transition:
@@ -82,11 +111,11 @@ body {
 }
 
 .font-serif {
-  font-family: var(--font-serif);
+  font-family: "CleanAmpersand", var(--font-playfair), Georgia, Cambria, serif;
 }
 
 .font-script {
-  font-family: var(--font-script);
+  font-family: var(--font-alex), cursive;
 }
 
 /* Theme-driven corporate surfaces & gradients (zero hardcoded colors) */

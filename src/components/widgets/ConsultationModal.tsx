@@ -118,11 +118,11 @@ export default function ConsultationModal({
             <div className="flex items-center gap-3.5">
               <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-gold shrink-0">
                 <Image
-                  src="/assets/images/hero-study.jpg"
+                  src="/assets/images/zeynep-zenaida-tufan.jpg"
                   alt={messages.about.imageAlt}
-                  width={120}
-                  height={120}
-                  className="w-full h-full object-cover object-top"
+                  width={160}
+                  height={160}
+                  className="w-full h-full object-cover object-[32%_36%]"
                 />
               </div>
               <div className="min-w-0">

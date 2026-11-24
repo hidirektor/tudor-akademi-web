@@ -6,19 +6,19 @@ import { I18nProvider } from "@/context/I18nContext";
 import "./globals.css";
 
 const playfair = Playfair_Display({
-  variable: "--font-serif",
-  subsets: ["latin"],
+  variable: "--font-playfair",
+  subsets: ["latin", "latin-ext"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
+  variable: "--font-jakarta",
+  subsets: ["latin", "latin-ext"],
 });
 
 const alexBrush = Alex_Brush({
   weight: "400",
-  variable: "--font-script",
-  subsets: ["latin"],
+  variable: "--font-alex",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
