@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, Calendar, Menu, X } from "lucide-react";
 import BrandLogo from "@/components/widgets/BrandLogo";
 import { useI18n } from "@/context/I18nContext";
@@ -9,18 +9,76 @@ interface HeaderProps {
   onOpenConsultation: (defaultProgramIndex?: number) => void;
 }
 
+const SECTION_IDS = [
+  "home",
+  "packages",
+  "about",
+  "references",
+  "shop",
+  "process",
+] as const;
+
+const SCROLL_CONTAINER_ID = "app-scroll-container";
+
 export default function Header({ onOpenConsultation }: HeaderProps) {
   const { messages } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("#home");
 
   const navLinks = [
     { href: "#home", label: messages.header.nav.home },
     { href: "#packages", label: messages.header.nav.packages },
+    { href: "#about", label: messages.header.nav.about },
     { href: "#references", label: messages.header.nav.references },
     { href: "#shop", label: messages.header.nav.shop },
     { href: "#process", label: messages.header.nav.process },
-    { href: "#about", label: messages.header.nav.about },
   ];
+
+  useEffect(() => {
+    const scrollContainer = document.getElementById(SCROLL_CONTAINER_ID);
+
+    const updateActiveSection = () => {
+      const triggerOffset = 160;
+      let current = "#home";
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerOffset) {
+          current = `#${id}`;
+        }
+      }
+
+      if (scrollContainer) {
+        const atBottom =
+          scrollContainer.scrollHeight -
+            scrollContainer.scrollTop -
+            scrollContainer.clientHeight <
+          48;
+        if (atBottom) {
+          current = "#process";
+        }
+      }
+
+      setActiveHref((prev) => (prev === current ? prev : current));
+    };
+
+    const rafId = window.requestAnimationFrame(updateActiveSection);
+
+    scrollContainer?.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", updateActiveSection);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      scrollContainer?.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-header-glass backdrop-blur-md border-b border-line transition-colors">
@@ -34,7 +92,11 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
       <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Brand Crest & Wordmark */}
-          <a href="#home" className="shrink-0 rounded-lg">
+          <a
+            href="#home"
+            onClick={() => setActiveHref("#home")}
+            className="shrink-0 rounded-lg"
+          >
             <BrandLogo />
           </a>
 
@@ -43,19 +105,24 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             aria-label={messages.a11y.mainNavigation}
             className="hidden lg:flex items-center gap-7"
           >
-            {navLinks.map((item, idx) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`relative py-1.5 text-sm font-medium transition-colors ${
-                  idx === 0
-                    ? "text-ink font-semibold after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-0.5 after:bg-gold"
-                    : "text-ink-secondary hover:text-ink-brand"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navLinks.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setActiveHref(item.href)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative py-1.5 text-sm transition-colors ${
+                    isActive
+                      ? "text-ink font-semibold after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-0.5 after:bg-gold"
+                      : "font-medium text-ink-secondary hover:text-ink-brand"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Action CTA */}
@@ -95,16 +162,27 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             aria-label={messages.a11y.mainNavigation}
             className="flex flex-col space-y-1"
           >
-            {navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-ink-secondary hover:text-ink hover:bg-brand-soft transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navLinks.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => {
+                    setActiveHref(item.href);
+                    setMobileOpen(false);
+                  }}
+                  className={`px-3 py-2.5 rounded-lg text-base transition-colors ${
+                    isActive
+                      ? "bg-brand-soft text-ink-brand font-semibold"
+                      : "font-medium text-ink-secondary hover:text-ink hover:bg-brand-soft"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <button

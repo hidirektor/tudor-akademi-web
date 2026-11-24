@@ -1,0 +1,27 @@
+name: Deploy Tudor Akademi Web (Docker)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    environment: prod
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t tudor-akademi-web-img .
+
+      - name: Stop Existing Container
+        run: docker stop tudor-akademi-web || true
+
+      - name: Remove Existing Container
+        run: docker rm tudor-akademi-web || true
+
+      - name: Run New Container
+        run: docker run -d --name tudor-akademi-web --restart always --env-file .env -p 3030:3030 tudor-akademi-web-img
