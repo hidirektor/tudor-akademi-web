@@ -9,7 +9,7 @@ interface LaurelProps {
 export default function LaurelIcon({
   className = "w-6 h-6",
   side = "both",
-  color = "#dfaa43",
+  color = "var(--color-accent-gold)",
 }: LaurelProps) {
   if (side === "left") {
     return (

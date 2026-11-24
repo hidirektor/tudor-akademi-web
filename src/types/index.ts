@@ -1,40 +1,20 @@
-export interface NavItem {
-  label: string;
-  href: string;
-  isActive?: boolean;
-}
+export type CoverVariant = "burgundy" | "cream" | "forest" | "beige";
+export type PlannerIconVariant = "calendar" | "book" | "check" | "math" | "root";
 
-export interface FeatureCardItem {
+export interface ShopierProduct {
   id: string;
-  title: string;
-  description: string;
-  icon: string;
+  url: string;
+  rawTitle: string;
+  rawDescription: string;
+  priceFormatted: string;
+  imageUrl: string;
+  isDigital: boolean;
+  inStock: boolean;
+  coverVariant: CoverVariant;
+  iconVariant: PlannerIconVariant;
 }
 
-export interface PackageItem {
-  id: "lgs" | "yks";
-  badge: string;
-  title: string;
-  features: string[];
-  image: string;
-  theme: "burgundy" | "forest";
-  actionText: string;
-}
-
-export interface ShopProduct {
-  id: string;
-  title: string;
-  category: string;
-  badge?: string;
-  coverColor: "burgundy" | "cream" | "green" | "beige";
-  iconType: "calendar" | "book" | "check" | "math" | "root";
-  subtitle: string;
-  price?: string;
-}
-
-export interface ProcessStep {
-  stepNumber: number;
-  title: string;
-  description: string;
-  icon: string;
+export interface ShopierStoreData {
+  storeUrl: string;
+  products: ShopierProduct[];
 }

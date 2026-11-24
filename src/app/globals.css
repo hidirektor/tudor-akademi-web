@@ -1,40 +1,76 @@
 @import "tailwindcss";
+@import "../styles/theme.css";
 
-:root {
-  --background: #fbf9f5;
-  --foreground: #221c19;
+@theme inline {
+  /* Fonts */
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-serif), Georgia, Cambria, serif;
   --font-script: var(--font-script), cursive;
 
-  /* Brand Palette */
-  --burgundy-950: #1b040a;
-  --burgundy-900: #290711;
-  --burgundy-800: #380d19;
-  --burgundy-700: #4a1222;
-  --burgundy-600: #6b182f;
-  
-  --gold-500: #dfaa43;
-  --gold-400: #f0c366;
-  --gold-600: #c5912c;
-  
-  --forest-900: #0d2417;
-  --forest-800: #143523;
+  /* Centralized Semantic Colors -> Tailwind Utilities */
+  --color-canvas: var(--color-bg-canvas);
+  --color-section-alt: var(--color-bg-section-alt);
+  --color-surface: var(--color-bg-surface);
+  --color-elevated: var(--color-bg-elevated);
+  --color-muted-bg: var(--color-bg-muted);
+  --color-header-bg: var(--color-bg-header);
+  --color-header-glass: var(--color-bg-header-glass);
+  --color-hero-bg: var(--color-bg-hero);
+  --color-hero-secondary: var(--color-bg-hero-secondary);
+  --color-footer-bg: var(--color-bg-footer);
+  --color-cta-bg: var(--color-bg-cta);
+
+  --color-planner-burgundy: var(--color-planner-burgundy);
+  --color-planner-burgundy-edge: var(--color-planner-burgundy-edge);
+  --color-planner-cream: var(--color-planner-cream);
+  --color-planner-cream-edge: var(--color-planner-cream-edge);
+  --color-planner-forest: var(--color-planner-forest);
+  --color-planner-forest-edge: var(--color-planner-forest-edge);
+  --color-planner-beige: var(--color-planner-beige);
+  --color-planner-beige-edge: var(--color-planner-beige-edge);
+
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-ink-burgundy: var(--color-text-accent-burgundy);
+  --color-on-dark: var(--color-text-on-dark);
+  --color-on-dark-secondary: var(--color-text-on-dark-secondary);
+  --color-on-dark-muted: var(--color-text-on-dark-muted);
+  --color-on-gold: var(--color-text-on-gold);
+  --color-on-planner-light: var(--color-text-on-planner-light);
+  --color-on-planner-dark: var(--color-text-on-planner-dark);
+
+  --color-gold: var(--color-accent-gold);
+  --color-gold-light: var(--color-accent-gold-light);
+  --color-gold-strong: var(--color-accent-gold-strong);
+  --color-gold-surface: var(--color-accent-gold-surface);
+  --color-burgundy: var(--color-accent-burgundy);
+  --color-burgundy-hover: var(--color-accent-burgundy-hover);
+  --color-burgundy-soft: var(--color-accent-burgundy-soft);
+  --color-forest: var(--color-accent-forest);
+  --color-forest-soft: var(--color-accent-forest-soft);
+
+  --color-line-subtle: var(--color-border-subtle);
+  --color-line: var(--color-border-default);
+  --color-line-strong: var(--color-border-strong);
+  --color-line-gold: var(--color-border-gold);
+  --color-line-on-dark: var(--color-border-on-dark);
+  --color-focus: var(--color-focus-ring);
+  --color-scrim: var(--color-overlay-scrim);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-script: var(--font-script);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--foreground);
-  background-color: var(--background);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-canvas);
   overflow-x: hidden;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
 .font-serif {
@@ -45,29 +81,111 @@ body {
   font-family: var(--font-script);
 }
 
-/* Custom gold text shine */
+/* Theme-driven surfaces & gradients (zero hardcoded colors) */
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      circle at 75% 32%,
+      var(--color-bg-hero-secondary) 0%,
+      var(--color-bg-hero) 64%
+    );
+}
+
+.cta-atmosphere {
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      var(--color-bg-hero-secondary) 0%,
+      var(--color-bg-cta) 72%
+    );
+}
+
+.card-gradient-burgundy {
+  background: linear-gradient(
+    135deg,
+    var(--color-card-burgundy-start) 0%,
+    var(--color-card-burgundy-end) 100%
+  );
+}
+
+.card-gradient-forest {
+  background: linear-gradient(
+    135deg,
+    var(--color-card-forest-start) 0%,
+    var(--color-card-forest-end) 100%
+  );
+}
+
+.gold-cta-surface {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-gold-light) 0%,
+    var(--color-accent-gold) 65%,
+    var(--color-accent-gold-strong) 100%
+  );
+  color: var(--color-text-on-gold);
+}
+
+[data-contrast="high"] .gold-cta-surface {
+  background: var(--color-accent-gold);
+  color: var(--color-text-on-gold);
+}
+
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f5d68d 0%, #dfaa43 50%, #c5912c 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-gold-light) 0%,
+    var(--color-accent-gold) 55%,
+    var(--color-accent-gold-strong) 100%
+  );
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Custom scrollbar */
+[data-contrast="high"] .gold-gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-accent-gold);
+}
+
+.theme-shadow-card {
+  box-shadow: 0 18px 44px -14px var(--color-shadow-ambient);
+}
+
+.theme-shadow-strong {
+  box-shadow: 0 24px 56px -16px var(--color-shadow-strong);
+}
+
+.theme-card-border {
+  border-width: var(--border-width-card);
+}
+
+/* Accessible focus ring across normal and high-contrast modes */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar driven by centralized theme tokens */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #240710;
+  background: var(--color-scrollbar-track);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #501726;
+  background: var(--color-scrollbar-thumb);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #782339;
+  background: var(--color-scrollbar-thumb-hover);
 }
 
 ::selection {
-  background: #dfaa43;
-  color: #240710;
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
 }
