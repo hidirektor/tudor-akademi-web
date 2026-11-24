@@ -15,7 +15,7 @@ export default function ShopierSideWidget() {
       rel="noopener noreferrer"
       aria-label={messages.floating.shopierAria}
       title={messages.floating.shopierAria}
-      className="fixed left-0 top-1/2 -translate-y-1/2 z-40 group flex items-center gap-2.5 pl-2.5 pr-3 sm:pl-3 sm:pr-4 py-3 rounded-r-2xl bg-surface hover:bg-brand text-ink hover:text-on-dark border border-l-0 border-line-strong hover:border-brand theme-shadow-strong transition-all duration-200"
+      className="fixed left-0 bottom-6 z-40 group flex items-center gap-2.5 pl-2.5 pr-3 sm:pl-3 sm:pr-4 py-3 rounded-r-2xl bg-surface hover:bg-brand text-ink hover:text-on-dark border border-l-0 border-line-strong hover:border-brand theme-shadow-strong transition-all duration-200"
     >
       <span className="w-8 h-8 rounded-xl bg-brand group-hover:bg-gold text-on-dark group-hover:text-on-gold flex items-center justify-center shrink-0 transition-colors">
         <ShoppingBag className="w-4 h-4" aria-hidden="true" />

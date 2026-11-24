@@ -4,21 +4,37 @@ import React, { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
 
+const SCROLL_CONTAINER_ID = "app-scroll-container";
+
 export default function ScrollToTopButton() {
   const { messages } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const scrollContainer = document.getElementById(SCROLL_CONTAINER_ID);
+
     const onScroll = () => {
-      setVisible(window.scrollY > 320);
+      const currentScroll = scrollContainer
+        ? scrollContainer.scrollTop
+        : window.scrollY;
+      setVisible(currentScroll > 320);
     };
 
     onScroll();
+    scrollContainer?.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    return () => {
+      scrollContainer?.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const handleScrollTop = () => {
+    const scrollContainer = document.getElementById(SCROLL_CONTAINER_ID);
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

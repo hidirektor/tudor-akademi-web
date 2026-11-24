@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Header from "@/components/sections/Header";
 import HeroSection from "@/components/sections/HeroSection";
 import PackagesSection from "@/components/sections/PackagesSection";
+import ValueBarSection from "@/components/sections/ValueBarSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ReferencesSection from "@/components/sections/ReferencesSection";
 import ShopierSection from "@/components/sections/ShopierSection";
@@ -29,19 +30,31 @@ export default function HomePageClient({ storeData }: HomePageClientProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
-      <Header onOpenConsultation={handleOpenConsultation} />
+    <>
+      <div
+        id="app-scroll-container"
+        className="h-dvh w-full overflow-y-auto overflow-x-hidden scroll-smooth flex flex-col bg-canvas text-ink"
+      >
+        <Header onOpenConsultation={handleOpenConsultation} />
 
-      <main id="main-content" className="flex-1">
-        <HeroSection onOpenConsultation={handleOpenConsultation} />
-        <PackagesSection onOpenConsultation={handleOpenConsultation} />
-        <AboutSection onOpenConsultation={handleOpenConsultation} />
-        <ReferencesSection />
-        <ShopierSection storeData={storeData} />
-        <ProcessAndCtaSection onOpenConsultation={handleOpenConsultation} />
-      </main>
+        <main id="main-content" className="flex-1">
+          <HeroSection
+            storeData={storeData}
+            onOpenConsultation={handleOpenConsultation}
+          />
+          <PackagesSection
+            storeData={storeData}
+            onOpenConsultation={handleOpenConsultation}
+          />
+          <ValueBarSection />
+          <AboutSection onOpenConsultation={handleOpenConsultation} />
+          <ReferencesSection />
+          <ShopierSection storeData={storeData} />
+          <ProcessAndCtaSection onOpenConsultation={handleOpenConsultation} />
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
 
       {/* Left-Edge Docked Shopier Store Widget (opens constants URL in new tab) */}
       <ShopierSideWidget />
@@ -58,6 +71,6 @@ export default function HomePageClient({ storeData }: HomePageClientProps) {
         defaultProgramIndex={defaultProgramIndex}
         onClose={() => setModalOpen(false)}
       />
-    </div>
+    </>
   );
 }

@@ -1,188 +1,534 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useState } from "react";
 import {
-  ArrowRight,
   BarChart3,
+  BookOpen,
+  Calculator,
   Calendar,
   Check,
+  CheckSquare,
   ChevronDown,
+  ChevronRight,
+  Compass,
+  ExternalLink,
+  FileText,
+  FolderOpen,
   GraduationCap,
-  Heart,
-  PlayCircle,
-  Target,
+  Lock,
+  Plus,
+  Search,
+  ShieldCheck,
+  Sigma,
+  Star,
 } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
+import { SHOPIER_STORE_URL } from "@/lib/constants";
+import type { ShopierStoreData } from "@/types";
 
 interface HeroSectionProps {
+  storeData: ShopierStoreData;
   onOpenConsultation: (defaultProgramIndex?: number) => void;
 }
 
-export default function HeroSection({ onOpenConsultation }: HeroSectionProps) {
+export default function HeroSection({
+  storeData,
+  onOpenConsultation,
+}: HeroSectionProps) {
   const { messages } = useI18n();
+  const ws = messages.heroWorkspace;
 
-  const renderValueIcon = (icon: string) => {
-    const common = "w-7 h-7 text-ink-brand";
+  const [activeProgramIdx, setActiveProgramIdx] = useState(0);
+  const [activeQuickViewIdx, setActiveQuickViewIdx] = useState(0);
+  const [openFolderIdx, setOpenFolderIdx] = useState(0);
+
+  const activeProgram = ws.programs[activeProgramIdx] ?? ws.programs[0];
+  const RAIL_TOP_OFFSET = 28;
+  const RAIL_ITEM_HEIGHT = 76;
+
+  const matchedShopierProduct = storeData.products.find(
+    (item) => item.id === activeProgram.shopierId,
+  );
+  const activeProductUrl = matchedShopierProduct
+    ? matchedShopierProduct.url
+    : SHOPIER_STORE_URL;
+  const activeProductPrice = matchedShopierProduct
+    ? matchedShopierProduct.priceFormatted
+    : "";
+
+  const handleSelectProgram = (index: number) => {
+    setActiveProgramIdx(index);
+    setOpenFolderIdx(0);
+  };
+
+  const renderProgramIcon = (icon: string, className: string) => {
     switch (icon) {
       case "graduation":
-        return <GraduationCap className={common} aria-hidden="true" />;
-      case "target":
-        return <Target className={common} aria-hidden="true" />;
-      case "chart":
-        return <BarChart3 className={common} aria-hidden="true" />;
+        return <GraduationCap className={className} aria-hidden="true" />;
+      case "compass":
+        return <Compass className={className} aria-hidden="true" />;
+      case "book":
+        return <BookOpen className={className} aria-hidden="true" />;
+      case "calculator":
+        return <Calculator className={className} aria-hidden="true" />;
       default:
-        return <Heart className={common} aria-hidden="true" />;
+        return <Sigma className={className} aria-hidden="true" />;
     }
   };
 
+  const quickViewIcons = [FileText, Star, BarChart3, CheckSquare];
+
   return (
-    <section id="home" className="relative">
-      {/* Full-Viewport Executive Hero Stage (Adapts to Light & Dark Mode) */}
-      <div className="hero-atmosphere relative overflow-hidden min-h-[calc(100svh-5rem)] flex flex-col justify-between border-b border-line transition-colors">
-        {/* Main Centered Hero Content */}
-        <div className="flex-1 flex items-center py-8 sm:py-10 lg:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Copy Column */}
-              <div className="lg:col-span-6 space-y-6 text-left">
-                <p className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-[0.24em] uppercase font-bold text-gold-ink">
-                  {messages.hero.eyebrow}
-                </p>
+    <section id="home" className="relative scroll-mt-20">
+      {/* Full-Bleed 100% Width & Full-Viewport Height Workspace Hero */}
+      <div className="relative w-full min-h-[calc(100svh-5rem)] lg:h-[calc(100svh-5rem)] flex flex-col border-b border-line bg-surface overflow-hidden">
+        {/* Mobile / Tablet Top Program Switcher Rail (< lg) */}
+        <div
+          role="tablist"
+          aria-label={ws.railProgramsAria}
+          className="lg:hidden bg-workspace-rail px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto shrink-0"
+        >
+          {ws.programs.map((prog, idx) => {
+            const isSelected = idx === activeProgramIdx;
+            return (
+              <button
+                key={prog.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => handleSelectProgram(idx)}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-workspace-sidebar text-ink-brand"
+                    : "text-on-dark-secondary hover:text-on-dark"
+                }`}
+              >
+                {renderProgramIcon(prog.icon, "w-4 h-4 shrink-0")}
+                <span>{prog.railLabel}</span>
+              </button>
+            );
+          })}
+        </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] text-ink font-medium">
-                  <span className="block">{messages.hero.titleLine1}</span>
-                  <span className="block italic gold-gradient-text mt-1.5">
-                    {messages.hero.titleHighlight}
+        {/* Full-Width 4-Pane Desktop Workspace Grid */}
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[96px_264px_minmax(0,1fr)_348px] xl:grid-cols-[106px_292px_minmax(0,1fr)_384px] 2xl:grid-cols-[114px_316px_minmax(0,1fr)_420px] min-h-0 w-full">
+          {/* PANE 1: Sculpted Royal/Oxford Navy Sidebar Rail with Fixed-Slot Sliding Cutout */}
+          <aside
+            aria-label={ws.railProgramsAria}
+            className="hidden lg:flex flex-col relative bg-workspace-sidebar h-full select-none min-h-0 overflow-hidden"
+          >
+            {/* Animated Sculpted Background Layer (Curves Glide Without Moving Icons) */}
+            <div
+              className="absolute inset-0 flex flex-col pointer-events-none"
+              aria-hidden="true"
+            >
+              <div
+                style={{
+                  height: `${RAIL_TOP_OFFSET + activeProgramIdx * RAIL_ITEM_HEIGHT}px`,
+                }}
+                className="w-full shrink-0 bg-workspace-rail rounded-br-[28px] transition-[height] duration-300 ease-out"
+              />
+              <div
+                style={{ height: `${RAIL_ITEM_HEIGHT}px` }}
+                className="w-full shrink-0 bg-workspace-sidebar"
+              />
+              <div className="w-full flex-1 min-h-[28px] bg-workspace-rail rounded-tr-[28px]" />
+            </div>
+
+            {/* Static Fixed-Height Program Buttons (Identical Icon & Text Sizing) */}
+            <div
+              role="tablist"
+              style={{ paddingTop: `${RAIL_TOP_OFFSET}px` }}
+              className="relative z-10 flex flex-col w-full"
+            >
+              {ws.programs.map((prog, idx) => {
+                const isSelected = idx === activeProgramIdx;
+                return (
+                  <button
+                    key={prog.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectProgram(idx)}
+                    style={{ height: `${RAIL_ITEM_HEIGHT}px` }}
+                    className={`group w-full shrink-0 flex flex-col items-center justify-center gap-1.5 px-2 text-center transition-colors duration-200 cursor-pointer ${
+                      isSelected
+                        ? "text-ink-brand font-bold"
+                        : "text-on-dark-secondary hover:text-on-dark font-medium"
+                    }`}
+                  >
+                    {renderProgramIcon(
+                      prog.icon,
+                      `w-5 h-5 shrink-0 transition-colors duration-200 ${
+                        isSelected
+                          ? "text-ink-brand"
+                          : "text-on-dark-secondary group-hover:text-gold-light"
+                      }`,
+                    )}
+                    <span className="text-xs leading-tight tracking-tight">
+                      {prog.railLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* PANE 2: Secondary Curriculum Folder Sidebar (merges seamlessly with active tab on left) */}
+          <aside className="hidden lg:flex flex-col bg-workspace-sidebar border-r border-line-subtle px-6 py-6 overflow-y-auto space-y-5 min-h-0">
+            <div className="space-y-3.5">
+              <h2 className="font-serif text-xl font-bold text-ink leading-snug">
+                {activeProgram.sidebarTitle}
+              </h2>
+
+              {/* Mini Quick Filter Strip */}
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface border border-line-subtle">
+                {[FolderOpen, Calendar, Search].map((IconComp, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setActiveQuickViewIdx(i)}
+                    aria-label={ws.quickViews[i]}
+                    className={`py-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                      activeQuickViewIdx === i
+                        ? "bg-brand-soft text-ink-brand"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <IconComp className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Views */}
+            <ul className="space-y-1">
+              {ws.quickViews.map((viewLabel, idx) => {
+                const ViewIcon = quickViewIcons[idx % quickViewIcons.length];
+                const isViewActive = idx === activeQuickViewIdx;
+                return (
+                  <li key={viewLabel}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveQuickViewIdx(idx)}
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                        isViewActive
+                          ? "bg-surface text-ink font-semibold theme-shadow-card border border-line-subtle"
+                          : "text-ink-secondary hover:text-ink hover:bg-surface"
+                      }`}
+                    >
+                      <ViewIcon
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isViewActive ? "text-ink-brand" : "text-ink-muted"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{viewLabel}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Expandable Curriculum Folders */}
+            <div className="pt-3 border-t border-line-subtle space-y-2.5">
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-muted px-1">
+                {ws.foldersHeading}
+              </p>
+
+              <div className="space-y-1.5">
+                {activeProgram.folders.map((folder, fIdx) => {
+                  const isOpen = openFolderIdx === fIdx;
+                  return (
+                    <div key={folder.name} className="space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFolderIdx(isOpen ? -1 : fIdx)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold text-ink hover:bg-surface transition-colors text-left cursor-pointer"
+                      >
+                        {isOpen ? (
+                          <ChevronDown
+                            className="w-3.5 h-3.5 text-ink-brand shrink-0"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ChevronRight
+                            className="w-3.5 h-3.5 text-ink-muted shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="truncate">{folder.name}</span>
+                      </button>
+
+                      {isOpen && (
+                        <ul className="pl-6 pr-1 space-y-1">
+                          {folder.items.map((subItem) => (
+                            <li
+                              key={subItem}
+                              className="text-[0.74rem] text-ink-secondary py-1 leading-snug border-l border-line pl-2.5"
+                            >
+                              {subItem}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </aside>
+
+          {/* PANE 3: Main Curriculum Document Spine */}
+          <div className="bg-surface flex flex-col justify-between px-5 py-6 sm:px-8 lg:px-10 xl:px-14 overflow-y-auto min-h-0">
+            <div className="space-y-6">
+              {/* Top Breadcrumb & Action Buttons */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line-subtle">
+                <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted min-w-0">
+                  <FileText
+                    className="w-3.5 h-3.5 text-ink-brand shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="hidden sm:inline truncate">
+                    {ws.breadcrumbRoot}
                   </span>
-                </h1>
+                  <ChevronRight
+                    className="hidden sm:inline w-3.5 h-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{activeProgram.categoryCrumb}</span>
+                  <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-ink truncate">
+                    {activeProgram.docCrumb}
+                  </span>
+                </div>
 
-                <p className="text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed">
-                  {messages.hero.description}
-                </p>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={activeProductUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-line-strong bg-surface hover:border-brand text-ink text-xs font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-ink-brand" aria-hidden="true" />
+                    <span>{ws.shopierBtn}</span>
+                  </a>
 
-                {/* CTA Actions */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                   <button
                     type="button"
-                    onClick={() => onOpenConsultation(0)}
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full gold-cta-surface font-semibold text-sm sm:text-base theme-shadow-strong hover:opacity-95 transition-opacity cursor-pointer"
+                    onClick={() => onOpenConsultation(activeProgram.modalIndex)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-on-dark text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{messages.hero.primaryCta}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{ws.consultBtn}</span>
                   </button>
-
-                  <a
-                    href="#packages"
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-line-strong bg-surface text-ink hover:border-brand hover:text-ink-brand font-medium text-sm sm:text-base theme-shadow-card transition-colors"
-                  >
-                    <PlayCircle className="w-4 h-4 text-ink-brand shrink-0" aria-hidden="true" />
-                    <span>{messages.hero.secondaryCta}</span>
-                  </a>
                 </div>
-
-                {/* Trust Checkmarks */}
-                <ul className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-ink-secondary font-medium">
-                  {messages.hero.trustItems.map((item) => (
-                    <li key={item} className="inline-flex items-center gap-2">
-                      <Check className="w-4 h-4 text-gold-ink shrink-0" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              {/* Right Visual Stage */}
-              <div className="lg:col-span-6 relative">
-                <div className="relative rounded-3xl overflow-hidden border border-line-strong theme-card-border theme-shadow-strong bg-surface p-2">
-                  <div className="relative rounded-2xl overflow-hidden">
-                    <Image
-                      src="/assets/images/hero-study.jpg"
-                      alt={messages.hero.imageAlt}
-                      width={1200}
-                      height={900}
-                      priority
-                      className="w-full h-[300px] sm:h-[380px] lg:h-[420px] object-cover object-center"
-                    />
+              {/* Document Title & Overview */}
+              <div className="space-y-2.5">
+                <h1 className="font-serif text-2xl sm:text-3xl xl:text-4xl font-semibold text-ink leading-tight">
+                  {activeProgram.headline}
+                </h1>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-3xl">
+                  {activeProgram.overview}
+                </p>
+              </div>
 
-                    {/* Stacked LGS / YKS Corporate Emblem (Bottom Left) */}
-                    <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 flex flex-col gap-1.5">
-                      <div className="px-5 py-1.5 rounded-md card-gradient-primary border border-line-gold text-center theme-shadow-card">
-                        <span className="font-serif text-sm sm:text-base tracking-[0.2em] font-semibold text-gold">
-                          {messages.hero.bookTop}
-                        </span>
-                      </div>
-                      <div className="px-5 py-1.5 rounded-md card-gradient-primary border border-line-gold text-center theme-shadow-card translate-x-2">
-                        <span className="font-serif text-sm sm:text-base tracking-[0.2em] font-semibold text-gold">
-                          {messages.hero.bookBottom}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Founder Calligraphic Signature Overlay (Bottom Right — adapts to Light/Dark) */}
-                    <div className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 text-right bg-header-glass backdrop-blur-md px-4 py-2.5 rounded-2xl border border-line theme-shadow-card">
-                      <p className="font-script text-2xl sm:text-3xl text-ink-brand leading-none">
-                        {messages.hero.founderName}
+              {/* 4 Structured Spine Modules */}
+              <div className="space-y-4 pt-1">
+                {activeProgram.modules.map((mod) => (
+                  <div key={mod.heading} className="space-y-1.5">
+                    <h3 className="font-serif text-base sm:text-lg font-bold text-ink">
+                      {mod.heading}
+                    </h3>
+                    <div className="border-l-2 border-brand pl-4 space-y-1">
+                      <p className="text-xs sm:text-sm font-semibold text-ink">
+                        {mod.lead}
                       </p>
-                      <p className="text-[0.7rem] sm:text-xs text-ink-secondary font-medium tracking-wide mt-1">
-                        {messages.hero.founderRole}
-                      </p>
+                      <ul className="space-y-1">
+                        {mod.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="text-xs sm:text-[0.82rem] text-ink-secondary flex items-start gap-2 leading-relaxed"
+                          >
+                            <span
+                              className="w-1 h-1 rounded-full bg-ink-muted mt-2 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
+
+            {/* Bottom Prompt & Primary Action */}
+            <div className="pt-5 pb-16 lg:pb-14 mt-6 border-t border-line-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => onOpenConsultation(activeProgram.modalIndex)}
+                className="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-ink-brand text-left transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4 shrink-0 text-ink-brand" aria-hidden="true" />
+                <span>{ws.bottomPrompt}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenConsultation(activeProgram.modalIndex)}
+                className="self-end sm:self-auto shrink-0 inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-on-dark text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {ws.primaryApplyBtn}
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Bottom Animated Mouse Scroll Indicator */}
-        <div className="pb-6 pt-2 flex justify-center relative z-10">
-          <a
-            href="#highlights"
-            className="group inline-flex flex-col items-center gap-2 text-ink-muted hover:text-ink-brand transition-colors"
-          >
-            <span className="w-6 h-10 rounded-full border-2 border-line-strong group-hover:border-brand bg-surface flex justify-center pt-2 transition-colors">
-              <span
-                className="w-1.5 h-2.5 rounded-full bg-ink-brand hero-mouse-wheel"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="inline-flex items-center gap-1 text-[0.68rem] font-semibold tracking-[0.2em] uppercase">
-              <span>{messages.hero.scrollLabel}</span>
-              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </span>
-          </a>
-        </div>
-      </div>
-
-      {/* 4-Column Academic Value Proposition Bar (Target of Mouse Scroll) */}
-      <div
-        id="highlights"
-        className="bg-section-alt border-b border-line-subtle py-12 sm:py-14 scroll-mt-20 transition-colors"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-surface border border-line theme-card-border theme-shadow-card px-6 py-7 sm:px-8 sm:py-9">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-line-subtle">
-              {messages.valueBar.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-col items-center text-center px-4 space-y-2.5"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-soft border border-line-subtle flex items-center justify-center">
-                    {renderValueIcon(item.icon)}
-                  </div>
-                  <h2 className="font-serif text-base sm:text-lg font-bold text-ink">
-                    {item.title}
+          {/* PANE 4: Right Full-Pane Interactive Shopier Paywall */}
+          <aside className="bg-workspace-inspector border-t lg:border-t-0 lg:border-l border-line-subtle relative overflow-hidden min-h-0 flex flex-col">
+            <a
+              href={activeProductUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={ws.paywall.ariaLabel}
+              className="group relative flex-1 flex flex-col justify-between px-6 py-6 pb-20 overflow-hidden cursor-pointer"
+            >
+              {/* Top Header Context */}
+              <div className="relative z-10 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif text-lg font-bold text-ink">
+                    {ws.inspectorTitle}
                   </h2>
-                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-xs">
-                    {item.description}
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line text-[0.68rem] font-semibold text-ink-muted">
+                    <Lock className="w-3 h-3 text-gold-ink" aria-hidden="true" />
+                    <span>{ws.paywall.lockedTag}</span>
+                  </span>
+                </div>
+                <p className="text-xs text-ink-muted">
+                  <span>{ws.inspectorSearchPrefix} </span>
+                  <span className="font-semibold text-ink">
+                    {activeProgram.focusLabel}
+                  </span>
+                </p>
+              </div>
+
+              {/* Blurred Locked Modules Teaser Background */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-6 top-24 bottom-6 space-y-2.5 select-none pointer-events-none opacity-40 blur-[3px]"
+              >
+                {activeProgram.blocks.map((block) => (
+                  <div
+                    key={block.title}
+                    className="rounded-2xl bg-surface border border-line p-3.5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-bold text-ink truncate">
+                        {block.title}
+                      </p>
+                      <Lock className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+                    </div>
+                    <p className="text-[0.68rem] text-ink-muted">{block.meta}</p>
+                    <ul className="space-y-1">
+                      {block.items.slice(0, 2).map((itemText) => (
+                        <li
+                          key={itemText}
+                          className="text-[0.7rem] text-ink-secondary truncate"
+                        >
+                          {itemText}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {/* Foreground Paywall Conversion Card */}
+              <div className="relative z-10 my-auto pt-4">
+                <div className="rounded-3xl bg-surface border border-line-gold group-hover:border-gold theme-card-border p-5 sm:p-6 theme-shadow-strong space-y-4 transition-all duration-200 group-hover:-translate-y-0.5">
+                  {/* Lock Icon + Badge & Live Price */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="w-11 h-11 rounded-2xl bg-gold-surface border border-line-gold flex items-center justify-center shrink-0">
+                      <Lock className="w-5 h-5 text-gold-ink" aria-hidden="true" />
+                    </span>
+
+                    <div className="text-right">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-brand-soft text-ink-brand text-[0.64rem] font-bold tracking-[0.16em] uppercase">
+                        {ws.paywall.badge}
+                      </span>
+                      {activeProductPrice && (
+                        <p className="font-serif text-xl font-bold text-ink mt-0.5">
+                          {activeProductPrice}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Paywall Headline & Copy */}
+                  <div className="space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-ink leading-snug">
+                      {ws.paywall.title}
+                    </h3>
+                    <p className="text-xs text-ink-secondary leading-relaxed">
+                      {ws.paywall.description}
+                    </p>
+                  </div>
+
+                  {/* Included Perks */}
+                  <ul className="space-y-2 pt-1 border-t border-line-subtle">
+                    {ws.paywall.perks.map((perk) => (
+                      <li
+                        key={perk}
+                        className="flex items-start gap-2 text-xs text-ink font-medium leading-snug"
+                      >
+                        <Check
+                          className="w-4 h-4 text-gold-ink shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{perk}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Primary Shopier Redirect CTA */}
+                  <span className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl gold-cta-surface text-xs sm:text-sm font-bold theme-shadow-card group-hover:opacity-95 transition-opacity">
+                    <span>{ws.paywall.cta}</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </span>
+
+                  {/* Official Store Security Caption */}
+                  <p className="flex items-center justify-center gap-1.5 text-[0.68rem] font-medium text-ink-muted">
+                    <ShieldCheck
+                      className="w-3.5 h-3.5 text-gold-ink shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{ws.paywall.trustNote}</span>
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
+            </a>
+          </aside>
         </div>
+
+        {/* Elevated z-30 Centered Mouse Scroll Badge Above Hero */}
+        <a
+          href="#packages"
+          className="group absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-scroll-badge-bg text-scroll-badge-text border border-scroll-badge-border theme-card-border theme-shadow-strong hover:-translate-y-0.5 transition-all"
+        >
+          <span className="w-5 h-8 rounded-full border-2 border-gold flex justify-center pt-1.5 shrink-0">
+            <span
+              className="w-1.5 h-2 rounded-full bg-gold hero-mouse-wheel"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="text-[0.64rem] font-bold tracking-[0.2em] uppercase whitespace-nowrap leading-none">
+            {messages.hero.scrollLabel}
+          </span>
+        </a>
       </div>
     </section>
   );

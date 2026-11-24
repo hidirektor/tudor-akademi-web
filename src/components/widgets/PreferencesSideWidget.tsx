@@ -53,7 +53,7 @@ export default function PreferencesSideWidget() {
   return (
     <div
       ref={containerRef}
-      className="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex items-center"
+      className="fixed right-0 bottom-20 z-40 flex items-center"
     >
       {open ? (
         <div

@@ -67,6 +67,586 @@
     "scrollLabel": "Scroll to Explore",
     "imageAlt": "Tudor Academy classical study library and academic mentorship setting"
   },
+  "heroWorkspace": {
+    "railProgramsAria": "Academic coaching and private tutoring programs",
+    "breadcrumbRoot": "Tudor Academy",
+    "shopierBtn": "View on Shopier",
+    "consultBtn": "Book Session",
+    "primaryApplyBtn": "Apply to Program",
+    "applyModuleBtn": "Open Package on Shopier",
+    "foldersHeading": "Curriculum Folders",
+    "inspectorTitle": "Program Modules",
+    "inspectorSearchPrefix": "Active focus:",
+    "inspectorFloatingTag": "1-on-1 Mentorship",
+    "paywall": {
+      "lockedTag": "Locked Content",
+      "badge": "FULL ACCESS",
+      "title": "Unlock Full Program Access",
+      "description": "Complete your enrollment via Shopier to unlock custom weekly study templates, mock diagnostics, and 1-on-1 tracking.",
+      "perks": [
+        "Tailored weekly study & question templates",
+        "1-on-1 coaching & daily tracking access",
+        "Instant enrollment via official Shopier store"
+      ],
+      "cta": "Unlock on Shopier & Start Now",
+      "trustNote": "Verified Shopier Secure Checkout",
+      "ariaLabel": "Visit Shopier to unlock full program access"
+    },
+    "bottomPrompt": "Share your current grade and target score to launch your tailored study roadmap...",
+    "quickViews": [
+      "Full Roadmap",
+      "Priority Goals",
+      "Mock Diagnostics",
+      "Weekly Templates"
+    ],
+    "programs": [
+      {
+        "id": "yks",
+        "shopierId": "50672537",
+        "modalIndex": 1,
+        "icon": "graduation",
+        "railLabel": "YKS",
+        "sidebarTitle": "YKS Coaching",
+        "categoryCrumb": "YKS Mentorship",
+        "docCrumb": "Monthly Tracking",
+        "headline": "YKS Preparation: Strategic Planning & Monthly Tracking",
+        "overview": "Rather than generic schedules, we build a disciplined TYT & AYT study architecture tailored to your learning speed, target university rank, and daily rhythm.",
+        "focusLabel": "TYT & AYT 1-on-1 Progress Management",
+        "folders": [
+          {
+            "name": "TYT & AYT Architecture",
+            "items": [
+              "Weekly Subject & Question Allocation",
+              "Subject-by-Subject Topic Roadmap",
+              "Spaced Revision & Retention Cycle"
+            ]
+          },
+          {
+            "name": "Performance Analytics",
+            "items": [
+              "Mock Exam Score Progression",
+              "Pacing & Two-Pass Exam Strategy"
+            ]
+          },
+          {
+            "name": "Mindset & Placement",
+            "items": [
+              "Exam Anxiety Resilience",
+              "University & Department Targeting"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Module #1: Diagnostic Assessment & Personal Study Architecture",
+            "lead": "Objective: Build a realistic, high-yield weekly schedule aligned with current mock baselines",
+            "bullets": [
+              "Priority matrix for closing TYT and AYT topic gaps",
+              "Balanced integration of school, course, and independent study hours",
+              "Curated textbook and question-bank matching for your exact level"
+            ]
+          },
+          {
+            "heading": "Module #2: 4 Monthly 1-on-1 Sessions & Daily Check-Ins",
+            "lead": "Objective: Eliminate procrastination and sustain consistent daily execution",
+            "bullets": [
+              "Daily task verification with immediate adjustments when schedules shift",
+              "Weekly one-on-one strategy reviews to refine next week's targets"
+            ]
+          },
+          {
+            "heading": "Module #3: Mock Exam Diagnostics & Score Acceleration",
+            "lead": "Objective: Convert missed and skipped questions into reliable net score gains",
+            "bullets": [
+              "Micro-topic breakdown of full-length and subject-specific mock exams"
+            ]
+          },
+          {
+            "heading": "Module #4: Exam Pacing, Stress Mastery & Career Guidance",
+            "lead": "Objective: Maximize composure and time control under real exam conditions",
+            "bullets": [
+              "Section ordering, optical sheet pacing, and mental resilience coaching"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "Comprehensive YKS Monthly Tracking",
+            "meta": "5 Blocks",
+            "items": [
+              "Custom weekly TYT & AYT study roadmap",
+              "4 one-on-one online coaching sessions per month",
+              "Daily question, topic, and task check-in system",
+              "In-depth full and subject mock exam diagnostics",
+              "Time management and exam anxiety mentorship"
+            ]
+          },
+          {
+            "title": "TYT Speed & Core Consistency",
+            "meta": "4 Blocks",
+            "items": [
+              "Daily reading comprehension and word-problem routines",
+              "Timed subject mini-mock calendar",
+              "Rapid summary review checkpoints"
+            ]
+          },
+          {
+            "title": "AYT Subject Mastery & Depth",
+            "meta": "4 Blocks",
+            "items": [
+              "Advanced workbook and fascicle pairing per track",
+              "Past national exam pattern workshops",
+              "Targeted topic-completion sprints"
+            ]
+          },
+          {
+            "title": "Parent Progress Transparency",
+            "meta": "3 Blocks",
+            "items": [
+              "Clear weekly completion summaries",
+              "Monthly net-score growth report card"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ags",
+        "shopierId": "50672389",
+        "modalIndex": 2,
+        "icon": "compass",
+        "railLabel": "AGS",
+        "sidebarTitle": "AGS Tracking",
+        "categoryCrumb": "AGS Coaching",
+        "docCrumb": "Academy Entrance Exam",
+        "headline": "AGS Monthly Tracking: Structured Discipline & Topic Mastery",
+        "overview": "Maximize your preparation efficiency for the Academy Entrance Exam (AGS) through custom weekly planning, daily accountability check-ins, and precision mock diagnostics.",
+        "focusLabel": "AGS Curriculum & Pacing System",
+        "folders": [
+          {
+            "name": "AGS Study Plan",
+            "items": [
+              "Verbal & Quantitative Reasoning Balance",
+              "History, Geography & Civic Law Timeline",
+              "Weekly Retention Blocks"
+            ]
+          },
+          {
+            "name": "Mock & Question Tracking",
+            "items": [
+              "Topic-Level Accuracy Diagnostics",
+              "Section Time-Budget Mastery"
+            ]
+          },
+          {
+            "name": "Process Continuity",
+            "items": [
+              "Flexible Schedules for Busy Candidates",
+              "Momentum & Consistency Coaching"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Module #1: Complete AGS Syllabus Mapping & Baseline Review",
+            "lead": "Objective: Construct a zero-gap personal calendar tailored to current AGS weightings",
+            "bullets": [
+              "Balanced distribution across quantitative, verbal, and general culture subjects",
+              "Realistic daily task blocks adapted to your available study hours",
+              "Targeted resource and question-volume planning"
+            ]
+          },
+          {
+            "heading": "Module #2: 4 Coaching Meetings + Daily Accountability",
+            "lead": "Objective: Maintain steady discipline without burnout across long preparation cycles",
+            "bullets": [
+              "Daily study log verification and actionable mentor feedback",
+              "Weekly one-on-one sessions to calibrate upcoming study blocks"
+            ]
+          },
+          {
+            "heading": "Module #3: AGS Mock & Topic Gap Diagnostics",
+            "lead": "Objective: Identify and resolve recurring score leaks early",
+            "bullets": [
+              "Targeted remediation sprints driven by mock exam error patterns"
+            ]
+          },
+          {
+            "heading": "Module #4: Exam Execution & Stress Control",
+            "lead": "Objective: Navigate exam day with sharp focus and controlled pacing",
+            "bullets": [
+              "Optimal section transition order and time-check drills"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "AGS Monthly Tracking & Coaching",
+            "meta": "5 Blocks",
+            "items": [
+              "Personalized weekly AGS study schedule",
+              "4 monthly one-on-one evaluation and planning calls",
+              "Daily task and question tracking system",
+              "Detailed topic and mock exam analysis",
+              "Exam stress and pacing mentorship"
+            ]
+          },
+          {
+            "title": "Verbal & Quantitative Daily Routine",
+            "meta": "4 Blocks",
+            "items": [
+              "Daily paragraph and analytical logic drills",
+              "Core and next-gen math speed building",
+              "Weekly accuracy checkpoints"
+            ]
+          },
+          {
+            "title": "Culture & Legislation Retention",
+            "meta": "3 Blocks",
+            "items": [
+              "Spaced-repetition review schedule",
+              "Question-driven concept consolidation"
+            ]
+          },
+          {
+            "title": "Final Sprint & Serial Mocks",
+            "meta": "3 Blocks",
+            "items": [
+              "High-frequency mock diagnostics and gap closure",
+              "Full exam-day timing rehearsals"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lgs",
+        "shopierId": "50672561",
+        "modalIndex": 0,
+        "icon": "book",
+        "railLabel": "LGS",
+        "sidebarTitle": "LGS Coaching",
+        "categoryCrumb": "LGS Mentorship",
+        "docCrumb": "Top High School Goal",
+        "headline": "LGS Preparation: Next-Gen Problem Strategy & Close Tracking",
+        "overview": "We help 8th-grade students balance schoolwork and LGS preparation smoothly through daily question tracking, skill-based test strategies, and calm parent communication.",
+        "focusLabel": "8th Grade 1-on-1 LGS Mentorship",
+        "folders": [
+          {
+            "name": "LGS Study Rhythm",
+            "items": [
+              "School GPA & LGS Balance",
+              "Daily Next-Gen Question Quotas",
+              "Reading & Comprehension Habit"
+            ]
+          },
+          {
+            "name": "Session Diagnostics",
+            "items": [
+              "Verbal & Quantitative Session Review",
+              "Mistake-Log Mastery System"
+            ]
+          },
+          {
+            "name": "Family & Student Synergy",
+            "items": [
+              "Weekly Parent Progress Briefings",
+              "Confidence & Exam Motivation"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Module #1: Tailored Weekly 8th-Grade Study Plan",
+            "lead": "Objective: Build ownership and steady habits without overwhelming the student",
+            "bullets": [
+              "Gradual progression from foundational drills to next-gen LGS problems",
+              "Subject-by-subject weekly topic and question targets",
+              "Seamless alignment with school exams and homework deadlines"
+            ]
+          },
+          {
+            "heading": "Module #2: 4 Mentoring Calls + Daily Question Tracking",
+            "lead": "Objective: Replace home study friction with supportive professional accountability",
+            "bullets": [
+              "Daily verification of solved questions and completed study blocks",
+              "Weekly one-on-one review to co-design the upcoming schedule"
+            ]
+          },
+          {
+            "heading": "Module #3: Skill-Based Mock Exam Diagnostics",
+            "lead": "Objective: Eliminate attention slips and time pressure in verbal and quantitative sessions",
+            "bullets": [
+              "Root-cause analysis of missed multi-step reasoning questions"
+            ]
+          },
+          {
+            "heading": "Module #4: Exam Confidence & High School Goal Vision",
+            "lead": "Objective: Keep intrinsic motivation strong toward top national percentiles",
+            "bullets": [
+              "Target high-school milestone coaching and transparent parent updates"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "LGS Monthly Tracking & Guidance Set",
+            "meta": "5 Blocks",
+            "items": [
+              "Custom weekly 8th-grade LGS study schedule",
+              "4 monthly 1-on-1 sessions plus daily tracking",
+              "Verbal and quantitative mock exam diagnostics",
+              "Next-generation question and pacing strategies",
+              "Consistent parent updates and motivation support"
+            ]
+          },
+          {
+            "title": "Next-Gen Reasoning Bridge",
+            "meta": "4 Blocks",
+            "items": [
+              "Step-by-step transition from core concepts to complex scenarios",
+              "Chart, table, and visual problem interpretation",
+              "Follow-up tracking on previously missed questions"
+            ]
+          },
+          {
+            "title": "Quantitative Session Pacing",
+            "meta": "3 Blocks",
+            "items": [
+              "Optimal time split between Mathematics and Science",
+              "Two-pass technique to protect net accuracy"
+            ]
+          },
+          {
+            "title": "Break-Week Revision Camps",
+            "meta": "3 Blocks",
+            "items": [
+              "Mid-term and semester gap-closing schedules",
+              "Official MEB sample question workshops"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kpssMath",
+        "shopierId": "50674741",
+        "modalIndex": 3,
+        "icon": "calculator",
+        "railLabel": "KPSS Math",
+        "sidebarTitle": "KPSS / AGS Math",
+        "categoryCrumb": "1-on-1 Tutoring",
+        "docCrumb": "KPSS & AGS Mathematics",
+        "headline": "KPSS / AGS Private Math: Conceptual Mastery & Speed",
+        "overview": "Backed by 10+ years of specialist teaching experience, we replace rote memorization with deep mathematical reasoning across algebra, word problems, and quantitative logic.",
+        "focusLabel": "1-on-1 Lessons With 10+ Yrs Specialist Educator",
+        "folders": [
+          {
+            "name": "Core & Algebra Track",
+            "items": [
+              "Number Systems & Digit Analysis",
+              "Rational, Exponential & Radical Expressions",
+              "Functions, Operations & Modular Math"
+            ]
+          },
+          {
+            "name": "Word Problems & Logic",
+            "items": [
+              "Equation Setup, Percentages & Profit-Loss",
+              "Motion, Work & Chart Problems",
+              "Data Interpretation & Quantitative Logic"
+            ]
+          },
+          {
+            "name": "Timed Subject Drills",
+            "items": [
+              "Timed Math Section Mocks",
+              "Tailored Post-Lesson Assignments"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Module #1: First-Session Diagnostic & Custom Math Roadmap",
+            "lead": "Objective: Assess foundational fluency and design a tailored syllabus from beginner to advanced",
+            "bullets": [
+              "Evaluation of arithmetic speed, algebraic manipulation, and equation setup",
+              "Topic prioritization matched to your target exam score",
+              "Curated worksheets and question-bank selection"
+            ]
+          },
+          {
+            "heading": "Module #2: Concept-First Instruction & Problem Translation",
+            "lead": "Objective: Build adaptable analytical thinking rather than fragile formula memorization",
+            "bullets": [
+              "Original problem sets aligned 1-to-1 with KPSS and AGS standards",
+              "Rapid translation of complex word problems into clean equations"
+            ]
+          },
+          {
+            "heading": "Module #3: Subject Mock Diagnostics & Pacing",
+            "lead": "Objective: Achieve maximum accuracy within strict exam time limits",
+            "bullets": [
+              "End-of-unit diagnostic quizzes and timed math mock error reviews"
+            ]
+          },
+          {
+            "heading": "Module #4: Structured Homework & Question Follow-Up",
+            "lead": "Objective: Cement live lesson breakthroughs through guided weekly practice",
+            "bullets": [
+              "Weekly assignment checks and one-on-one review of challenging problems"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "KPSS / AGS 1-on-1 Mathematics Package",
+            "meta": "5 Blocks",
+            "items": [
+              "Live 1-on-1 lessons with a 10+ year specialist educator",
+              "Comprehensive first-lesson diagnostic placement",
+              "Personalized weekly math study and homework roadmap",
+              "Regular mathematics subject mock analysis",
+              "Word-problem and quantitative logic speed strategies"
+            ]
+          },
+          {
+            "title": "Foundations to Advanced Algebra",
+            "meta": "4 Blocks",
+            "items": [
+              "Error-free arithmetic and core algebraic fluency",
+              "Exponents, radicals, and factoring shortcuts",
+              "Past KPSS & AGS algebra question analysis"
+            ]
+          },
+          {
+            "title": "Word Problems & Quantitative Logic Lab",
+            "meta": "4 Blocks",
+            "items": [
+              "Text decomposition and smart variable selection",
+              "Graph, table, and multi-condition logic sets",
+              "Time-saving tactical solution methods"
+            ]
+          },
+          {
+            "title": "Geometry & Final Revision Sprint",
+            "meta": "3 Blocks",
+            "items": [
+              "High-yield triangles, polygons, and coordinate geometry",
+              "Mixed full-syllabus timed math rehearsals"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lgsMath",
+        "shopierId": "50674696",
+        "modalIndex": 3,
+        "icon": "sigma",
+        "railLabel": "LGS Math",
+        "sidebarTitle": "LGS Private Math",
+        "categoryCrumb": "1-on-1 Tutoring",
+        "docCrumb": "LGS Next-Gen Mathematics",
+        "headline": "LGS Private Mathematics: Skill-Based Problem Mastery",
+        "overview": "Guided by an expert educator with 10+ years of experience coaching top-percentile students, we build complete command over the MEB curriculum and next-gen LGS mathematics.",
+        "focusLabel": "1-on-1 Next-Gen Math for 8th & Middle Grades",
+        "folders": [
+          {
+            "name": "Core LGS Units",
+            "items": [
+              "Factors, Multiples & Exponents",
+              "Square Roots & Data Analysis",
+              "Algebraic Expressions, Linear Equations & Inequalities"
+            ]
+          },
+          {
+            "name": "Geometry & Visual Modeling",
+            "items": [
+              "Triangles, Congruence & Similarity",
+              "Transformations & 3D Solids",
+              "MEB Sample Problem Workshop"
+            ]
+          },
+          {
+            "name": "School Exams & LGS Mocks",
+            "items": [
+              "100-Point School Written Exam Prep",
+              "Timed 20-Question LGS Math Diagnostics"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Module #1: Diagnostic Placement & Personal Math Roadmap",
+            "lead": "Objective: Bridge the gap between basic operations and multi-step LGS reasoning",
+            "bullets": [
+              "First-lesson diagnostic of topic mastery and problem-reading habits",
+              "Custom weekly topic and question schedule matched to learning pace",
+              "Simultaneous excellence in school exams and national LGS mocks"
+            ]
+          },
+          {
+            "heading": "Module #2: From Core Concepts to Next-Gen Visual Problems",
+            "lead": "Objective: Overcome hesitation on long, diagram-heavy LGS math questions",
+            "bullets": [
+              "Extracting key data, geometric modeling, and visual decomposition",
+              "Cause-and-effect mathematical understanding rather than rote steps"
+            ]
+          },
+          {
+            "heading": "Module #3: Continuous LGS Math Mock Analysis",
+            "lead": "Objective: Eliminate calculation slips, focus drops, and time shortages",
+            "bullets": [
+              "Detailed review of every missed mock question reinforced with twin problems"
+            ]
+          },
+          {
+            "heading": "Module #4: Graded Weekly Assignments & Parent Feedback",
+            "lead": "Objective: Extend lesson gains across the entire week for lasting score growth",
+            "bullets": [
+              "Structured post-lesson homework tracking and transparent parent updates"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "LGS 1-on-1 Private Mathematics",
+            "meta": "5 Blocks",
+            "items": [
+              "1-on-1 lessons with a 10+ year specialist math teacher",
+              "First-session level assessment and custom roadmap",
+              "MEB sample problems and next-gen reasoning strategies",
+              "Regular LGS math subject mock diagnostics",
+              "Dual preparation for LGS and school written exams"
+            ]
+          },
+          {
+            "title": "Exponents, Radicals & Algebra Mastery",
+            "meta": "4 Blocks",
+            "items": [
+              "Precision drills across high-weight first-semester units",
+              "Geometric area-modeling algebraic problems",
+              "Fast estimation and simplification techniques"
+            ]
+          },
+          {
+            "title": "Linear Equations, Slope & Geometry",
+            "meta": "4 Blocks",
+            "items": [
+              "Graph-reading and multi-table linear equation sets",
+              "Triangle similarity and 3D solid net visualizations",
+              "High-difficulty olympiad-style LGS scenarios"
+            ]
+          },
+          {
+            "title": "20-Question Timed LGS Sprint",
+            "meta": "3 Blocks",
+            "items": [
+              "Full timed 20-question LGS math mock rehearsals",
+              "Two-pass pacing and verification habits"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "floating": {
     "scrollToTop": "Back to Top",
     "scrollToTopAria": "Scroll back to the top of the page",
@@ -113,34 +693,51 @@
     "eyebrow": "EDUCATION PROGRAMS",
     "titlePrefix": "Explore the Right Program",
     "titleAccent": "For Your Goals",
+    "subtitle": "Structured one-on-one mentorship, daily question accountability, and precision mock exam diagnostic programs tailored to your exam track.",
+    "shopierCta": "Open on Shopier",
+    "monthlyTag": "/ Monthly",
     "items": [
       {
         "id": "lgs",
+        "shopierId": "50672561",
         "badge": "LGS",
         "title": "Preparation Package",
+        "audienceTag": "8TH GRADE • TOP HIGH SCHOOL TRACK",
         "theme": "primary",
+        "metrics": [
+          { "value": "4 Sessions", "label": "Monthly 1-on-1" },
+          { "value": "Daily", "label": "Task & Question Log" },
+          { "value": "Weekly", "label": "Parent & Mock Report" }
+        ],
         "features": [
           "Personalized weekly study schedule",
           "Topic mastery & question tracking",
           "Comprehensive mock exam diagnostics",
           "Motivation & exam process support"
         ],
-        "cta": "Explore Details",
+        "cta": "Free Consultation",
         "imageAlt": "LGS preparation classical academic study volumes",
         "summary": "Structured weekly one-on-one planning, next-generation problem-solving strategies, and transparent parent progress reports for 8th-grade students."
       },
       {
         "id": "yks",
+        "shopierId": "50672537",
         "badge": "YKS",
         "title": "Preparation Package",
+        "audienceTag": "TYT & AYT • UNIVERSITY ENTRANCE",
         "theme": "forest",
+        "metrics": [
+          { "value": "4 Sessions", "label": "Monthly 1-on-1" },
+          { "value": "TYT + AYT", "label": "Integrated Roadmap" },
+          { "value": "Weekly", "label": "Mock Score Analytics" }
+        ],
         "features": [
           "Goal-oriented TYT & AYT curriculum",
           "Concept reinforcement & test strategies",
           "Mock exam analytics & performance tracking",
           "University placement & career guidance"
         ],
-        "cta": "Explore Details",
+        "cta": "Free Consultation",
         "imageAlt": "YKS preparation historic university campus architecture",
         "summary": "Score-growth focused weekly study architecture, subject-by-subject mock exam diagnostics, and time/stress management for university entrance candidates."
       }

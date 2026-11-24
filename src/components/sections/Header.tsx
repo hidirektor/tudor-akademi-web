@@ -31,7 +31,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
         {messages.a11y.skipToContent}
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Brand Crest & Wordmark */}
           <a href="#home" className="shrink-0 rounded-lg">

@@ -31,6 +31,9 @@
   --color-workspace-rail: var(--color-workspace-rail);
   --color-workspace-sidebar: var(--color-workspace-sidebar);
   --color-workspace-inspector: var(--color-workspace-inspector);
+  --color-scroll-badge-bg: var(--color-scroll-badge-bg);
+  --color-scroll-badge-border: var(--color-scroll-badge-border);
+  --color-scroll-badge-text: var(--color-scroll-badge-text);
 
   --color-ink: var(--color-text-primary);
   --color-ink-secondary: var(--color-text-secondary);
@@ -63,15 +66,16 @@
   --color-scrim: var(--color-overlay-scrim);
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--color-text-primary);
   background-color: var(--color-bg-canvas);
-  overflow-x: hidden;
   transition:
     background-color 200ms ease,
     color 200ms ease;
@@ -197,20 +201,38 @@ body {
   outline-offset: 2px;
 }
 
-/* Hide scrollbars globally across all browsers while preserving scroll behavior */
+/* Hide scrollbars globally across all browsers (Firefox, Chrome, Safari, Edge, macOS overlay) */
+:root,
 html,
 body,
+#app-scroll-container,
 * {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+#app-scroll-container::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 
 ::selection {

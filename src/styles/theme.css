@@ -39,9 +39,12 @@
   --color-planner-stone: #edf1f7;
   --color-planner-stone-edge: #bcc8d8;
   --color-crest-fill: #162b49;
-  --color-workspace-rail: #122c56;
-  --color-workspace-sidebar: #f3f6fb;
-  --color-workspace-inspector: #f8fafd;
+  --color-workspace-rail: #113a8d;
+  --color-workspace-sidebar: #f2f6fc;
+  --color-workspace-inspector: #f7f9fc;
+  --color-scroll-badge-bg: #112b54;
+  --color-scroll-badge-border: #c89d46;
+  --color-scroll-badge-text: #f8fafc;
 
   /* Typography */
   --color-text-primary: #0f172a;
@@ -127,9 +130,12 @@
   --color-planner-stone: #d8e0eb;
   --color-planner-stone-edge: #8fa1b8;
   --color-crest-fill: #0f1e35;
-  --color-workspace-rail: #0d1d38;
-  --color-workspace-sidebar: #101929;
-  --color-workspace-inspector: #111b2c;
+  --color-workspace-rail: #1746a2;
+  --color-workspace-sidebar: #0d1524;
+  --color-workspace-inspector: #0f1829;
+  --color-scroll-badge-bg: #1b3b70;
+  --color-scroll-badge-border: #ebd08e;
+  --color-scroll-badge-text: #f8fafc;
 
   /* Typography */
   --color-text-primary: #f1f5f9;
@@ -215,9 +221,12 @@
   --color-planner-stone: #f8fafc;
   --color-planner-stone-edge: #050a14;
   --color-crest-fill: #050a14;
-  --color-workspace-rail: #081c3a;
-  --color-workspace-sidebar: #f1f5f9;
-  --color-workspace-inspector: #f8fafc;
+  --color-workspace-rail: #082567;
+  --color-workspace-sidebar: #eef2f8;
+  --color-workspace-inspector: #f1f5f9;
+  --color-scroll-badge-bg: #082567;
+  --color-scroll-badge-border: #050a14;
+  --color-scroll-badge-text: #ffffff;
 
   --color-text-primary: #050a14;
   --color-text-secondary: #0f172a;
@@ -297,9 +306,12 @@
   --color-planner-stone: #f8fafc;
   --color-planner-stone-edge: #ffd56b;
   --color-crest-fill: #020409;
-  --color-workspace-rail: #081830;
-  --color-workspace-sidebar: #070e1a;
-  --color-workspace-inspector: #08101e;
+  --color-workspace-rail: #1d52b8;
+  --color-workspace-sidebar: #050a14;
+  --color-workspace-inspector: #060c18;
+  --color-scroll-badge-bg: #102a56;
+  --color-scroll-badge-border: #ffd56b;
+  --color-scroll-badge-text: #ffffff;
 
   --color-text-primary: #ffffff;
   --color-text-secondary: #f1f5f9;

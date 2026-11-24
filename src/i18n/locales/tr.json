@@ -67,6 +67,586 @@
     "scrollLabel": "Keşfetmek İçin Kaydır",
     "imageAlt": "Tudor Akademi çalışma kütüphanesi ve akademik danışmanlık atmosferi"
   },
+  "heroWorkspace": {
+    "railProgramsAria": "Eğitim ve özel ders programları",
+    "breadcrumbRoot": "Tudor Akademi",
+    "shopierBtn": "Shopier'de İncele",
+    "consultBtn": "Görüşme Planla",
+    "primaryApplyBtn": "Programa Başvur",
+    "applyModuleBtn": "Paketi Shopier'de Aç",
+    "foldersHeading": "Müfredat Klasörleri",
+    "inspectorTitle": "Paket Modülleri",
+    "inspectorSearchPrefix": "Aktif odak:",
+    "inspectorFloatingTag": "Birebir Mentorluk",
+    "paywall": {
+      "lockedTag": "Kilitli İçerik",
+      "badge": "TAM ERİŞİM",
+      "title": "Program İçeriğinin Kilidini Aç",
+      "description": "Haftalık çalışma şablonları, deneme analiz karneleri ve birebir takip sistemine erişmek için Shopier üzerinden kaydını tamamla.",
+      "perks": [
+        "Kişiye özel haftalık plan & soru şablonları",
+        "Birebir görüşme & günlük takip erişimi",
+        "Shopier güvencesiyle hızlı kayıt"
+      ],
+      "cta": "Shopier'de Aç & Hemen Başla",
+      "trustNote": "Shopier Resmi & Güvenli Ödeme Altyapısı",
+      "ariaLabel": "Program içeriğinin kilidini açmak için Shopier sayfasına git"
+    },
+    "bottomPrompt": "Sınıf seviyeni ve hedefini belirleyerek sana özel yol haritasını hemen başlatalım...",
+    "quickViews": [
+      "Tüm Yol Haritası",
+      "Öncelikli Hedefler",
+      "Deneme Karnesi",
+      "Haftalık Şablonlar"
+    ],
+    "programs": [
+      {
+        "id": "yks",
+        "shopierId": "50672537",
+        "modalIndex": 1,
+        "icon": "graduation",
+        "railLabel": "YKS",
+        "sidebarTitle": "YKS Akademik Takip",
+        "categoryCrumb": "YKS Koçluk",
+        "docCrumb": "Aylık Takip Sistemi",
+        "headline": "YKS Hazırlık: Stratejik Planlama & Aylık Takip",
+        "overview": "TYT ve AYT sürecinde standart kalıp listeler yerine öğrenme hızına, net hedeflerine ve günlük temposuna uyum sağlayan disiplinli bir çalışma mimarisi kuruyoruz.",
+        "focusLabel": "TYT & AYT Birebir Süreç Yönetimi",
+        "folders": [
+          {
+            "name": "TYT & AYT Planlama",
+            "items": [
+              "Haftalık Ders & Soru Dağılımı",
+              "Branş Bazlı Konu Haritası",
+              "Tekrar ve Pekiştirme Döngüsü"
+            ]
+          },
+          {
+            "name": "Performans Analizi",
+            "items": [
+              "Deneme Net Gelişim Tablosu",
+              "Süre & Turlama Tekniği"
+            ]
+          },
+          {
+            "name": "Motivasyon & Tercih",
+            "items": [
+              "Sınav Kaygısı Yönetimi",
+              "Üniversite & Bölüm Hedefleme"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Modül #1: Seviye Tespiti & Kişisel Çalışma Mimarisi",
+            "lead": "Hedef: Öğrencinin mevcut net tablosuna göre gerçekçi ve sürdürülebilir haftalık plan kurmak",
+            "bullets": [
+              "TYT ve AYT konu eksikleri için önceliklendirme matrisi",
+              "Okul, kurs ve bireysel çalışma saatlerinin dengelenmesi",
+              "Kaynak seviyesine uygun soru bankası ve fasikül seçimi"
+            ]
+          },
+          {
+            "heading": "Modül #2: Aylık 4 Birebir Görüşme & Günlük Takip",
+            "lead": "Hedef: İstikrarlı çalışma alışkanlığı kazandırarak ertelemeyi tamamen ortadan kaldırmak",
+            "bullets": [
+              "Günlük görev tamamlama kontrolü ve aksayan konulara anında müdahale",
+              "Haftalık değerlendirme görüşmeleriyle plan revizyonu"
+            ]
+          },
+          {
+            "heading": "Modül #3: Deneme Analizi & Net Artış Stratejisi",
+            "lead": "Hedef: Yanlış ve boş bırakılan soruları net kazanımına dönüştürmek",
+            "bullets": [
+              "Türkiye geneli ve branş denemelerinin mikro konu analizi"
+            ]
+          },
+          {
+            "heading": "Modül #4: Sınav Kaygısı, Zaman Yönetimi & Tercih",
+            "lead": "Hedef: Sınav anı soğukkanlılığını ve turlama pratiğini en üst düzeye çıkarmak",
+            "bullets": [
+              "Optik kodlama, turlama sırası ve mental dayanıklılık rehberliği"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "Tam Kapsamlı YKS Aylık Takip",
+            "meta": "5 Aşama",
+            "items": [
+              "Kişiye özel haftalık TYT-AYT çalışma çizelgesi",
+              "Ayda 4 birebir online strateji ve değerlendirme görüşmesi",
+              "Günlük soru, konu ve etüt takip sistemi",
+              "Detaylı genel ve branş deneme analizi",
+              "Zaman yönetimi ve sınav kaygısı rehberliği"
+            ]
+          },
+          {
+            "title": "TYT Hız & Net Sabitleme Bloğu",
+            "meta": "4 Aşama",
+            "items": [
+              "Paragraf ve problem günlük rutin inşası",
+              "Süre odaklı branş deneme takvimi",
+              "Hızlı tekrar özet kontrolü"
+            ]
+          },
+          {
+            "title": "AYT Derinleşme & Konu Kapatma",
+            "meta": "4 Aşama",
+            "items": [
+              "Alan derslerinde fasikül ve soru bankası eşleştirmesi",
+              "Çıkmış soru tarzı analiz oturumları",
+              "Eksik konu tarama kampları"
+            ]
+          },
+          {
+            "title": "Veli Bilgilendirme & Raporlama",
+            "meta": "3 Aşama",
+            "items": [
+              "Şeffaf haftalık ilerleme özeti",
+              "Aylık net ve hedef karşılaştırma karnesi"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ags",
+        "shopierId": "50672389",
+        "modalIndex": 2,
+        "icon": "compass",
+        "railLabel": "AGS",
+        "sidebarTitle": "AGS Aylık Takip",
+        "categoryCrumb": "AGS Danışmanlık",
+        "docCrumb": "Akademi Giriş Sınavı",
+        "headline": "AGS Aylık Takip: Disiplinli Çalışma & Konu Hakimiyeti",
+        "overview": "Akademi Giriş Sınavı (AGS) müfredatına özel olarak hazırlanan haftalık planlama, günlük takip ve deneme analizi sistemiyle zamanınızı en verimli şekilde yönetiyoruz.",
+        "focusLabel": "AGS Müfredat & Süreç Planlaması",
+        "folders": [
+          {
+            "name": "AGS Çalışma Planı",
+            "items": [
+              "Sözel & Sayısal Yetenek Dengesi",
+              "Tarih, Coğrafya & Mevzuat Takvimi",
+              "Haftalık Tekrar Blokları"
+            ]
+          },
+          {
+            "name": "Deneme & Soru Takibi",
+            "items": [
+              "Konu Bazlı Doğru/Yanlış Analizi",
+              "Zamanlama ve Hız Kontrolü"
+            ]
+          },
+          {
+            "name": "Süreç Yönetimi",
+            "items": [
+              "Çalışan Adaylara Özel Esnek Plan",
+              "Motivasyon & İstikrar Kontrolü"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Modül #1: AGS Müfredat Haritası & Seviye Analizi",
+            "lead": "Hedef: Güncel AGS konu dağılımına göre eksik bırakmayan kişisel takvim oluşturmak",
+            "bullets": [
+              "Sayısal-sözel yetenek ve kültür derslerinin ağırlıklandırılması",
+              "Günlük ayrılabilen çalışma süresine göre gerçekçi görev planı",
+              "Doğru kaynak ve soru hedefi yapılandırması"
+            ]
+          },
+          {
+            "heading": "Modül #2: 4 Birebir Görüşme + Günlük Takip Sistemi",
+            "lead": "Hedef: Uzun soluklu hazırlık sürecinde kopuşları önleyip disiplini korumak",
+            "bullets": [
+              "Günlük çalışma raporu kontrolü ve geri bildirim",
+              "Haftalık birebir görüşmelerle bir sonraki haftanın optimize edilmesi"
+            ]
+          },
+          {
+            "heading": "Modül #3: AGS Deneme & Konu Tarama Analizi",
+            "lead": "Hedef: Net kaybettiren kronik konu eksiklerini erken tespit etmek",
+            "bullets": [
+              "Deneme sonuçlarına göre nokta atışı telafi etütlerinin planlanması"
+            ]
+          },
+          {
+            "heading": "Modül #4: Sınav Stratejisi & Stres Yönetimi",
+            "lead": "Hedef: Sınav süresini yüksek odak ve minimum kaygıyla yönetmek",
+            "bullets": [
+              "Bölümler arası geçiş sırası ve süre kontrolü çalışmaları"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "AGS Aylık Takip & Planlama Paketi",
+            "meta": "5 Aşama",
+            "items": [
+              "Kişiye özel haftalık AGS ders çalışma programı",
+              "Ayda 4 birebir değerlendirme ve planlama görüşmesi",
+              "Günlük takip ve görev kontrol sistemi",
+              "Kapsamlı konu ve deneme analizi",
+              "Sınav kaygısı ve zaman yönetimi desteği"
+            ]
+          },
+          {
+            "title": "Sayısal & Sözel Yetenek Rutini",
+            "meta": "4 Aşama",
+            "items": [
+              "Günlük paragraf ve mantık sorusu sabitleme",
+              "Temel ve yeni nesil matematik hızlandırma",
+              "Haftalık mini tarama kontrolü"
+            ]
+          },
+          {
+            "title": "Genel Kültür & Mevzuat Tekrar Sistemi",
+            "meta": "3 Aşama",
+            "items": [
+              "Aralıklı tekrar yöntemiyle kalıcı hafıza planı",
+              "Soru üzerinden konu pekiştirme blokları"
+            ]
+          },
+          {
+            "title": "Son Dönem Kamp & Deneme Takvimi",
+            "meta": "3 Aşama",
+            "items": [
+              "Seri deneme analizi ve eksik kapatma listesi",
+              "Gerçek sınav provası süre yönetimi"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lgs",
+        "shopierId": "50672561",
+        "modalIndex": 0,
+        "icon": "book",
+        "railLabel": "LGS",
+        "sidebarTitle": "LGS Aylık Takip",
+        "categoryCrumb": "LGS Koçluk",
+        "docCrumb": "Nitelikli Lise Hedefi",
+        "headline": "LGS Hazırlık: Yeni Nesil Soru Stratejisi & Yakın Takip",
+        "overview": "8. sınıf öğrencilerinin okul temposuyla LGS hazırlığını dengeli yürütmesini sağlıyor; günlük soru takibi, beceri temelli soru stratejileri ve şeffaf veli iletişimiyle süreci yönetiyoruz.",
+        "focusLabel": "8. Sınıf Birebir LGS Koçluğu",
+        "folders": [
+          {
+            "name": "LGS Çalışma Düzeni",
+            "items": [
+              "Okul Yazılıları & LGS Dengesi",
+              "Günlük Yeni Nesil Soru Kotası",
+              "Kitap Okuma & Paragraf Rutini"
+            ]
+          },
+          {
+            "name": "Branş & Deneme Takibi",
+            "items": [
+              "Sözel & Sayısal Oturum Analizi",
+              "Yanlış Defteri Uygulaması"
+            ]
+          },
+          {
+            "name": "Veli & Öğrenci İletişimi",
+            "items": [
+              "Haftalık Veli Gelişim Özeti",
+              "Ergenlik Dönemi Sınav Motivasyonu"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Modül #1: Kişiye Özel Haftalık LGS Planlaması",
+            "lead": "Hedef: Öğrenciyi bunaltmadan sorumluluk bilinci ve düzenli çalışma alışkanlığı kazandırmak",
+            "bullets": [
+              "Kazanım kavrama testlerinden yeni nesil sorulara kademeli geçiş",
+              "Haftalık ders bazlı konu ve soru hedefi çizelgesi",
+              "Okul ödevleri ve sınav takvimiyle tam uyumlu esnek plan"
+            ]
+          },
+          {
+            "heading": "Modül #2: 4 Görüşme + Günlük Soru & Konu Takibi",
+            "lead": "Hedef: Evdeki ders çalışma gerilimini bitirip süreci profesyonelce takip etmek",
+            "bullets": [
+              "Günlük çözülen soru ve tamamlanan görev kontrolü",
+              "Haftalık birebir görüşmede öğrenciyle birlikte plan güncelleme"
+            ]
+          },
+          {
+            "heading": "Modül #3: Beceri Temelli Deneme Karnesi Analizi",
+            "lead": "Hedef: Sayısal ve sözel oturumlarda dikkat ve süre kayıplarını önlemek",
+            "bullets": [
+              "Çözülemeyen yeni nesil soruların kök neden analizi"
+            ]
+          },
+          {
+            "heading": "Modül #4: Sınav Kaygısı, Özgüven & Lise Tercih Vizyonu",
+            "lead": "Hedef: Öğrencinin iç motivasyonunu canlı tutarak yüzdelik dilim hedefine odaklamak",
+            "bullets": [
+              "Hedef lise vizyon çalışmaları ve düzenli veli bilgilendirmesi"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "LGS Aylık Takip & Rehberlik Seti",
+            "meta": "5 Aşama",
+            "items": [
+              "8. sınıfa özel haftalık bireysel ders çalışma planı",
+              "Ayda 4 birebir görüşme ve günlük takip sistemi",
+              "Sayısal ve sözel oturum deneme analizi",
+              "Yeni nesil soru çözme ve zaman yönetimi taktikleri",
+              "Düzenli veli bilgilendirme ve motivasyon desteği"
+            ]
+          },
+          {
+            "title": "Yeni Nesil Soru Geçiş Programı",
+            "meta": "4 Aşama",
+            "items": [
+              "Kazanımdan beceri temelli soruya adım adım ilerleme",
+              "Uzun metinli sorularda görsel ve tablo okuma pratiği",
+              "Çözülemeyen sorular için geri dönüş takibi"
+            ]
+          },
+          {
+            "title": "Sayısal Oturum Süre Yönetimi",
+            "meta": "3 Aşama",
+            "items": [
+              "Matematik ve Fen Bilimleri süre paylaşımı",
+              "Turlama tekniği ile boş/yanlış kontrolü"
+            ]
+          },
+          {
+            "title": "Dönem Tekrar & Kamp Planı",
+            "meta": "3 Aşama",
+            "items": [
+              "Ara tatil ve yarıyıl eksik kapatma programı",
+              "MEB örnek soruları ve çıkmış soru taraması"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kpssMath",
+        "shopierId": "50674741",
+        "modalIndex": 3,
+        "icon": "calculator",
+        "railLabel": "KPSS Mat",
+        "sidebarTitle": "KPSS / AGS Matematik",
+        "categoryCrumb": "Birebir Özel Ders",
+        "docCrumb": "KPSS & AGS Matematik",
+        "headline": "KPSS / AGS Matematik Özel Ders: Mantık Odaklı Net Artışı",
+        "overview": "10 yılı aşkın uzman öğretmen tecrübesiyle ezberci formüller yerine sorunun mantığını kavratıyor; temel kavramlardan sayısal mantık ve problemlere kadar sağlam bir matematik temeli inşa ediyoruz.",
+        "focusLabel": "+10 Yıl Uzman Öğretmen ile Birebir Ders",
+        "folders": [
+          {
+            "name": "Temel & Cebir Modülü",
+            "items": [
+              "Temel Kavramlar & Sayı Basamakları",
+              "Rasyonel, Üslü & Köklü İfadeler",
+              "Fonksiyon, İşlem & Modüler Aritmetik"
+            ]
+          },
+          {
+            "name": "Problemler & Sayısal Mantık",
+            "items": [
+              "Denklem Kurma, Yüzde & Kar-Zarar",
+              "Hız, İşçi & Grafik Problemleri",
+              "Tablo Okuma & Sayısal Muhakeme"
+            ]
+          },
+          {
+            "name": "Branş Deneme Takibi",
+            "items": [
+              "Süreli Matematik Branş Denemeleri",
+              "Kişiye Özel Ödevlendirme"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Modül #1: İlk Derse Özel Seviye Tespiti & Yol Haritası",
+            "lead": "Hedef: Adayın matematik altyapısını analiz ederek sıfırdan veya ileri seviyeden kişisel müfredat kurmak",
+            "bullets": [
+              "İşlem hızı, temel cebir ve problem kurma becerisinin ölçülmesi",
+              "Hedeflenen net sayısına göre konu önceliklendirme",
+              "Seviyeye uygun soru bankası ve ders föyü planlaması"
+            ]
+          },
+          {
+            "heading": "Modül #2: Ezbersiz Konu Anlatımı & Yeni Nesil Soru Mantığı",
+            "lead": "Hedef: Kalıp ezberlemek yerine farklı soru tiplerinde yorum yapabilme gücü kazandırmak",
+            "bullets": [
+              "KPSS ve AGS sınav formatına birebir uyumlu özgün soru çözümleri",
+              "Uzun problem metinlerini saniyeler içinde denkleme dökme pratiği"
+            ]
+          },
+          {
+            "heading": "Modül #3: Branş Deneme Analizi & Hız Kazanımı",
+            "lead": "Hedef: Matematik bölümüne ayrılan sürede maksimum doğru nete ulaşmak",
+            "bullets": [
+              "Her ünite sonunda tarama testi ve branş denemesi hata analizi"
+            ]
+          },
+          {
+            "heading": "Modül #4: Ders Sonrası Ödev & Soru Çözüm Takibi",
+            "lead": "Hedef: Derste öğrenilen bilginin bireysel pratikle kalıcı hale gelmesini sağlamak",
+            "bullets": [
+              "Haftalık ödev kontrolü ve takılan soru tiplerinin birebir üzerinden geçilmesi"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "KPSS / AGS Birebir Matematik Paketi",
+            "meta": "5 Aşama",
+            "items": [
+              "+10 yıl deneyimli uzman öğretmenle birebir canlı ders",
+              "İlk derse özel kapsamlı matematik seviye tespiti",
+              "Kişiye özel haftalık matematik çalışma ve ödev planı",
+              "Düzenli matematik branş deneme analizi",
+              "Problemler ve sayısal mantık özel çözüm stratejileri"
+            ]
+          },
+          {
+            "title": "Temelden Zirveye Cebir Kampı",
+            "meta": "4 Aşama",
+            "items": [
+              "İşlem hatasını sıfırlayan temel cebir pratiği",
+              "Üslü, köklü ve çarpanlara ayırma hız teknikleri",
+              "Çıkmış KPSS/AGS cebir soruları analizi"
+            ]
+          },
+          {
+            "title": "Problemler & Muhakeme Atölyesi",
+            "meta": "4 Aşama",
+            "items": [
+              "Metin parçalama ve değişken seçimi yöntemleri",
+              "Grafik, tablo ve sayısal mantık kurguları",
+              "Zaman kazandıran pratik çözüm yolları"
+            ]
+          },
+          {
+            "title": "Geometri & Son Tekrar Tarama",
+            "meta": "3 Aşama",
+            "items": [
+              "Üçgen, dörtgen ve analitik temel net garantili konular",
+              "Karma sınav provası deneme çözümleri"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lgsMath",
+        "shopierId": "50674696",
+        "modalIndex": 3,
+        "icon": "sigma",
+        "railLabel": "LGS Mat",
+        "sidebarTitle": "LGS Matematik Özel Ders",
+        "categoryCrumb": "Birebir Özel Ders",
+        "docCrumb": "LGS Yeni Nesil Matematik",
+        "headline": "LGS Matematik Özel Ders: Beceri Temelli Soru Hakimiyeti",
+        "overview": "Dereceli öğrenciler yetiştirmiş +10 yıl deneyimli uzman öğretmen rehberliğinde, MEB müfredatına ve LGS yeni nesil matematik kurgusuna tam hakimiyet kazandırıyoruz.",
+        "focusLabel": "8. Sınıf & Ara Sınıflar Birebir Matematik",
+        "folders": [
+          {
+            "name": "LGS Çekirdek Üniteler",
+            "items": [
+              "Çarpanlar, Katlar & Üslü İfadeler",
+              "Kareköklü İfadeler & Veri Analizi",
+              "Cebirsel İfadeler, Doğrusal Denklemler & Eşitsizlik"
+            ]
+          },
+          {
+            "name": "Geometri & Beceri Temelli",
+            "items": [
+              "Üçgenler, Eşlik & Benzerlik",
+              "Dönüşüm Geometrisi & Geometrik Cisimler",
+              "MEB Örnek Soruları Çözüm Atölyesi"
+            ]
+          },
+          {
+            "name": "Okul Yazılısı & Deneme",
+            "items": [
+              "Okul Sınavlarına Tam Hazırlık",
+              "Süreli LGS Matematik Deneme Analizi"
+            ]
+          }
+        ],
+        "modules": [
+          {
+            "heading": "Modül #1: Seviye Tespiti & Kişiye Özel Matematik Haritası",
+            "lead": "Hedef: Öğrencinin işlem temeli ile yeni nesil yorumlama becerisi arasındaki farkı kapatmak",
+            "bullets": [
+              "İlk derste konu eksiği ve soru okuma alışkanlığı tespiti",
+              "Öğrenme hızına uygun haftalık konu ve soru hedefi planı",
+              "Okul yazılılarında 100 tam puan ve LGS'de yüksek net dengesi"
+            ]
+          },
+          {
+            "heading": "Modül #2: Kazanım Temelinden Yeni Nesil Soruya Köprü",
+            "lead": "Hedef: Uzun ve şekilli LGS matematik sorularına karşı ön yargıyı tamamen kırmak",
+            "bullets": [
+              "Sorudaki anahtar veriyi seçme, şekil yorumlama ve modelleme teknikleri",
+              "Ezber değil neden-sonuç ilişkisine dayalı kalıcı matematik öğretimi"
+            ]
+          },
+          {
+            "heading": "Modül #3: Düzenli Matematik Deneme Analizi",
+            "lead": "Hedef: İşlem hatası, dikkat kaybı ve süre yetmeme sorunlarını çözmek",
+            "bullets": [
+              "Branş denemelerindeki her yanlışın birlikte analiz edilip benzer soruyla pekiştirilmesi"
+            ]
+          },
+          {
+            "heading": "Modül #4: Haftalık Ödevlendirme & Yakın Takip",
+            "lead": "Hedef: Birebir dersin etkisini hafta içine yayarak kalıcı net artışı sağlamak",
+            "bullets": [
+              "Ders sonrası kademeli ödev takibi ve düzenli veli geri bildirimi"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "title": "LGS Birebir Matematik Özel Ders",
+            "meta": "5 Aşama",
+            "items": [
+              "+10 yıl deneyimli uzman öğretmenle birebir özel ders",
+              "İlk derse özel seviye tespiti ve kişisel yol haritası",
+              "MEB örnek soruları ve yeni nesil soru çözüm stratejileri",
+              "Düzenli matematik branş deneme analizi",
+              "LGS ve okul yazılılarına eş zamanlı hazırlık"
+            ]
+          },
+          {
+            "title": "Üslü, Köklü & Cebirsel İfadeler Uzmanlığı",
+            "meta": "4 Aşama",
+            "items": [
+              "İlk dönem konularında tam isabet soru taraması",
+              "Şekil-alan modellemeli cebirsel ifade soruları",
+              "Hızlı işlem ve tahmin stratejileri"
+            ]
+          },
+          {
+            "title": "Doğrusal Denklemler, Eğim & Geometri",
+            "meta": "4 Aşama",
+            "items": [
+              "Grafik yorumlama ve tablo geçişli denklem soruları",
+              "Üçgenlerde eşlik-benzerlik ve cisim açınımları",
+              "Zorluk seviyesi yüksek kurgusal sorular"
+            ]
+          },
+          {
+            "title": "LGS Son Prova & Süre Kampı",
+            "meta": "3 Aşama",
+            "items": [
+              "20 soruluk süreli LGS matematik deneme provaları",
+              "Turlama ve kontrol alışkanlığı kazandırma"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "floating": {
     "scrollToTop": "En Üste Çık",
     "scrollToTopAria": "Sayfanın en üstüne çık",
@@ -113,34 +693,51 @@
     "eyebrow": "EĞİTİM PAKETLERİ",
     "titlePrefix": "Sana Uygun Eğitim Paketini",
     "titleAccent": "Keşfet",
+    "subtitle": "Sınav grubuna özel yapılandırılmış birebir danışmanlık, günlük soru takibi ve kapsamlı deneme analizi programları.",
+    "shopierCta": "Shopier'de Aç",
+    "monthlyTag": "/ Aylık",
     "items": [
       {
         "id": "lgs",
+        "shopierId": "50672561",
         "badge": "LGS",
         "title": "Hazırlık Paketi",
+        "audienceTag": "8. SINIF • NİTELİKLİ LİSE HEDEFİ",
         "theme": "primary",
+        "metrics": [
+          { "value": "4 Görüşme", "label": "Aylık Birebir" },
+          { "value": "Günlük", "label": "Soru & Görev Takibi" },
+          { "value": "Haftalık", "label": "Veli & Deneme Raporu" }
+        ],
         "features": [
           "Ders çalışma planı",
           "Konu & soru takibi",
           "Deneme analizi",
           "Motivasyon ve süreç desteği"
         ],
-        "cta": "Detayları İncele",
+        "cta": "Ücretsiz Ön Görüşme",
         "imageAlt": "LGS hazırlık akademik çalışma kitapları",
-        "summary": "8. sınıf öğrencileri için nitelikli liselere geçiş sürecinde haftalık birebir planlama, yeni nesil soru stratejileri ve veli bilgilendirme sistemi."
+        "summary": "8. sınıf öğrencileri için nitelikli liselere geçiş sürecinde haftalık birebir planlama, yeni nesil soru stratejileri ve şeffaf veli bilgilendirme sistemi."
       },
       {
         "id": "yks",
+        "shopierId": "50672537",
         "badge": "YKS",
         "title": "Hazırlık Paketi",
+        "audienceTag": "TYT & AYT • ÜNİVERSİTE HEDEFİ",
         "theme": "forest",
+        "metrics": [
+          { "value": "4 Görüşme", "label": "Aylık Birebir" },
+          { "value": "TYT + AYT", "label": "Bütüncül Planlama" },
+          { "value": "Haftalık", "label": "Branş & Genel Analiz" }
+        ],
         "features": [
           "Hedef odaklı çalışma programı",
           "Konu pekiştirme ve soru stratejileri",
           "Deneme analizi ve performans takibi",
           "Tercih & kariyer rehberliği"
         ],
-        "cta": "Detayları İncele",
+        "cta": "Ücretsiz Ön Görüşme",
         "imageAlt": "YKS hazırlık üniversite kampüsü mimarisi",
         "summary": "TYT ve AYT oturumlarına hazırlanan öğrenciler için net artış odaklı haftalık program, branş deneme karnesi analizi ve sınav kaygısı yönetimi."
       }
