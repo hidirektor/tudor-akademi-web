@@ -1,7 +1,18 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowRight, Calendar, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  House,
+  Menu,
+  MessagesSquare,
+  Route,
+  ShoppingBag,
+  UserRound,
+  X,
+} from "lucide-react";
 import BrandLogo from "@/components/widgets/BrandLogo";
 import { useI18n } from "@/context/I18nContext";
 
@@ -25,15 +36,52 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>("#home");
   const desktopNavRef = useRef<HTMLElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobilePanelRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
-    { href: "#home", label: messages.header.nav.home },
-    { href: "#packages", label: messages.header.nav.packages },
-    { href: "#about", label: messages.header.nav.about },
-    { href: "#references", label: messages.header.nav.references },
-    { href: "#shop", label: messages.header.nav.shop },
-    { href: "#process", label: messages.header.nav.process },
+    { href: "#home", label: messages.header.nav.home, icon: House },
+    { href: "#packages", label: messages.header.nav.packages, icon: BookOpen },
+    { href: "#about", label: messages.header.nav.about, icon: UserRound },
+    { href: "#references", label: messages.header.nav.references, icon: MessagesSquare },
+    { href: "#shop", label: messages.header.nav.shop, icon: ShoppingBag },
+    { href: "#process", label: messages.header.nav.process, icon: Route },
   ];
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      mobileTriggerRef.current?.focus();
+    };
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !mobilePanelRef.current?.contains(target) &&
+        !mobileTriggerRef.current?.contains(target)
+      ) {
+        setMobileOpen(false);
+      }
+    };
+
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false);
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsidePress);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [mobileOpen]);
 
   useLayoutEffect(() => {
     const nav = desktopNavRef.current;
@@ -110,7 +158,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
       <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Brand Crest & Wordmark */}
-          <a href="#home" className="shrink-0 rounded-lg">
+          <a href="#home" onClick={() => setMobileOpen(false)} className="shrink-0 rounded-lg">
             <BrandLogo />
           </a>
 
@@ -155,69 +203,72 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
 
           {/* Mobile Drawer Trigger */}
           <button
+            ref={mobileTriggerRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? messages.a11y.closeMenu : messages.a11y.openMenu}
-            className="lg:hidden p-2.5 rounded-xl border border-line bg-surface text-ink hover:text-ink-brand transition-colors cursor-pointer"
+            className="relative grid size-12 shrink-0 place-items-center rounded-xl border border-line-strong bg-surface text-ink transition-colors hover:border-line-gold hover:text-ink-brand aria-expanded:border-line-gold aria-expanded:bg-brand-soft aria-expanded:text-ink-brand cursor-pointer lg:hidden"
           >
-            {mobileOpen ? (
-              <X className="w-6 h-6" aria-hidden="true" />
-            ) : (
-              <Menu className="w-6 h-6" aria-hidden="true" />
-            )}
+            <Menu
+              className={`absolute size-6 motion-safe:transition-[rotate,opacity] ${mobileOpen ? "-rotate-45 opacity-0" : "opacity-100"}`}
+              aria-hidden="true"
+            />
+            <X
+              className={`absolute size-6 motion-safe:transition-[rotate,opacity] ${mobileOpen ? "opacity-100" : "rotate-45 opacity-0"}`}
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       <div
+        ref={mobilePanelRef}
         id="mobile-navigation"
         inert={!mobileOpen}
-        className={`absolute inset-x-0 top-full grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-250 lg:hidden ${
-          mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        className={`absolute inset-x-4 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line-strong bg-header-bg p-3 theme-shadow-strong sm:right-6 sm:left-auto sm:w-96 lg:hidden motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-200 ${
+          mobileOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
-          <div className="max-h-[calc(100dvh-5rem)] space-y-4 overflow-y-auto border-b border-line bg-header-bg px-4 pt-4 pb-6">
-            <nav
-              aria-label={messages.a11y.mainNavigation}
-              className="flex flex-col space-y-1"
-            >
-              {navLinks.map((item) => {
-                const isActive = activeHref === item.href;
-                return (
+        <nav aria-label={messages.a11y.mainNavigation}>
+          <ul className="space-y-1">
+            {navLinks.map(({ href, label, icon: Icon }) => {
+              const isActive = activeHref === href;
+              return (
+                <li key={href}>
                   <a
-                    key={item.href}
-                    href={item.href}
+                    href={href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`px-3 py-2.5 rounded-lg text-base transition-colors ${
+                    className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors ${
                       isActive
-                        ? "bg-brand-soft text-ink-brand font-semibold"
-                        : "font-medium text-ink-secondary hover:text-ink hover:bg-brand-soft"
+                        ? "border-line-gold bg-brand-soft text-ink-brand"
+                        : "border-transparent text-ink-secondary hover:bg-surface hover:text-ink focus-visible:text-ink"
                     }`}
                   >
-                    {item.label}
+                    <Icon className="size-4 shrink-0 text-gold-ink" aria-hidden="true" />
+                    {label}
                   </a>
-                );
-              })}
-            </nav>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenConsultation(0);
-              }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-brand hover:bg-brand-hover text-on-dark font-semibold text-sm cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-gold-light" aria-hidden="true" />
-              <span>{messages.header.cta}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
+        <div className="mt-3 border-t border-line pt-3">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenConsultation(0);
+            }}
+            className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-brand-hover"
+          >
+            <Calendar className="size-4 text-gold-light" aria-hidden="true" />
+            {messages.header.cta}
+          </button>
         </div>
       </div>
     </header>

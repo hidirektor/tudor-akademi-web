@@ -24,4 +24,4 @@ jobs:
         run: docker rm tudor-akademi-web || true
 
       - name: Run New Container
-        run: docker run -d --name tudor-akademi-web --restart always --env-file .env -p 3030:3030 tudor-akademi-web-img
+        run: docker run -d --name tudor-akademi-web --restart always -p 3030:3030 tudor-akademi-web-img
