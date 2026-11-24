@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ExternalLink,
   ShoppingBag,
+  Sigma,
   Sparkles,
 } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
@@ -69,7 +70,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
   };
 
   const renderPlannerIcon = (variant: PlannerIconVariant, isLightCover: boolean) => {
-    const iconColor = isLightCover ? "text-ink-burgundy" : "text-gold";
+    const iconColor = isLightCover ? "text-ink-brand" : "text-gold";
     const cls = `w-6 h-6 ${iconColor}`;
     switch (variant) {
       case "calendar":
@@ -81,14 +82,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
       case "math":
         return <Calculator className={cls} aria-hidden="true" />;
       default:
-        return (
-          <span
-            className={`font-serif text-xl font-bold leading-none ${iconColor}`}
-            aria-hidden="true"
-          >
-            {messages.shopier.mathSymbol}
-          </span>
-        );
+        return <Sigma className={cls} aria-hidden="true" />;
     }
   };
 
@@ -106,16 +100,16 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
           spine: "bg-planner-forest-edge",
           isLight: false,
         };
-      case "beige":
+      case "stone":
         return {
-          surface: "bg-planner-beige border-planner-beige-edge text-on-planner-light",
-          spine: "bg-planner-beige-edge",
+          surface: "bg-planner-stone border-planner-stone-edge text-on-planner-light",
+          spine: "bg-planner-stone-edge",
           isLight: true,
         };
       default:
         return {
-          surface: "bg-planner-burgundy border-planner-burgundy-edge text-on-planner-dark",
-          spine: "bg-planner-burgundy-edge",
+          surface: "bg-planner-navy border-planner-navy-edge text-on-planner-dark",
+          spine: "bg-planner-navy-edge",
           isLight: false,
         };
     }
@@ -132,20 +126,20 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
   return (
     <section
       id="shop"
-      className="py-16 sm:py-24 bg-section-alt border-y border-line-subtle"
+      className="py-16 sm:py-24 bg-section-alt border-y border-line-subtle scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Store Column (Matches Mockup) */}
+          {/* Left Store Column */}
           <div className="lg:col-span-4 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-surface border border-line-gold">
-              <Sparkles className="w-3.5 h-3.5 text-ink-burgundy" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 text-ink-brand" aria-hidden="true" />
               <span className="text-[0.7rem] font-bold tracking-wider uppercase text-ink">
                 {messages.shopier.liveBadge}
               </span>
             </div>
 
-            <p className="text-xs font-bold tracking-[0.24em] uppercase text-ink-burgundy">
+            <p className="text-xs font-bold tracking-[0.24em] uppercase text-ink-brand">
               {messages.shopier.eyebrow}
             </p>
 
@@ -162,16 +156,16 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                 href={storeData.storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-line-strong bg-surface hover:bg-burgundy hover:text-on-dark hover:border-burgundy text-ink text-xs sm:text-sm font-semibold transition-colors theme-shadow-card"
+                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-line-strong bg-surface hover:bg-brand hover:text-on-dark hover:border-brand text-ink text-xs sm:text-sm font-semibold transition-colors theme-shadow-card"
               >
-                <ShoppingBag className="w-4 h-4 text-ink-burgundy shrink-0" aria-hidden="true" />
+                <ShoppingBag className="w-4 h-4 text-ink-brand shrink-0" aria-hidden="true" />
                 <span>{messages.shopier.storeCta}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Right Embossed Hardcover Book Carousel (Matches Mockup + Live Shopier Data) */}
+          {/* Right Embossed Corporate Planner Carousel */}
           <div className="lg:col-span-8">
             {total === 0 ? (
               <div className="rounded-3xl bg-surface border border-line p-8 text-center space-y-4">
@@ -221,7 +215,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                             <div className="pt-1">
                               <p
                                 className={`font-serif text-[0.68rem] tracking-[0.22em] font-semibold ${
-                                  cover.isLight ? "text-ink-burgundy" : "text-gold"
+                                  cover.isLight ? "text-ink-brand" : "text-gold"
                                 }`}
                               >
                                 {messages.shopier.bookHeader}
@@ -250,7 +244,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                             {product.priceFormatted && (
                               <p
                                 className={`text-xs font-bold tracking-wide ${
-                                  cover.isLight ? "text-ink-burgundy" : "text-gold"
+                                  cover.isLight ? "text-ink-brand" : "text-gold"
                                 }`}
                               >
                                 {product.priceFormatted}
@@ -263,7 +257,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                               rel="noopener noreferrer"
                               className={`w-full inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-full text-[0.68rem] font-semibold border transition-colors ${
                                 cover.isLight
-                                  ? "border-line-strong bg-surface text-ink hover:bg-burgundy hover:text-on-dark"
+                                  ? "border-line-strong bg-surface text-ink hover:bg-brand hover:text-on-dark"
                                   : "border-line-gold bg-header-glass text-on-dark hover:bg-gold hover:text-on-gold"
                               }`}
                             >
@@ -302,7 +296,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                         aria-label={`${messages.a11y.goToSlide} ${idx + 1}`}
                         className={`h-2.5 rounded-full transition-all cursor-pointer ${
                           isDotActive
-                            ? "w-6 bg-burgundy"
+                            ? "w-6 bg-brand"
                             : "w-2.5 bg-line-strong hover:bg-ink-muted"
                         }`}
                       />
@@ -319,7 +313,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
           <div className="rounded-3xl bg-surface border border-line theme-card-border p-6 sm:p-7 theme-shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-burgundy-soft text-ink-burgundy text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-brand-soft text-ink-brand text-xs font-bold">
                   {getProductCopy(selectedProduct).categoryLabel}
                 </span>
                 {selectedProduct.isDigital && (
@@ -334,9 +328,10 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                 </span>
               </div>
 
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink">
-                {getProductCopy(selectedProduct).examTag} —{" "}
-                {getProductCopy(selectedProduct).shortTitle}
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink flex flex-wrap items-center gap-2">
+                <span>{getProductCopy(selectedProduct).examTag}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                <span>{getProductCopy(selectedProduct).shortTitle}</span>
               </h3>
 
               {getProductCopy(selectedProduct).description && (
@@ -352,7 +347,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                   <p className="text-xs uppercase tracking-wider text-ink-muted">
                     {messages.shopier.priceLabel}
                   </p>
-                  <p className="font-serif text-2xl font-bold text-ink-burgundy">
+                  <p className="font-serif text-2xl font-bold text-ink-brand">
                     {selectedProduct.priceFormatted}
                   </p>
                 </div>
@@ -362,7 +357,7 @@ export default function ShopierSection({ storeData }: ShopierSectionProps) {
                 href={selectedProduct.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-burgundy hover:bg-burgundy-hover text-on-dark text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand hover:bg-brand-hover text-on-dark text-sm font-semibold transition-colors"
               >
                 <span>{messages.shopier.viewProduct}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />

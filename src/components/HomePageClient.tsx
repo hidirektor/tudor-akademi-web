@@ -10,6 +10,9 @@ import ShopierSection from "@/components/sections/ShopierSection";
 import ProcessAndCtaSection from "@/components/sections/ProcessAndCtaSection";
 import Footer from "@/components/sections/Footer";
 import ConsultationModal from "@/components/widgets/ConsultationModal";
+import PreferencesSideWidget from "@/components/widgets/PreferencesSideWidget";
+import ShopierSideWidget from "@/components/widgets/ShopierSideWidget";
+import ScrollToTopButton from "@/components/widgets/ScrollToTopButton";
 import type { ShopierStoreData } from "@/types";
 
 interface HomePageClientProps {
@@ -39,6 +42,15 @@ export default function HomePageClient({ storeData }: HomePageClientProps) {
       </main>
 
       <Footer />
+
+      {/* Left-Edge Docked Shopier Store Widget (opens constants URL in new tab) */}
+      <ShopierSideWidget />
+
+      {/* Right-Edge Docked Language, Theme & High Contrast Widget */}
+      <PreferencesSideWidget />
+
+      {/* Floating Scroll-to-Top Indicator */}
+      <ScrollToTopButton />
 
       <ConsultationModal
         key={defaultProgramIndex}

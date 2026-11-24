@@ -58,7 +58,7 @@ export default function BrandLogo({ compact = false }: BrandLogoProps) {
           d="M22 14C27 14 32 12.5 36 10C40 12.5 45 14 50 14V31C50 41.5 43.5 48.5 36 53C28.5 48.5 22 41.5 22 31V14Z"
           stroke="var(--color-accent-gold)"
           strokeWidth="2"
-          fill="var(--color-bg-header)"
+          fill="var(--color-crest-fill)"
         />
 
         {/* Monogram T */}
@@ -76,7 +76,7 @@ export default function BrandLogo({ compact = false }: BrandLogoProps) {
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-serif tracking-[0.12em] text-on-dark font-semibold ${
+          className={`font-serif tracking-[0.12em] text-ink font-semibold ${
             compact ? "text-lg" : "text-xl sm:text-2xl"
           }`}
         >
@@ -84,7 +84,7 @@ export default function BrandLogo({ compact = false }: BrandLogoProps) {
         </span>
         <span className="mt-1 flex items-center gap-1.5">
           <span className="h-px w-3 bg-gold" aria-hidden="true" />
-          <span className="text-[0.62rem] sm:text-[0.68rem] tracking-[0.28em] font-medium text-gold uppercase">
+          <span className="text-[0.62rem] sm:text-[0.68rem] tracking-[0.28em] font-semibold text-gold-ink uppercase">
             {messages.brand.subtitle}
           </span>
           <span className="h-px w-3 bg-gold" aria-hidden="true" />

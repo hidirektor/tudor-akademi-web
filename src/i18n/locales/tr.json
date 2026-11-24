@@ -64,7 +64,22 @@
     "founderRole": "Kurucu & Eğitim Danışmanı",
     "bookTop": "LGS",
     "bookBottom": "YKS",
+    "scrollLabel": "Keşfetmek İçin Kaydır",
     "imageAlt": "Tudor Akademi çalışma kütüphanesi ve akademik danışmanlık atmosferi"
+  },
+  "floating": {
+    "scrollToTop": "En Üste Çık",
+    "scrollToTopAria": "Sayfanın en üstüne çık",
+    "shopierTitle": "Shopier Mağaza",
+    "shopierAction": "Mağazayı Aç",
+    "shopierAria": "Resmi Shopier mağazasını yeni sekmede aç",
+    "prefsTrigger": "Dil & Görünüm",
+    "prefsTriggerAria": "Dil, tema ve yüksek kontrast ayarlarını aç",
+    "prefsTitle": "Görünüm ve Dil",
+    "prefsLanguageLabel": "Dil Seçimi",
+    "prefsThemeLabel": "Renk Teması",
+    "prefsContrastLabel": "Kontrast Modu",
+    "prefsStandardContrast": "Standart"
   },
   "valueBar": {
     "items": [
@@ -103,7 +118,7 @@
         "id": "lgs",
         "badge": "LGS",
         "title": "Hazırlık Paketi",
-        "theme": "burgundy",
+        "theme": "primary",
         "features": [
           "Ders çalışma planı",
           "Konu & soru takibi",
@@ -263,7 +278,6 @@
     "priceLabel": "Ücret",
     "bookHeader": "TUDOR",
     "bookSubheader": "AKADEMİ",
-    "mathSymbol": "√x",
     "defaultCategory": "Eğitim & Danışmanlık",
     "emptyMessage": "Mağaza ürünleri şu anda güncellenmektedir. Tüm paketler için doğrudan Shopier mağazamızı ziyaret edebilirsiniz.",
     "productsById": {

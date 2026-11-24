@@ -1,4 +1,4 @@
-export type CoverVariant = "burgundy" | "cream" | "forest" | "beige";
+export type CoverVariant = "navy" | "cream" | "forest" | "stone";
 export type PlannerIconVariant = "calendar" | "book" | "check" | "math" | "root";
 
 export interface ShopierProduct {

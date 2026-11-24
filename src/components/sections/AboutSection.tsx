@@ -13,7 +13,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
   const { messages } = useI18n();
 
   const renderPillarIcon = (icon: string) => {
-    const cls = "w-5 h-5 text-ink-burgundy shrink-0";
+    const cls = "w-5 h-5 text-ink-brand shrink-0";
     switch (icon) {
       case "userCheck":
         return <UserCheck className={cls} aria-hidden="true" />;
@@ -29,7 +29,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 bg-section-alt border-y border-line-subtle relative overflow-hidden"
+      className="py-16 sm:py-24 bg-section-alt border-y border-line-subtle relative overflow-hidden scroll-mt-20"
     >
       {/* Classical Architectural Line-Art Watermark (100% Theme Variable Stroke) */}
       <svg
@@ -48,7 +48,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Ornate Gold-Framed Portrait */}
+          {/* Left Framed Portrait */}
           <div className="lg:col-span-5">
             <div className="relative p-2 rounded-[2rem] bg-surface border-2 border-line-gold theme-shadow-card">
               <div className="overflow-hidden rounded-[1.6rem]">
@@ -66,7 +66,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
           {/* Right Bio & Academic Pillars */}
           <div className="lg:col-span-7 space-y-5">
             <div className="space-y-1.5">
-              <p className="text-xs font-bold tracking-[0.24em] uppercase text-ink-burgundy">
+              <p className="text-xs font-bold tracking-[0.24em] uppercase text-ink-brand">
                 {messages.about.eyebrow}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl italic font-semibold text-ink">
@@ -100,7 +100,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
               <button
                 type="button"
                 onClick={() => onOpenConsultation(0)}
-                className="self-start xl:self-auto shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-burgundy hover:bg-burgundy-hover text-on-dark text-sm font-semibold transition-colors cursor-pointer"
+                className="self-start xl:self-auto shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand hover:bg-brand-hover text-on-dark text-sm font-semibold transition-colors cursor-pointer"
               >
                 <span>{messages.about.cta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

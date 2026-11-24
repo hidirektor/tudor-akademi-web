@@ -20,19 +20,23 @@
   --color-footer-bg: var(--color-bg-footer);
   --color-cta-bg: var(--color-bg-cta);
 
-  --color-planner-burgundy: var(--color-planner-burgundy);
-  --color-planner-burgundy-edge: var(--color-planner-burgundy-edge);
+  --color-planner-navy: var(--color-planner-navy);
+  --color-planner-navy-edge: var(--color-planner-navy-edge);
   --color-planner-cream: var(--color-planner-cream);
   --color-planner-cream-edge: var(--color-planner-cream-edge);
   --color-planner-forest: var(--color-planner-forest);
   --color-planner-forest-edge: var(--color-planner-forest-edge);
-  --color-planner-beige: var(--color-planner-beige);
-  --color-planner-beige-edge: var(--color-planner-beige-edge);
+  --color-planner-stone: var(--color-planner-stone);
+  --color-planner-stone-edge: var(--color-planner-stone-edge);
+  --color-workspace-rail: var(--color-workspace-rail);
+  --color-workspace-sidebar: var(--color-workspace-sidebar);
+  --color-workspace-inspector: var(--color-workspace-inspector);
 
   --color-ink: var(--color-text-primary);
   --color-ink-secondary: var(--color-text-secondary);
   --color-ink-muted: var(--color-text-muted);
-  --color-ink-burgundy: var(--color-text-accent-burgundy);
+  --color-ink-brand: var(--color-text-accent-brand);
+  --color-gold-ink: var(--color-text-gold-ink);
   --color-on-dark: var(--color-text-on-dark);
   --color-on-dark-secondary: var(--color-text-on-dark-secondary);
   --color-on-dark-muted: var(--color-text-on-dark-muted);
@@ -44,9 +48,9 @@
   --color-gold-light: var(--color-accent-gold-light);
   --color-gold-strong: var(--color-accent-gold-strong);
   --color-gold-surface: var(--color-accent-gold-surface);
-  --color-burgundy: var(--color-accent-burgundy);
-  --color-burgundy-hover: var(--color-accent-burgundy-hover);
-  --color-burgundy-soft: var(--color-accent-burgundy-soft);
+  --color-brand: var(--color-accent-brand);
+  --color-brand-hover: var(--color-accent-brand-hover);
+  --color-brand-soft: var(--color-accent-brand-soft);
   --color-forest: var(--color-accent-forest);
   --color-forest-soft: var(--color-accent-forest-soft);
 
@@ -81,13 +85,13 @@ body {
   font-family: var(--font-script);
 }
 
-/* Theme-driven surfaces & gradients (zero hardcoded colors) */
+/* Theme-driven corporate surfaces & gradients (zero hardcoded colors) */
 .hero-atmosphere {
   background:
     radial-gradient(
-      circle at 75% 32%,
+      circle at 74% 34%,
       var(--color-bg-hero-secondary) 0%,
-      var(--color-bg-hero) 64%
+      var(--color-bg-hero) 66%
     );
 }
 
@@ -100,19 +104,19 @@ body {
     );
 }
 
-.card-gradient-burgundy {
+.card-gradient-primary {
   background: linear-gradient(
     135deg,
-    var(--color-card-burgundy-start) 0%,
-    var(--color-card-burgundy-end) 100%
+    var(--color-card-primary-start) 0%,
+    var(--color-card-primary-end) 100%
   );
 }
 
-.card-gradient-forest {
+.card-gradient-secondary {
   background: linear-gradient(
     135deg,
-    var(--color-card-forest-start) 0%,
-    var(--color-card-forest-end) 100%
+    var(--color-card-secondary-start) 0%,
+    var(--color-card-secondary-end) 100%
   );
 }
 
@@ -134,9 +138,9 @@ body {
 .gold-gradient-text {
   background: linear-gradient(
     135deg,
-    var(--color-accent-gold-light) 0%,
-    var(--color-accent-gold) 55%,
-    var(--color-accent-gold-strong) 100%
+    var(--color-hero-highlight-start) 0%,
+    var(--color-hero-highlight-mid) 55%,
+    var(--color-hero-highlight-end) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -146,11 +150,11 @@ body {
 [data-contrast="high"] .gold-gradient-text {
   background: none;
   -webkit-text-fill-color: currentColor;
-  color: var(--color-accent-gold);
+  color: var(--color-text-accent-brand);
 }
 
 .theme-shadow-card {
-  box-shadow: 0 18px 44px -14px var(--color-shadow-ambient);
+  box-shadow: 0 16px 40px -14px var(--color-shadow-ambient);
 }
 
 .theme-shadow-strong {
@@ -161,28 +165,52 @@ body {
   border-width: var(--border-width-card);
 }
 
+/* Animated mouse scroll wheel indicator */
+@keyframes heroScrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-mouse-wheel {
+  animation: heroScrollWheel 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mouse-wheel {
+    animation: none;
+  }
+}
+
 /* Accessible focus ring across normal and high-contrast modes */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-/* Custom scrollbar driven by centralized theme tokens */
-::-webkit-scrollbar {
-  width: 8px;
+/* Hide scrollbars globally across all browsers while preserving scroll behavior */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-scrollbar-track);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-scrollbar-thumb);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-scrollbar-thumb-hover);
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 ::selection {

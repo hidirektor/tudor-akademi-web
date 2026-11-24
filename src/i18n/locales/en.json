@@ -64,7 +64,22 @@
     "founderRole": "Founder & Education Consultant",
     "bookTop": "LGS",
     "bookBottom": "YKS",
+    "scrollLabel": "Scroll to Explore",
     "imageAlt": "Tudor Academy classical study library and academic mentorship setting"
+  },
+  "floating": {
+    "scrollToTop": "Back to Top",
+    "scrollToTopAria": "Scroll back to the top of the page",
+    "shopierTitle": "Shopier Store",
+    "shopierAction": "Open Store",
+    "shopierAria": "Open official Shopier store in a new tab",
+    "prefsTrigger": "Display & Lang",
+    "prefsTriggerAria": "Open language, theme, and high contrast settings",
+    "prefsTitle": "Display & Language",
+    "prefsLanguageLabel": "Language",
+    "prefsThemeLabel": "Color Theme",
+    "prefsContrastLabel": "Contrast Mode",
+    "prefsStandardContrast": "Standard"
   },
   "valueBar": {
     "items": [
@@ -103,7 +118,7 @@
         "id": "lgs",
         "badge": "LGS",
         "title": "Preparation Package",
-        "theme": "burgundy",
+        "theme": "primary",
         "features": [
           "Personalized weekly study schedule",
           "Topic mastery & question tracking",
@@ -263,7 +278,6 @@
     "priceLabel": "Tuition",
     "bookHeader": "TUDOR",
     "bookSubheader": "ACADEMY",
-    "mathSymbol": "√x",
     "defaultCategory": "Education & Mentorship",
     "emptyMessage": "Store listings are currently refreshing. Please visit our official Shopier storefront to view all active programs.",
     "productsById": {

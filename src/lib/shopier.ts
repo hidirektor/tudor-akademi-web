@@ -30,13 +30,13 @@ function resolveVisualVariants(
   const normalized = title.toLocaleUpperCase("tr-TR");
 
   if (normalized.includes("KPSS")) {
-    return { coverVariant: "beige", iconVariant: "math" };
+    return { coverVariant: "stone", iconVariant: "math" };
   }
   if (normalized.includes("MATEMATİK") || normalized.includes("MATEMATIK")) {
-    return { coverVariant: "burgundy", iconVariant: "root" };
+    return { coverVariant: "navy", iconVariant: "root" };
   }
   if (normalized.includes("YKS")) {
-    return { coverVariant: "burgundy", iconVariant: "calendar" };
+    return { coverVariant: "navy", iconVariant: "calendar" };
   }
   if (normalized.includes("LGS")) {
     return { coverVariant: "cream", iconVariant: "book" };
@@ -45,7 +45,7 @@ function resolveVisualVariants(
     return { coverVariant: "forest", iconVariant: "check" };
   }
 
-  const cycleCovers: CoverVariant[] = ["burgundy", "cream", "forest", "beige"];
+  const cycleCovers: CoverVariant[] = ["navy", "cream", "forest", "stone"];
   const cycleIcons: PlannerIconVariant[] = ["calendar", "book", "check", "math", "root"];
 
   return {

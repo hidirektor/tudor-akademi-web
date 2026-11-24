@@ -41,7 +41,7 @@ export default function ConsultationModal({
     note.trim() ? `${messages.modal.notePrefix}: ${note.trim()}` : "",
   ]
     .filter(Boolean)
-    .join(" — ");
+    .join(" - ");
 
   const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
     composedMessage,
@@ -64,7 +64,7 @@ export default function ConsultationModal({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-bold tracking-[0.22em] uppercase text-ink-burgundy">
+            <p className="text-xs font-bold tracking-[0.22em] uppercase text-ink-brand">
               {messages.modal.eyebrow}
             </p>
             <h2
@@ -143,7 +143,7 @@ export default function ConsultationModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <a
               href={mailHref}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-line-strong bg-elevated hover:bg-burgundy hover:text-on-dark text-ink text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-line-strong bg-elevated hover:bg-brand hover:text-on-dark text-ink text-xs font-semibold transition-colors"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{messages.modal.emailCta}</span>
@@ -153,7 +153,7 @@ export default function ConsultationModal({
               href={SHOPIER_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-line-strong bg-elevated hover:bg-burgundy hover:text-on-dark text-ink text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-line-strong bg-elevated hover:bg-brand hover:text-on-dark text-ink text-xs font-semibold transition-colors"
             >
               <span>{messages.modal.shopierCta}</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

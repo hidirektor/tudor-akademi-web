@@ -24,20 +24,20 @@ export default function ReferencesSection() {
       : messages.references.items.filter((item) => item.category === activeFilter);
 
   return (
-    <section id="references" className="py-16 sm:py-24 bg-canvas">
+    <section id="references" className="py-16 sm:py-24 bg-canvas scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2">
             <LaurelIcon className="w-5 h-7" />
-            <p className="text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-ink-burgundy">
+            <p className="text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-ink-brand">
               {messages.references.eyebrow}
             </p>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-ink font-medium">
             <span>{messages.references.titlePrefix} </span>
-            <span className="italic text-ink-burgundy">
+            <span className="italic text-ink-brand">
               {messages.references.titleAccent}
             </span>
           </h2>
@@ -54,7 +54,7 @@ export default function ReferencesSection() {
               key={stat.label}
               className="rounded-2xl bg-surface border border-line theme-card-border p-5 sm:p-6 text-center theme-shadow-card"
             >
-              <p className="font-serif text-2xl sm:text-3xl font-bold text-ink-burgundy">
+              <p className="font-serif text-2xl sm:text-3xl font-bold text-ink-brand">
                 {stat.value}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm font-medium text-ink-secondary">
@@ -76,7 +76,7 @@ export default function ReferencesSection() {
                 aria-pressed={isSelected}
                 className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-burgundy text-on-dark border-burgundy"
+                    ? "bg-brand text-on-dark border-brand"
                     : "bg-surface text-ink-secondary border-line hover:border-line-strong hover:text-ink"
                 }`}
               >
@@ -109,14 +109,14 @@ export default function ReferencesSection() {
                     ))}
                   </div>
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-surface text-ink text-[0.7rem] font-semibold">
-                    <Award className="w-3.5 h-3.5 text-ink-burgundy" aria-hidden="true" />
+                    <Award className="w-3.5 h-3.5 text-ink-brand" aria-hidden="true" />
                     <span>{messages.references.verifiedLabel}</span>
                   </span>
                 </div>
 
                 {/* Achievement Banner */}
-                <div className="px-3.5 py-2 rounded-xl bg-burgundy-soft border border-line-subtle">
-                  <p className="text-xs font-bold text-ink-burgundy tracking-wide">
+                <div className="px-3.5 py-2 rounded-xl bg-brand-soft border border-line-subtle">
+                  <p className="text-xs font-bold text-ink-brand tracking-wide">
                     {item.achievement}
                   </p>
                 </div>

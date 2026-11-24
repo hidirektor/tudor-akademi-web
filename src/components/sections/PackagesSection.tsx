@@ -14,24 +14,24 @@ export default function PackagesSection({ onOpenConsultation }: PackagesSectionP
   const { messages } = useI18n();
 
   return (
-    <section id="packages" className="py-16 sm:py-24">
+    <section id="packages" className="py-16 sm:py-24 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14">
-          <p className="text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-ink-burgundy">
+          <p className="text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-ink-brand">
             {messages.packages.eyebrow}
           </p>
           <div className="flex items-center justify-center gap-4">
             <span className="hidden sm:block h-px w-16 bg-line-strong" aria-hidden="true" />
             <h2 className="font-serif text-3xl sm:text-4xl text-ink font-medium">
               <span>{messages.packages.titlePrefix} </span>
-              <span className="italic text-ink-burgundy">{messages.packages.titleAccent}</span>
+              <span className="italic text-ink-brand">{messages.packages.titleAccent}</span>
             </h2>
             <span className="hidden sm:block h-px w-16 bg-line-strong" aria-hidden="true" />
           </div>
         </div>
 
-        {/* Two Academic Cards Flanked by Golden Laurels */}
+        {/* Two Corporate Academic Cards Flanked by Laurels */}
         <div className="relative flex items-center gap-3">
           <div className="hidden xl:flex shrink-0" aria-hidden="true">
             <LaurelIcon side="left" className="w-12 h-28" />
@@ -39,8 +39,8 @@ export default function PackagesSection({ onOpenConsultation }: PackagesSectionP
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 w-full">
             {messages.packages.items.map((pkg, index) => {
-              const isBurgundy = pkg.theme === "burgundy";
-              const imagePath = isBurgundy
+              const isPrimary = pkg.theme === "primary";
+              const imagePath = isPrimary
                 ? "/assets/images/study-globe.jpg"
                 : "/assets/images/campus-classic.jpg";
 
@@ -48,7 +48,7 @@ export default function PackagesSection({ onOpenConsultation }: PackagesSectionP
                 <article
                   key={pkg.id}
                   className={`relative overflow-hidden rounded-3xl border border-line-gold theme-card-border theme-shadow-strong p-7 sm:p-9 flex flex-col justify-between min-h-[300px] ${
-                    isBurgundy ? "card-gradient-burgundy" : "card-gradient-forest"
+                    isPrimary ? "card-gradient-primary" : "card-gradient-secondary"
                   }`}
                 >
                   {/* Right Atmospheric Editorial Image */}
@@ -58,14 +58,14 @@ export default function PackagesSection({ onOpenConsultation }: PackagesSectionP
                       alt={pkg.imageAlt}
                       fill
                       sizes="(max-width: 1024px) 50vw, 28vw"
-                      className="object-cover opacity-55"
+                      className="object-cover opacity-50"
                     />
                     <div
                       className="absolute inset-0"
                       style={{
-                        background: isBurgundy
-                          ? "linear-gradient(90deg, var(--color-card-burgundy-start) 8%, transparent 88%)"
-                          : "linear-gradient(90deg, var(--color-card-forest-start) 8%, transparent 88%)",
+                        background: isPrimary
+                          ? "linear-gradient(90deg, var(--color-card-primary-start) 10%, transparent 90%)"
+                          : "linear-gradient(90deg, var(--color-card-secondary-start) 10%, transparent 90%)",
                       }}
                     />
                   </div>
