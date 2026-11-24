@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  rewrites() {
+    return [
+      {
+        source: "/favicon.ico",
+        destination: "/assets/favicon/favicon.ico",
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
