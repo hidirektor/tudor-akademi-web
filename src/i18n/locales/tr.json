@@ -944,21 +944,52 @@
     "imageAlt": "Tudor Akademi küre ve sınav hazırlık kitapları"
   },
   "modal": {
-    "eyebrow": "ÜCRETSİZ ÖN GÖRÜŞME & İLETİŞİM",
+    "eyebrow": "ÜCRETSİZ ÖN GÖRÜŞME",
     "title": "Akademik Yol Haritanı Birlikte Planlayalım",
-    "description": "Hedeflediğin sınav grubunu seçerek doğrudan WhatsApp hattımızdan, e-posta üzerinden veya Shopier mağazamızdan hızlıca iletişime geçebilirsin.",
+    "description": "Hedeflediğin programı ve profilini seçerek ücretsiz tanışma görüşmeni hemen planlayabilirsin.",
+    "sidebarBadge": "BİREBİR TANITIM",
+    "sidebarDuration": "20 Dakika • Online Görüşme",
+    "sidebarPerks": [
+      "Mevcut seviye ve net durumu analizi",
+      "Kişiye özel haftalık çalışma sistemi önerisi",
+      "Kaynak ve süreç yol haritası"
+    ],
+    "sidebarFootnote": "Ücretsiz ve taahhütsüz ön değerlendirme görüşmesi.",
+    "applicantRoleLabel": "Başvuran Profili",
+    "applicantRoles": [
+      "Öğrenci",
+      "Veli",
+      "Mezun / Aday"
+    ],
+    "rolePrefix": "Profil",
     "selectProgramLabel": "İlgilendiğin Program",
-    "programOptions": [
-      "LGS Hazırlık & Aylık Takip",
-      "YKS Hazırlık & Aylık Takip",
-      "AGS / KPSS Aylık Takip",
-      "Birebir Matematik Özel Ders"
+    "programCards": [
+      {
+        "title": "LGS Hazırlık & Takip",
+        "subtitle": "8. Sınıf Koçluk",
+        "icon": "book"
+      },
+      {
+        "title": "YKS Hazırlık & Takip",
+        "subtitle": "TYT & AYT Koçluk",
+        "icon": "graduation"
+      },
+      {
+        "title": "AGS / KPSS Takip",
+        "subtitle": "Aylık Planlama",
+        "icon": "compass"
+      },
+      {
+        "title": "Matematik Özel Ders",
+        "subtitle": "Birebir Canlı Ders",
+        "icon": "sigma"
+      }
     ],
     "studentNoteLabel": "Kısa Notun (Sınıf / Hedef)",
     "studentNotePlaceholder": "Örn: 12. sınıf sayısal öğrencisiyim, haftalık planlama ve deneme analizi desteği arıyorum.",
     "whatsappCta": "WhatsApp ile Görüşme Planla",
     "emailCta": "E-posta Gönder",
-    "shopierCta": "Shopier Paketlerini İncele",
+    "shopierCta": "Shopier Paketleri",
     "whatsappGreeting": "Merhaba Tudor Akademi, bilgi ve tanışma görüşmesi talep ediyorum.",
     "programPrefix": "Program",
     "notePrefix": "Not"

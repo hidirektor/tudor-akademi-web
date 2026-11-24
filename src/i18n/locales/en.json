@@ -944,21 +944,52 @@
     "imageAlt": "Tudor Academy antique globe and leather-bound study books"
   },
   "modal": {
-    "eyebrow": "FREE INTRODUCTORY CALL & CONTACT",
-    "title": "Let's Design Your Academic Roadmap Together",
-    "description": "Select the exam program you are interested in and connect with us immediately via WhatsApp, email, or our official Shopier store.",
+    "eyebrow": "FREE INTRODUCTORY SESSION",
+    "title": "Let's Design Your Academic Roadmap",
+    "description": "Select your target program and profile to schedule your complimentary introductory session in one click.",
+    "sidebarBadge": "1-ON-1 DISCOVERY",
+    "sidebarDuration": "20 Minutes • Online Call",
+    "sidebarPerks": [
+      "Current academic baseline & score review",
+      "Tailored weekly study system proposal",
+      "Resource & exam pacing roadmap"
+    ],
+    "sidebarFootnote": "Complimentary introductory consultation with zero obligation.",
+    "applicantRoleLabel": "Applicant Profile",
+    "applicantRoles": [
+      "Student",
+      "Parent",
+      "Graduate / Candidate"
+    ],
+    "rolePrefix": "Profile",
     "selectProgramLabel": "Program of Interest",
-    "programOptions": [
-      "LGS Preparation & Monthly Tracking",
-      "YKS Preparation & Monthly Tracking",
-      "AGS / KPSS Monthly Tracking",
-      "1-on-1 Private Mathematics Lesson"
+    "programCards": [
+      {
+        "title": "LGS Prep & Tracking",
+        "subtitle": "8th Grade Coaching",
+        "icon": "book"
+      },
+      {
+        "title": "YKS Prep & Tracking",
+        "subtitle": "TYT & AYT Coaching",
+        "icon": "graduation"
+      },
+      {
+        "title": "AGS / KPSS Tracking",
+        "subtitle": "Monthly Planning",
+        "icon": "compass"
+      },
+      {
+        "title": "Private Mathematics",
+        "subtitle": "1-on-1 Live Tutoring",
+        "icon": "sigma"
+      }
     ],
     "studentNoteLabel": "Brief Note (Grade / Target)",
     "studentNotePlaceholder": "E.g., 12th-grade science student seeking weekly study planning and mock exam analysis.",
     "whatsappCta": "Schedule via WhatsApp",
     "emailCta": "Send an Email",
-    "shopierCta": "Browse Shopier Packages",
+    "shopierCta": "Shopier Packages",
     "whatsappGreeting": "Hello Tudor Academy, I would like to request information and an introductory session.",
     "programPrefix": "Program",
     "notePrefix": "Note"
