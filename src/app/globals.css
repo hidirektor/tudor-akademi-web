@@ -230,41 +230,12 @@ body {
   pointer-events: none;
 }
 
-.site-footer {
-  --color-text-primary: #fff5ed;
-  --color-text-gold-ink: #efc47a;
-  --color-accent-gold: #efc47a;
-  --color-crest-fill: #3b111b;
-  --color-focus-ring: #ffda96;
-  --footer-secondary: #efdbd6;
-  --footer-rule: #9a6240;
-
-  color: var(--color-text-primary);
-  border-color: var(--footer-rule);
-  background: radial-gradient(ellipse at 82% 0%, #40111d, transparent 66%), #270a13;
-}
-
-[data-contrast="high"] .site-footer {
-  --footer-secondary: #fff1ea;
-  --footer-rule: #ba8350;
-}
-
-.footer-secondary {
-  color: var(--footer-secondary);
-}
-
-.footer-icon,
-.site-footer a:hover,
-.site-footer a:focus-visible {
-  color: var(--color-accent-gold);
-}
-
-.site-footer :is(.footer-column, .footer-bottom, .footer-bottom li) {
-  border-color: var(--footer-rule);
+.site-footer a:is(:hover, :focus-visible) {
+  color: var(--color-text-accent-brand);
 }
 
 .footer-bottom li + li {
-  border-inline-start-width: 1px;
+  border-inline-start: 1px solid var(--color-border-gold);
   margin-inline-start: 0.75rem;
   padding-inline-start: 0.75rem;
 }
