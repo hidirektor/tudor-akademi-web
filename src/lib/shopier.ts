@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
+import { SHOPIER_STORE_URL } from "@/lib/constants";
 import type { CoverVariant, PlannerIconVariant, ShopierProduct, ShopierStoreData } from "@/types";
-
-export const SHOPIER_STORE_URL = "https://www.shopier.com/ZEYNEPTUFANAKADEMI";
 
 const PREFERRED_ORDER: Record<string, number> = {
   "50672537": 1,

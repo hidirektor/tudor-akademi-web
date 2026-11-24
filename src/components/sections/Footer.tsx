@@ -14,7 +14,7 @@ import {
 import BrandLogo from "@/components/widgets/BrandLogo";
 import LaurelIcon from "@/components/widgets/LaurelIcon";
 import { useI18n } from "@/context/I18nContext";
-import { SHOPIER_STORE_URL } from "@/lib/shopier";
+import { SHOPIER_STORE_URL, WHATSAPP_URL } from "@/lib/constants";
 
 export default function Footer() {
   const { messages } = useI18n();
@@ -150,7 +150,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/905380613961"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"

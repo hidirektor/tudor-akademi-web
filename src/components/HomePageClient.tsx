@@ -41,6 +41,7 @@ export default function HomePageClient({ storeData }: HomePageClientProps) {
       <Footer />
 
       <ConsultationModal
+        key={defaultProgramIndex}
         isOpen={modalOpen}
         defaultProgramIndex={defaultProgramIndex}
         onClose={() => setModalOpen(false)}

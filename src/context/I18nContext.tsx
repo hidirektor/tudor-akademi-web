@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import trMessages from "@/i18n/locales/tr.json";
 import enMessagesJson from "@/i18n/locales/en.json";
 
@@ -16,6 +16,7 @@ export const DICTIONARIES: Record<Locale, Messages> = {
 };
 
 const LOCALE_STORAGE_KEY = "tudor-locale";
+const LOCALE_EVENT = "tudor-locale-change";
 
 interface I18nContextValue {
   locale: Locale;
@@ -25,29 +26,42 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
+function subscribeLocale(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LOCALE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LOCALE_EVENT, callback);
+  };
+}
+
+function getClientLocaleSnapshot(): Locale {
+  const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+  if (stored === "tr" || stored === "en") {
+    return stored;
+  }
+  return window.navigator.language.toLowerCase().startsWith("tr") ? "tr" : "en";
+}
+
+function getServerLocaleSnapshot(): Locale {
+  return "tr";
+}
+
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("tr");
+  const locale = useSyncExternalStore(
+    subscribeLocale,
+    getClientLocaleSnapshot,
+    getServerLocaleSnapshot,
+  );
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === "tr" || stored === "en") {
-      setLocaleState(stored);
-      document.documentElement.lang = stored;
-      document.title = DICTIONARIES[stored].meta.title;
-      return;
-    }
-    const browserLang = window.navigator.language.toLowerCase();
-    const detected: Locale = browserLang.startsWith("tr") ? "tr" : "en";
-    setLocaleState(detected);
-    document.documentElement.lang = detected;
-    document.title = DICTIONARIES[detected].meta.title;
-  }, []);
+    document.documentElement.lang = locale;
+    document.title = DICTIONARIES[locale].meta.title;
+  }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
     window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    document.documentElement.lang = next;
-    document.title = DICTIONARIES[next].meta.title;
+    window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
   return (

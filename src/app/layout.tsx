@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans, Alex_Brush } from "next/font/google";
+import trMessages from "@/i18n/locales/tr.json";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { I18nProvider } from "@/context/I18nContext";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -19,8 +22,8 @@ const alexBrush = Alex_Brush({
 });
 
 export const metadata: Metadata = {
-  title: "Tudor Akademi | LGS & YKS Eğitim ve Danışmanlık",
-  description: "LGS ve YKS süreçlerinde, kişiye özel planlama, takip ve motivasyon desteğiyle hedeflerine birlikte ulaşalım.",
+  title: trMessages.meta.title,
+  description: trMessages.meta.description,
   manifest: "/assets/favicon/site.webmanifest",
   icons: {
     icon: [
@@ -37,6 +40,8 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem("tudor-theme-mode");var c=localStorage.getItem("tudor-contrast-mode");var mode=(t==="dark"||t==="light")?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var contrast=(c==="high"||c==="normal")?c:(window.matchMedia("(prefers-contrast: more)").matches?"high":"normal");document.documentElement.setAttribute("data-theme",mode);document.documentElement.setAttribute("data-contrast",contrast);}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,10 +50,18 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
+      data-theme="light"
+      data-contrast="normal"
+      suppressHydrationWarning
       className={`${playfair.variable} ${jakarta.variable} ${alexBrush.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#fbf9f5] text-[#2c2420]">
-        {children}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col font-sans bg-canvas text-ink">
+        <ThemeProvider>
+          <I18nProvider>{children}</I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ExternalLink, Mail, MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
-import { SHOPIER_STORE_URL } from "@/lib/shopier";
+import { SHOPIER_STORE_URL, WHATSAPP_URL } from "@/lib/constants";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -19,10 +19,6 @@ export default function ConsultationModal({
   const { messages } = useI18n();
   const [selectedIdx, setSelectedIdx] = useState(defaultProgramIndex);
   const [note, setNote] = useState("");
-
-  useEffect(() => {
-    setSelectedIdx(defaultProgramIndex);
-  }, [defaultProgramIndex]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -47,7 +43,7 @@ export default function ConsultationModal({
     .filter(Boolean)
     .join(" — ");
 
-  const whatsappHref = `https://wa.me/905380613961?text=${encodeURIComponent(
+  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
     composedMessage,
   )}`;
   const mailHref = `mailto:${messages.footer.columns.contact.email}?subject=${encodeURIComponent(
