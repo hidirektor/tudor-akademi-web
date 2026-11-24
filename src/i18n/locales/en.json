@@ -70,10 +70,10 @@
   "heroWorkspace": {
     "railProgramsAria": "Academic coaching and private tutoring programs",
     "breadcrumbRoot": "Tudor Academy",
-    "shopierBtn": "View on Shopier",
+    "shopierBtn": "View Package",
     "consultBtn": "Book Session",
     "primaryApplyBtn": "Apply to Program",
-    "applyModuleBtn": "Open Package on Shopier",
+    "applyModuleBtn": "View Package",
     "foldersHeading": "Curriculum Folders",
     "inspectorTitle": "Program Modules",
     "inspectorSearchPrefix": "Active focus:",
@@ -82,15 +82,15 @@
       "lockedTag": "Locked Content",
       "badge": "FULL ACCESS",
       "title": "Unlock Full Program Access",
-      "description": "Complete your enrollment via Shopier to unlock custom weekly study templates, mock diagnostics, and 1-on-1 tracking.",
+      "description": "Complete your enrollment to unlock custom weekly study templates, mock diagnostics, and 1-on-1 tracking.",
       "perks": [
         "Tailored weekly study & question templates",
         "1-on-1 coaching & daily tracking access",
-        "Instant enrollment via official Shopier store"
+        "Instant enrollment with secure online checkout"
       ],
-      "cta": "Unlock on Shopier & Start Now",
-      "trustNote": "Verified Shopier Secure Checkout",
-      "ariaLabel": "Visit Shopier to unlock full program access"
+      "cta": "Enroll & Start Now",
+      "trustNote": "Verified Secure Online Checkout",
+      "ariaLabel": "Proceed to enrollment page to unlock full program access"
     },
     "bottomPrompt": "Share your current grade and target score to launch your tailored study roadmap...",
     "quickViews": [
@@ -694,7 +694,7 @@
     "titlePrefix": "Explore the Right Program",
     "titleAccent": "For Your Goals",
     "subtitle": "Structured one-on-one mentorship, daily question accountability, and precision mock exam diagnostic programs tailored to your exam track.",
-    "shopierCta": "Open on Shopier",
+    "shopierCta": "Enroll Now",
     "monthlyTag": "/ Monthly",
     "items": [
       {
@@ -862,21 +862,23 @@
     ]
   },
   "shopier": {
-    "eyebrow": "STORE",
-    "title": "Shopier Products",
-    "description": "Explore our personalized study planners, monthly tracking programs, and exam-focused private mathematics lessons directly in our store.",
-    "storeCta": "Visit Our Shopier Store",
-    "liveBadge": "Live Shopier Storefront",
-    "viewProduct": "Purchase on Shopier",
-    "inspectDetails": "View Details",
+    "eyebrow": "PRODUCTS & SERVICES",
+    "titlePrefix": "Academic Programs &",
+    "titleAccent": "Private Tutoring",
+    "description": "Explore our personalized study planners, monthly tracking systems, and one-on-one exam mathematics lessons to start right away.",
+    "storeCta": "Explore Full Store",
+    "viewProduct": "Get Started",
     "digitalProduct": "Digital Service",
     "inStock": "Enrollment Open",
-    "outOfStock": "Sold Out",
-    "priceLabel": "Tuition",
-    "bookHeader": "TUDOR",
-    "bookSubheader": "ACADEMY",
+    "outOfStock": "Full",
+    "priceLabel": "Program Tuition",
+    "filters": {
+      "all": "All Programs",
+      "coaching": "Monthly Coaching",
+      "tutoring": "1-on-1 Tutoring"
+    },
     "defaultCategory": "Education & Mentorship",
-    "emptyMessage": "Store listings are currently refreshing. Please visit our official Shopier storefront to view all active programs.",
+    "emptyMessage": "Program listings are currently refreshing. Please use the store link to view all active programs.",
     "productsById": {
       "50672537": {
         "examTag": "YKS",
@@ -989,7 +991,7 @@
     "studentNotePlaceholder": "E.g., 12th-grade science student seeking weekly study planning and mock exam analysis.",
     "whatsappCta": "Schedule via WhatsApp",
     "emailCta": "Send an Email",
-    "shopierCta": "Shopier Packages",
+    "shopierCta": "All Packages",
     "whatsappGreeting": "Hello Tudor Academy, I would like to request information and an introductory session.",
     "programPrefix": "Program",
     "notePrefix": "Note"

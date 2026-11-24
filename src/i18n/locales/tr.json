@@ -70,10 +70,10 @@
   "heroWorkspace": {
     "railProgramsAria": "Eğitim ve özel ders programları",
     "breadcrumbRoot": "Tudor Akademi",
-    "shopierBtn": "Shopier'de İncele",
+    "shopierBtn": "Paketi İncele",
     "consultBtn": "Görüşme Planla",
     "primaryApplyBtn": "Programa Başvur",
-    "applyModuleBtn": "Paketi Shopier'de Aç",
+    "applyModuleBtn": "Paketi İncele",
     "foldersHeading": "Müfredat Klasörleri",
     "inspectorTitle": "Paket Modülleri",
     "inspectorSearchPrefix": "Aktif odak:",
@@ -82,15 +82,15 @@
       "lockedTag": "Kilitli İçerik",
       "badge": "TAM ERİŞİM",
       "title": "Program İçeriğinin Kilidini Aç",
-      "description": "Haftalık çalışma şablonları, deneme analiz karneleri ve birebir takip sistemine erişmek için Shopier üzerinden kaydını tamamla.",
+      "description": "Haftalık çalışma şablonları, deneme analiz karneleri ve birebir takip sistemine erişmek için kaydını tamamla.",
       "perks": [
         "Kişiye özel haftalık plan & soru şablonları",
         "Birebir görüşme & günlük takip erişimi",
-        "Shopier güvencesiyle hızlı kayıt"
+        "Güvenli online ödeme ile hızlı başlangıç"
       ],
-      "cta": "Shopier'de Aç & Hemen Başla",
-      "trustNote": "Shopier Resmi & Güvenli Ödeme Altyapısı",
-      "ariaLabel": "Program içeriğinin kilidini açmak için Shopier sayfasına git"
+      "cta": "Hemen Kayıt Ol & Başla",
+      "trustNote": "Güvenli Online Ödeme Altyapısı",
+      "ariaLabel": "Program içeriğinin kilidini açmak için kayıt sayfasına git"
     },
     "bottomPrompt": "Sınıf seviyeni ve hedefini belirleyerek sana özel yol haritasını hemen başlatalım...",
     "quickViews": [
@@ -694,7 +694,7 @@
     "titlePrefix": "Sana Uygun Eğitim Paketini",
     "titleAccent": "Keşfet",
     "subtitle": "Sınav grubuna özel yapılandırılmış birebir danışmanlık, günlük soru takibi ve kapsamlı deneme analizi programları.",
-    "shopierCta": "Shopier'de Aç",
+    "shopierCta": "Paketi Satın Al",
     "monthlyTag": "/ Aylık",
     "items": [
       {
@@ -862,21 +862,23 @@
     ]
   },
   "shopier": {
-    "eyebrow": "MAĞAZA",
-    "title": "Shopier Ürünleri",
-    "description": "Çalışma planları, takip setleri ve sınava yönelik özel ders içeriklerimizi mağazamızdan inceleyebilirsin.",
-    "storeCta": "Shopier Mağazamıza Git",
-    "liveBadge": "Shopier Canlı Mağaza",
-    "viewProduct": "Shopier'de Satın Al",
-    "inspectDetails": "İçeriği Gör",
+    "eyebrow": "ÜRÜNLER & HİZMETLER",
+    "titlePrefix": "Akademik Programlar &",
+    "titleAccent": "Özel Dersler",
+    "description": "Kişiye özel çalışma planları, aylık takip sistemleri ve sınava yönelik birebir matematik özel ders içeriklerimizi inceleyerek hemen başlayabilirsin.",
+    "storeCta": "Tüm Mağazayı İncele",
+    "viewProduct": "Hemen Başla",
     "digitalProduct": "Dijital Hizmet",
     "inStock": "Kontenjan Açık",
-    "outOfStock": "Tükendi",
-    "priceLabel": "Ücret",
-    "bookHeader": "TUDOR",
-    "bookSubheader": "AKADEMİ",
+    "outOfStock": "Kontenjan Dolu",
+    "priceLabel": "Program Ücreti",
+    "filters": {
+      "all": "Tümü",
+      "coaching": "Aylık Takip & Koçluk",
+      "tutoring": "Birebir Özel Ders"
+    },
     "defaultCategory": "Eğitim & Danışmanlık",
-    "emptyMessage": "Mağaza ürünleri şu anda güncellenmektedir. Tüm paketler için doğrudan Shopier mağazamızı ziyaret edebilirsiniz.",
+    "emptyMessage": "Program listesi şu anda güncellenmektedir. Tüm aktif eğitim paketleri için mağaza bağlantısını kullanabilirsiniz.",
     "productsById": {
       "50672537": {
         "examTag": "YKS",
@@ -989,7 +991,7 @@
     "studentNotePlaceholder": "Örn: 12. sınıf sayısal öğrencisiyim, haftalık planlama ve deneme analizi desteği arıyorum.",
     "whatsappCta": "WhatsApp ile Görüşme Planla",
     "emailCta": "E-posta Gönder",
-    "shopierCta": "Shopier Paketleri",
+    "shopierCta": "Tüm Paketler",
     "whatsappGreeting": "Merhaba Tudor Akademi, bilgi ve tanışma görüşmesi talep ediyorum.",
     "programPrefix": "Program",
     "notePrefix": "Not"
