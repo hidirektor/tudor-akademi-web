@@ -230,10 +230,6 @@ body {
   pointer-events: none;
 }
 
-.site-footer a:is(:hover, :focus-visible) {
-  color: var(--color-text-accent-brand);
-}
-
 .footer-bottom li + li {
   border-inline-start: 1px solid var(--color-border-gold);
   margin-inline-start: 0.75rem;

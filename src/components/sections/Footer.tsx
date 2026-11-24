@@ -29,7 +29,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="site-footer relative shrink-0 overflow-hidden border-t border-line-gold bg-footer-bg text-ink transition-colors">
+    <footer className="relative shrink-0 overflow-hidden border-t border-line-gold bg-footer-bg text-ink transition-colors">
       <div className="pointer-events-none absolute -right-3 bottom-9 hidden rotate-12 opacity-25 lg:block" aria-hidden="true">
         <LaurelIcon side="left" className="h-44 w-24" />
       </div>
@@ -47,7 +47,7 @@ export default function Footer() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-6 items-center gap-2 rounded-sm text-sm font-semibold text-gold-ink transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 rounded-sm text-sm font-semibold text-gold-ink transition-colors hover:text-ink-brand focus-visible:text-ink-brand"
             >
               <Camera className="size-5" aria-hidden="true" />
               {social.instagram}
@@ -66,7 +66,10 @@ export default function Footer() {
                   const Icon = "icons" in column ? column.icons?.[index] : undefined;
                   return (
                     <li key={link.label}>
-                      <a href={link.href} className="inline-flex items-start gap-2 transition-colors">
+                      <a
+                        href={link.href}
+                        className="inline-flex items-start gap-2 transition-colors hover:text-ink-brand focus-visible:text-ink-brand"
+                      >
                         {Icon && <Icon className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />}
                         <span>{link.label}</span>
                       </a>
@@ -82,7 +85,10 @@ export default function Footer() {
             <address className="text-sm leading-snug text-ink-secondary not-italic">
               <ul className="space-y-2">
                 <li>
-                  <a href={`mailto:${contact.email}`} className="flex items-start gap-2 transition-colors">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="flex items-start gap-2 transition-colors hover:text-ink-brand focus-visible:text-ink-brand"
+                  >
                     <Mail className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
                     <span className="wrap-anywhere">{contact.email}</span>
                   </a>
@@ -92,7 +98,7 @@ export default function Footer() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-start gap-2 transition-colors"
+                    className="inline-flex items-start gap-2 transition-colors hover:text-ink-brand focus-visible:text-ink-brand"
                   >
                     <Phone className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
                     <span>{contact.phone}</span>
