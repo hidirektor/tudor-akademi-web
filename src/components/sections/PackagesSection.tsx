@@ -52,7 +52,7 @@ export default function PackagesSection({
             <LaurelIcon side="left" className="w-12 h-32" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+          <div className="grid grid-flow-col auto-cols-[88%] sm:auto-cols-[75%] snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain -mx-1 px-1 py-2 motion-safe:scroll-smooth lg:grid-flow-row lg:grid-cols-2 lg:auto-cols-auto lg:gap-8 lg:overflow-visible lg:mx-0 lg:px-0 lg:py-0 w-full">
             {messages.packages.items.map((pkg, index) => {
               const isPrimary = pkg.theme === "primary";
               const imagePath = isPrimary
@@ -74,7 +74,7 @@ export default function PackagesSection({
               return (
                 <article
                   key={pkg.id}
-                  className="group rounded-[2rem] bg-surface border border-line hover:border-line-gold theme-card-border theme-shadow-strong overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
+                  className="group snap-start min-w-0 rounded-[2rem] bg-surface border border-line hover:border-line-gold theme-card-border theme-shadow-strong overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
                 >
                   {/* Seamless Panoramic Visual Header */}
                   <div className="relative h-56 sm:h-60 w-full overflow-hidden">

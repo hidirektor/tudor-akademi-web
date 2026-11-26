@@ -2,23 +2,14 @@
 
 import React, { useState } from "react";
 import {
-  BarChart3,
   BookOpen,
   Calculator,
-  Calendar,
-  Check,
-  CheckSquare,
-  ChevronDown,
   ChevronRight,
   Compass,
   ExternalLink,
-  FileText,
-  FolderOpen,
   GraduationCap,
-  Lock,
   Plus,
-  Search,
-  ShieldCheck,
+  Quote,
   Sigma,
   Star,
 } from "lucide-react";
@@ -39,8 +30,6 @@ export default function HeroSection({
   const ws = messages.heroWorkspace;
 
   const [activeProgramIdx, setActiveProgramIdx] = useState(0);
-  const [activeQuickViewIdx, setActiveQuickViewIdx] = useState(0);
-  const [openFolderIdx, setOpenFolderIdx] = useState(0);
 
   const activeProgram = ws.programs[activeProgramIdx] ?? ws.programs[0];
   const RAIL_TOP_OFFSET = 28;
@@ -55,11 +44,6 @@ export default function HeroSection({
   const activeProductPrice = matchedShopierProduct
     ? matchedShopierProduct.priceFormatted
     : "";
-
-  const handleSelectProgram = (index: number) => {
-    setActiveProgramIdx(index);
-    setOpenFolderIdx(0);
-  };
 
   const renderProgramIcon = (icon: string, className: string) => {
     switch (icon) {
@@ -76,11 +60,8 @@ export default function HeroSection({
     }
   };
 
-  const quickViewIcons = [FileText, Star, BarChart3, CheckSquare];
-
   return (
     <section id="home" className="relative scroll-mt-20">
-      {/* Full-Bleed 100% Width & Full-Viewport Height Workspace Hero */}
       <div className="relative w-full min-h-[calc(100svh-5rem)] lg:h-[calc(100svh-5rem)] flex flex-col border-b border-line bg-surface overflow-hidden">
         {/* Mobile / Tablet Top Program Switcher Rail (< lg) */}
         <div
@@ -96,10 +77,10 @@ export default function HeroSection({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => handleSelectProgram(idx)}
+                onClick={() => setActiveProgramIdx(idx)}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-workspace-sidebar text-ink-brand"
+                    ? "bg-surface text-ink-brand"
                     : "text-on-dark-secondary hover:text-on-dark"
                 }`}
               >
@@ -110,14 +91,14 @@ export default function HeroSection({
           })}
         </div>
 
-        {/* Full-Width 4-Pane Desktop Workspace Grid */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[96px_264px_minmax(0,1fr)_348px] xl:grid-cols-[106px_292px_minmax(0,1fr)_384px] 2xl:grid-cols-[114px_316px_minmax(0,1fr)_420px] min-h-0 w-full">
-          {/* PANE 1: Sculpted Royal/Oxford Navy Sidebar Rail with Fixed-Slot Sliding Cutout */}
+        {/* Desktop 2-Pane Layout: Program Selector Rail + Clean Content Stage */}
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-[104px_minmax(0,1fr)] xl:grid-cols-[112px_minmax(0,1fr)] min-h-0 w-full">
+          {/* PANE 1: Sculpted Navy Program Selector Rail with Sliding Cutout */}
           <aside
             aria-label={ws.railProgramsAria}
-            className="hidden lg:flex flex-col relative bg-workspace-sidebar h-full select-none min-h-0 overflow-hidden"
+            className="hidden lg:flex flex-col relative bg-surface h-full select-none min-h-0 overflow-hidden"
           >
-            {/* Animated Sculpted Background Layer (Curves Glide Without Moving Icons) */}
+            {/* Animated Sculpted Background Layer */}
             <div
               className="absolute inset-0 flex flex-col pointer-events-none"
               aria-hidden="true"
@@ -130,12 +111,12 @@ export default function HeroSection({
               />
               <div
                 style={{ height: `${RAIL_ITEM_HEIGHT}px` }}
-                className="w-full shrink-0 bg-workspace-sidebar"
+                className="w-full shrink-0 bg-surface"
               />
               <div className="w-full flex-1 min-h-[28px] bg-workspace-rail rounded-tr-[28px]" />
             </div>
 
-            {/* Static Fixed-Height Program Buttons (Identical Icon & Text Sizing) */}
+            {/* Fixed-Height Program Tabs */}
             <div
               role="tablist"
               style={{ paddingTop: `${RAIL_TOP_OFFSET}px` }}
@@ -149,7 +130,7 @@ export default function HeroSection({
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => handleSelectProgram(idx)}
+                    onClick={() => setActiveProgramIdx(idx)}
                     style={{ height: `${RAIL_ITEM_HEIGHT}px` }}
                     className={`group w-full shrink-0 flex flex-col items-center justify-center gap-1.5 px-2 text-center transition-colors duration-200 cursor-pointer ${
                       isSelected
@@ -174,122 +155,12 @@ export default function HeroSection({
             </div>
           </aside>
 
-          {/* PANE 2: Secondary Curriculum Folder Sidebar (merges seamlessly with active tab on left) */}
-          <aside className="hidden lg:flex flex-col bg-workspace-sidebar border-r border-line-subtle px-6 py-6 overflow-y-auto space-y-5 min-h-0">
-            <div className="space-y-3.5">
-              <h2 className="font-serif text-xl font-bold text-ink leading-snug">
-                {activeProgram.sidebarTitle}
-              </h2>
-
-              {/* Mini Quick Filter Strip */}
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface border border-line-subtle">
-                {[FolderOpen, Calendar, Search].map((IconComp, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setActiveQuickViewIdx(i)}
-                    aria-label={ws.quickViews[i]}
-                    className={`py-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
-                      activeQuickViewIdx === i
-                        ? "bg-brand-soft text-ink-brand"
-                        : "text-ink-muted hover:text-ink"
-                    }`}
-                  >
-                    <IconComp className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick Views */}
-            <ul className="space-y-1">
-              {ws.quickViews.map((viewLabel, idx) => {
-                const ViewIcon = quickViewIcons[idx % quickViewIcons.length];
-                const isViewActive = idx === activeQuickViewIdx;
-                return (
-                  <li key={viewLabel}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveQuickViewIdx(idx)}
-                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
-                        isViewActive
-                          ? "bg-surface text-ink font-semibold theme-shadow-card border border-line-subtle"
-                          : "text-ink-secondary hover:text-ink hover:bg-surface"
-                      }`}
-                    >
-                      <ViewIcon
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isViewActive ? "text-ink-brand" : "text-ink-muted"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{viewLabel}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Expandable Curriculum Folders */}
-            <div className="pt-3 border-t border-line-subtle space-y-2.5">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-muted px-1">
-                {ws.foldersHeading}
-              </p>
-
-              <div className="space-y-1.5">
-                {activeProgram.folders.map((folder, fIdx) => {
-                  const isOpen = openFolderIdx === fIdx;
-                  return (
-                    <div key={folder.name} className="space-y-1">
-                      <button
-                        type="button"
-                        onClick={() => setOpenFolderIdx(isOpen ? -1 : fIdx)}
-                        aria-expanded={isOpen}
-                        className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-semibold text-ink hover:bg-surface transition-colors text-left cursor-pointer"
-                      >
-                        {isOpen ? (
-                          <ChevronDown
-                            className="w-3.5 h-3.5 text-ink-brand shrink-0"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <ChevronRight
-                            className="w-3.5 h-3.5 text-ink-muted shrink-0"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="truncate">{folder.name}</span>
-                      </button>
-
-                      {isOpen && (
-                        <ul className="pl-6 pr-1 space-y-1">
-                          {folder.items.map((subItem) => (
-                            <li
-                              key={subItem}
-                              className="text-[0.74rem] text-ink-secondary py-1 leading-snug border-l border-line pl-2.5"
-                            >
-                              {subItem}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </aside>
-
-          {/* PANE 3: Main Curriculum Document Spine */}
-          <div className="bg-surface flex flex-col justify-between px-5 py-6 sm:px-8 lg:px-10 xl:px-14 overflow-y-auto min-h-0">
-            <div className="space-y-6">
-              {/* Top Breadcrumb & Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line-subtle">
+          {/* PANE 2: Clean Program Title, Description & Package Reviews */}
+          <div className="bg-surface flex flex-col justify-center overflow-y-auto min-h-0 px-5 py-8 pb-10 sm:px-10 lg:px-14 lg:pb-24 xl:px-20">
+            <div className="max-w-5xl w-full mx-auto space-y-8">
+              {/* Top Breadcrumb & Quick Actions */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line-subtle">
                 <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted min-w-0">
-                  <FileText
-                    className="w-3.5 h-3.5 text-ink-brand shrink-0"
-                    aria-hidden="true"
-                  />
                   <span className="hidden sm:inline truncate">
                     {ws.breadcrumbRoot}
                   </span>
@@ -304,12 +175,18 @@ export default function HeroSection({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {activeProductPrice && (
+                    <span className="font-serif text-base sm:text-lg font-bold text-ink px-3 py-1.5 rounded-xl bg-brand-soft border border-line-subtle">
+                      {activeProductPrice}
+                    </span>
+                  )}
+
                   <a
                     href={activeProductUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-line-strong bg-surface hover:border-brand text-ink text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-line-strong bg-surface hover:border-brand text-ink text-xs sm:text-sm font-semibold transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5 text-ink-brand" aria-hidden="true" />
                     <span>{ws.shopierBtn}</span>
@@ -318,7 +195,7 @@ export default function HeroSection({
                   <button
                     type="button"
                     onClick={() => onOpenConsultation(activeProgram.modalIndex)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-on-dark text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-on-dark text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{ws.consultBtn}</span>
@@ -326,198 +203,77 @@ export default function HeroSection({
                 </div>
               </div>
 
-              {/* Document Title & Overview */}
-              <div className="space-y-2.5">
-                <h1 className="font-serif text-2xl sm:text-3xl xl:text-4xl font-semibold text-ink leading-tight">
+              {/* Title & Description */}
+              <div className="space-y-4">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-ink leading-tight tracking-tight">
                   {activeProgram.headline}
                 </h1>
-                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-3xl">
+                <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-3xl">
                   {activeProgram.overview}
                 </p>
               </div>
 
-              {/* 4 Structured Spine Modules */}
-              <div className="space-y-4 pt-1">
-                {activeProgram.modules.map((mod) => (
-                  <div key={mod.heading} className="space-y-1.5">
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-ink">
-                      {mod.heading}
-                    </h3>
-                    <div className="border-l-2 border-brand pl-4 space-y-1">
-                      <p className="text-xs sm:text-sm font-semibold text-ink">
-                        {mod.lead}
-                      </p>
-                      <ul className="space-y-1">
-                        {mod.bullets.map((b) => (
-                          <li
-                            key={b}
-                            className="text-xs sm:text-[0.82rem] text-ink-secondary flex items-start gap-2 leading-relaxed"
+              {/* Reviews From Participants Who Bought This Package */}
+              <div className="pt-2">
+                <div
+                  key={activeProgram.id}
+                  className="grid grid-flow-col auto-cols-[85%] snap-x snap-mandatory scroll-px-1 gap-4 overflow-x-auto overscroll-x-contain -mx-1 px-1 pb-2 motion-safe:scroll-smooth md:grid-flow-row md:grid-cols-2 md:auto-cols-auto md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
+                >
+                  {activeProgram.reviews.map((review) => (
+                    <article
+                      key={review.name}
+                      className="snap-start min-w-0 rounded-2xl bg-workspace-sidebar border border-line theme-card-border p-5 sm:p-6 flex flex-col justify-between gap-5 theme-shadow-card"
+                    >
+                      <div className="space-y-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div
+                            className="inline-flex items-center gap-1"
+                            aria-label={messages.a11y.fiveStarRating}
                           >
-                            <span
-                              className="w-1 h-1 rounded-full bg-ink-muted mt-2 shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ))}
+                            {[0, 1, 2, 3, 4].map((starIdx) => (
+                              <Star
+                                key={starIdx}
+                                className="w-3.5 h-3.5 fill-gold text-gold"
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full bg-brand-soft text-ink-brand text-[0.7rem] font-semibold">
+                            {review.achievement}
+                          </span>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Quote
+                            className="w-5 h-5 text-gold opacity-60"
+                            aria-hidden="true"
+                          />
+                          <p className="text-sm text-ink-secondary leading-relaxed">
+                            {review.quote}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="pt-3.5 border-t border-line-subtle flex items-center justify-between gap-2">
+                        <div>
+                          <p className="font-serif font-bold text-sm sm:text-base text-ink">
+                            {review.name}
+                          </p>
+                          <p className="text-xs text-ink-muted">{review.role}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-            </div>
-
-            {/* Bottom Prompt & Primary Action */}
-            <div className="pt-5 pb-16 lg:pb-14 mt-6 border-t border-line-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => onOpenConsultation(activeProgram.modalIndex)}
-                className="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-ink-brand text-left transition-colors cursor-pointer"
-              >
-                <Plus className="w-4 h-4 shrink-0 text-ink-brand" aria-hidden="true" />
-                <span>{ws.bottomPrompt}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenConsultation(activeProgram.modalIndex)}
-                className="self-end sm:self-auto shrink-0 inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-on-dark text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-              >
-                {ws.primaryApplyBtn}
-              </button>
             </div>
           </div>
-
-          {/* PANE 4: Right Full-Pane Interactive Shopier Paywall */}
-          <aside className="bg-workspace-inspector border-t lg:border-t-0 lg:border-l border-line-subtle relative overflow-hidden min-h-0 flex flex-col">
-            <a
-              href={activeProductUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={ws.paywall.ariaLabel}
-              className="group relative flex-1 flex flex-col justify-between px-6 py-6 pb-20 overflow-hidden cursor-pointer"
-            >
-              {/* Top Header Context */}
-              <div className="relative z-10 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-serif text-lg font-bold text-ink">
-                    {ws.inspectorTitle}
-                  </h2>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-line text-[0.68rem] font-semibold text-ink-muted">
-                    <Lock className="w-3 h-3 text-gold-ink" aria-hidden="true" />
-                    <span>{ws.paywall.lockedTag}</span>
-                  </span>
-                </div>
-                <p className="text-xs text-ink-muted">
-                  <span>{ws.inspectorSearchPrefix} </span>
-                  <span className="font-semibold text-ink">
-                    {activeProgram.focusLabel}
-                  </span>
-                </p>
-              </div>
-
-              {/* Blurred Locked Modules Teaser Background */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-6 top-24 bottom-6 space-y-2.5 select-none pointer-events-none opacity-40 blur-[3px]"
-              >
-                {activeProgram.blocks.map((block) => (
-                  <div
-                    key={block.title}
-                    className="rounded-2xl bg-surface border border-line p-3.5 space-y-2"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold text-ink truncate">
-                        {block.title}
-                      </p>
-                      <Lock className="w-3.5 h-3.5 text-ink-muted shrink-0" />
-                    </div>
-                    <p className="text-[0.68rem] text-ink-muted">{block.meta}</p>
-                    <ul className="space-y-1">
-                      {block.items.slice(0, 2).map((itemText) => (
-                        <li
-                          key={itemText}
-                          className="text-[0.7rem] text-ink-secondary truncate"
-                        >
-                          {itemText}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              {/* Foreground Paywall Conversion Card */}
-              <div className="relative z-10 my-auto pt-4">
-                <div className="rounded-3xl bg-surface border border-line-gold group-hover:border-gold theme-card-border p-5 sm:p-6 theme-shadow-strong space-y-4 transition-all duration-200 group-hover:-translate-y-0.5">
-                  {/* Lock Icon + Badge & Live Price */}
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="w-11 h-11 rounded-2xl bg-gold-surface border border-line-gold flex items-center justify-center shrink-0">
-                      <Lock className="w-5 h-5 text-gold-ink" aria-hidden="true" />
-                    </span>
-
-                    <div className="text-right">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-brand-soft text-ink-brand text-[0.64rem] font-bold tracking-[0.16em] uppercase">
-                        {ws.paywall.badge}
-                      </span>
-                      {activeProductPrice && (
-                        <p className="font-serif text-xl font-bold text-ink mt-0.5">
-                          {activeProductPrice}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Paywall Headline & Copy */}
-                  <div className="space-y-1.5">
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-ink leading-snug">
-                      {ws.paywall.title}
-                    </h3>
-                    <p className="text-xs text-ink-secondary leading-relaxed">
-                      {ws.paywall.description}
-                    </p>
-                  </div>
-
-                  {/* Included Perks */}
-                  <ul className="space-y-2 pt-1 border-t border-line-subtle">
-                    {ws.paywall.perks.map((perk) => (
-                      <li
-                        key={perk}
-                        className="flex items-start gap-2 text-xs text-ink font-medium leading-snug"
-                      >
-                        <Check
-                          className="w-4 h-4 text-gold-ink shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Primary Shopier Redirect CTA */}
-                  <span className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl gold-cta-surface text-xs sm:text-sm font-bold theme-shadow-card group-hover:opacity-95 transition-opacity">
-                    <span>{ws.paywall.cta}</span>
-                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </span>
-
-                  {/* Official Store Security Caption */}
-                  <p className="flex items-center justify-center gap-1.5 text-[0.68rem] font-medium text-ink-muted">
-                    <ShieldCheck
-                      className="w-3.5 h-3.5 text-gold-ink shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{ws.paywall.trustNote}</span>
-                  </p>
-                </div>
-              </div>
-            </a>
-          </aside>
         </div>
 
-        {/* Elevated z-30 Centered Mouse Scroll Badge Above Hero */}
+        {/* Elevated z-30 Centered Mouse Scroll Badge Above Hero (Desktop only) */}
         <a
           href="#packages"
-          className="group absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-scroll-badge-bg text-scroll-badge-text border border-scroll-badge-border theme-card-border theme-shadow-strong hover:-translate-y-0.5 transition-all"
+          className="group hidden lg:flex absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex-col items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-scroll-badge-bg text-scroll-badge-text border border-scroll-badge-border theme-card-border theme-shadow-strong hover:-translate-y-0.5 transition-all"
         >
           <span className="w-5 h-8 rounded-full border-2 border-gold flex justify-center pt-1.5 shrink-0">
             <span
