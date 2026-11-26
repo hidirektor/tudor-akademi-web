@@ -122,7 +122,7 @@ export default function ConsultationModal({
                   alt={messages.about.imageAlt}
                   width={160}
                   height={160}
-                  className="w-full h-full object-cover object-[32%_36%]"
+                  className="w-full h-full object-cover object-[50%_36%]"
                 />
               </div>
               <div className="min-w-0">

@@ -55,9 +55,9 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
                 <Image
                   src="/assets/images/zeynep-zenaida-tufan.jpg"
                   alt={messages.about.imageAlt}
-                  width={548}
-                  height={754}
-                  className="w-full h-[390px] sm:h-[450px] object-cover object-[35%_36%]"
+                  width={670}
+                  height={1024}
+                  className="w-full h-[390px] sm:h-[450px] object-cover object-[50%_42%]"
                 />
               </div>
             </div>
